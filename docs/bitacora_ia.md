@@ -30,3 +30,8 @@ La revisión detectó y corrigió dos incoherencias: al elegir una grúa de la e
 Pruebas ejecutadas: tests/model.cjs y tests/interface.cjs. La interfaz se ejecuta en un DOM simulado: no equivale a comprobación visual en navegador. El entorno no ofreció la herramienta de navegador para QA, por lo que se omitió la vista previa conforme al flujo de Sites. Publicación verificada por el servicio de alojamiento.
 
 PORTVISION se conserva como proyecto nuevo. El sitio anterior y su rama main permanecen disponibles. Rama de trabajo prevista para el nuevo código: portvision.
+
+## Simulación en vivo, Actuar y escena sobre el buque
+El usuario solicitó información en vivo y confirmó explícitamente «Por ahora, usar simulación en vivo». Se incorpora un motor de pasos deterministas, separado de los datos originales, con iniciar/pausar/restaurar, movimientos y demoras clasificados y trazabilidad de los últimos eventos. No se afirma conexión real.
+
+Actuar muestra la principal causa de la selección, tres pasos concretos, responsable, medición y control. Puede convertirse en acción editable. La escena coloca 2–6 grúas y sus cargas sobre la cubierta, con selectores de buque/equipo y animación opcional. Se validan secuencias, estados, filtros, restauración y fórmulas con pruebas; no se presenta el DOM simulado como una revisión visual completa.

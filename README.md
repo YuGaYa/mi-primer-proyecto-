@@ -91,3 +91,12 @@ PORTVISION es un proyecto nuevo, separado del dashboard PORT PERFORMANCE anterio
 Verificación: `node tests/model.cjs` y `node tests/interface.cjs`. La segunda usa DOM simulado y comprueba las ocho vistas, alcance de filtros/escena, escenario base, fechas de enero, persistencia de acciones y ayuda de KPI. No sustituye una revisión visual completa en navegador.
 
 Para compartir trabajo del plan entre computadoras, descarga su respaldo JSON; el almacenamiento de acciones en esta entrega es local al navegador. No hay integración real con una terminal ni usuarios/roles operativos compartidos.
+
+## Simulación en vivo y Actuar
+Pulsa **Iniciar** en la consola de simulación. Cada 3 segundos de la aplicación avanza un paso de 5 minutos simulados; los movimientos, los eventos y los indicadores se actualizan. **Pausar** detiene los pasos y **Restaurar muestra** recupera el punto de partida sin modificar los datos originales. Cambiar de período crea una sesión nueva. No se recibe telemetría de un puerto real.
+
+Las opciones de buque y grúa están junto a la escena. El dibujo usa exactamente los equipos de la escala (2–6), con plumas y carga sobre la cubierta, y mantiene la fase de animación entre actualizaciones. La preferencia de movimiento reducido del dispositivo se respeta.
+
+**Actuar** abre instrucciones para la principal causa de la selección: equipo/buque afectado, tres pasos, responsable propuesto, indicador de seguimiento y un control operativo. La acción puede incorporarse al plan con fecha y evidencia. Las recomendaciones no ejecutan órdenes sobre una terminal real. Mientras se edita el plan, el refresco automático no reemplaza el formulario; «Actualizar diagnóstico» permite refrescarlo cuando se necesite.
+
+Pruebas adicionales: `node tests/live.cjs` (100 pasos coherentes y restauración) y `node tests/action-guidance.cjs` (instrucciones para las seis causas).
