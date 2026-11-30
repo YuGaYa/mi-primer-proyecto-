@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const M=require('../js/model.js'),L=require('../js/learn.js');
+const rows=[{id:'QC-01',crane:'QC-01',callId:'E01',vessel:'Buque <script>alert(1)</script>',shift:'Día',moves:450,grossHours:18,terminalHours:2,externalHours:2,delays:[{id:'D01',cause:'Falta de camiones',type:'terminal',start:'2026-11-01T03:00:00Z',end:'2026-11-01T05:00:00Z',hours:2},{id:'D02',cause:'Clima',type:'external',start:'2026-11-01T05:00:00Z',end:'2026-11-01T07:00:00Z',hours:2}]}];
+const calls=[{id:'E01',name:'Ejemplo',ata:'2026-11-01T00:00:00Z',atb:'2026-11-01T01:00:00Z',commence:'2026-11-01T02:00:00Z',complete:'2026-11-01T20:00:00Z',atd:'2026-11-01T21:00:00Z',trucksPerCrane:4,cranes:rows}];
+const html=L.productivity({rows,calls,goal:22,model:M});
+assert(html.includes('Gross Moves Per Hour'));assert(html.includes('Gross Crane Rate'));assert(html.includes('Net Crane Rate'));assert(html.includes((25).toLocaleString('es-PA',{minimumFractionDigits:1,maximumFractionDigits:1})));assert(html.includes('Indicador informativo'));assert(html.includes('No se ha definido una meta específica'));assert(html.includes('horas-grúa'));assert(html.includes('data-route="demoras"'));assert(html.includes('<details'));assert(!html.includes('<script>alert(1)</script>'));assert(html.includes('&lt;script&gt;'));
+const guide=L.guide({rows,calls,goal:22,model:M});assert.equal((guide.match(/class="pv-learn-guide-card"/g)||[]).length,10);for(const term of ['Berth Productivity','Vessel Operation Rate','Pre-PCAT','Post-PCAT','Crane Intensity','Camiones por grúa'])assert(guide.includes(term));assert(guide.includes('Informativo: sin meta específica validada.'));assert(guide.includes('escala'));
+const empty=L.productivity({rows:[],calls:[],goal:22,model:M});assert(empty.includes('N/D'));assert(!empty.includes('NaN'));assert(!empty.includes('Infinity'));
+const invalid=L.productivity({rows:[{...rows[0],grossHours:0}],calls,goal:22,model:M});assert(invalid.includes('Sin datos válidos'));assert(!invalid.includes('NaN'));
+const plan=L.planIntro();for(const term of ['Define la acción','Asigna quién y cuándo','Guarda la referencia','Comprueba con evidencia'])assert(plan.includes(term));
+console.log('PASS: aprendizaje de KPI con valores del modelo, metas informativas, alcance, HTML seguro, N/D y guía de tareas');

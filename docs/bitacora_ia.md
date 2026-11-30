@@ -35,3 +35,10 @@ PORTVISION se conserva como proyecto nuevo. El sitio anterior y su rama main per
 El usuario solicitó información en vivo y confirmó explícitamente «Por ahora, usar simulación en vivo». Se incorpora un motor de pasos deterministas, separado de los datos originales, con iniciar/pausar/restaurar, movimientos y demoras clasificados y trazabilidad de los últimos eventos. No se afirma conexión real.
 
 Actuar muestra la principal causa de la selección, tres pasos concretos, responsable, medición y control. Puede convertirse en acción editable. La escena coloca 2–6 grúas y sus cargas sobre la cubierta, con selectores de buque/equipo y animación opcional. Se validan secuencias, estados, filtros, restauración y fórmulas con pruebas; no se presenta el DOM simulado como una revisión visual completa.
+
+## Revisión solicitada: vista puerto a mar y lectura sencilla
+Se amplió la escena para mostrar la carga desde el buque hacia tractores en primer plano, con ciclos coordinados por equipo y detención individual por demora simulada. Se añadieron fichas ilustradas de grúas, explicaciones sencillas de productividad, diez fichas educativas KPI, instrucciones de tareas y comparación antes/después con referencia obligatoria.
+
+Se incorporó una serie temporal por selección: datos actuales simulados frente al escenario estimado. Los ajustes del simulador no se presentan como mejoras ejecutadas. La gráfica señala el primer aumento observado en la simulación y explica el límite de interpretación causal.
+
+Revisión independiente y siete pruebas aprobadas: model, live, action-guidance, scene, history, learn e interface. La revisión corrigió el estado de equipo antes de iniciar y la conversión errónea de referencia vacía a cero. Se comprobó el alcance de filtros, pausa y continuidad de fase, ciclo camión-carga, guía de diez KPI, almacenamiento local y separación entre serie y proyección. No se realizó QA visual porque no hay herramienta de navegador disponible; no se afirma validación portuaria real.

@@ -100,3 +100,14 @@ Las opciones de buque y grúa están junto a la escena. El dibujo usa exactament
 **Actuar** abre instrucciones para la principal causa de la selección: equipo/buque afectado, tres pasos, responsable propuesto, indicador de seguimiento y un control operativo. La acción puede incorporarse al plan con fecha y evidencia. Las recomendaciones no ejecutan órdenes sobre una terminal real. Mientras se edita el plan, el refresco automático no reemplaza el formulario; «Actualizar diagnóstico» permite refrescarlo cuando se necesite.
 
 Pruebas adicionales: `node tests/live.cjs` (100 pasos coherentes y restauración) y `node tests/action-guidance.cjs` (instrucciones para las seis causas).
+
+## Vista desde el muelle, aprendizaje y evolución
+La escena principal ocupa el ancho disponible: el puerto y sus carriles están en primer plano, con el buque y el mar al fondo. Cada grúa visible tiene un ciclo ilustrativo de recogida en cubierta, transferencia, depósito en el tractor, salida cargada y llegada vacía. La simulación mantiene los ciclos entre refrescos y detiene individualmente equipos que registran demora; una pausa global congela todos. El movimiento no representa telemetría ni cada movimiento contabilizado del motor de datos.
+
+Grúas incluye una ficha ilustrada por identificador de equipo y conserva su estado/causa de demora. Antes de iniciar, muestra Asignada. Productividad explica GMPH, GCR y NCR con lecturas sencillas, tiempos y detalles desplegables. Informes contiene diez fichas educativas con significado, utilidad, fórmula, unidad y alcance.
+
+Mis tareas de mejora explica qué registrar, a quién asignarlo y cómo comprobarlo. La comparación antes/después requiere ambas mediciones; dejar una referencia vacía no se interpreta como cero. Los resultados introducidos son evidencia del usuario, no resultados fabricados por la aplicación.
+
+Evolución muestra hasta 60 puntos de cada selección durante la sesión. Separa el GMPH actual simulado del escenario estimado; cambiar un control solo cambia la proyección. Los ajustes quedan señalados. El gráfico describe cambios, sin atribuirlos automáticamente a una acción. Cambiar de período o restaurar la muestra reinicia la serie; no es un historial persistente entre dispositivos.
+
+Verificación adicional: tests/scene.cjs, tests/history.cjs y tests/learn.cjs. Se ejecutaron también model, live, action-guidance e interface. La prueba de interfaz cubre la integración de fichas, diez KPI, tareas, referencia vacía y evolución de dos pasos. La herramienta de navegador no está disponible en este entorno, por lo que queda pendiente comprobar visualmente escritorio y móvil.
