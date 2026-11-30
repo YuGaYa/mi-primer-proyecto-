@@ -1,0 +1,32 @@
+# Bitácora de IA · PORTVISION
+
+## Reinicio del proyecto
+El estudiante pidió empezar desde cero y adjuntó `PORTVISION_documento_maestro_visual_actualizado.pdf`, indicando que el producto debía seguir su idea y la imagen incluida. El proyecto anterior permanece separado; esta entrega implementa una nueva identidad y estructura.
+
+## Requisitos adoptados
+- Marca PORTVISION y guía «De los datos a las decisiones».
+- Navegación horizontal, cuatro KPI principales, escena central de buque/grúas/camiones y diagnóstico asociado a las demoras.
+- Cinco módulos funcionales: escalas, productividad de grúas, demoras, simulación y mejora; inicio e informes como vistas de apoyo.
+- Meta GMPH de 22 movimientos/hora como referencia académica; otros KPI informativos salvo meta sustentada.
+- Quince escalas sintéticas reproducibles con semilla base 2026; clasificación separada de eventos terminales y no terminales.
+- Datos y cálculos funcionales; no copiar los valores de la imagen como resultados estáticos.
+
+## Decisiones metodológicas
+Las tasas agregadas deben ser cocientes de sumas. GCR excluye solo demoras no terminales. NCR excluye todas las demoras, contabilizando las no terminales una sola vez. Las ventanas BP y VOR son diferentes.
+
+El simulador conserva movimientos y trabajo neto, modifica demoras terminales según camiones, relevo y reducción supuesta de averías, y conserva las demoras externas. No equipara horas-grúa recuperadas con horas de estadía del buque ni garantiza resultados operativos.
+
+## Controles previstos
+Verificar fórmulas con el ejemplo 450 movimientos, 18 horas brutas, 2 horas externas y 4 horas totales. Revisar cronología, duplicación, solapamientos, agregaciones, filtros y conservación del volumen. La ejecución y el resultado de las pruebas deben registrarse conforme se realicen; este documento no inventa pruebas ya aprobadas ni participación estudiantil.
+
+## Pendientes del grupo
+Completar integrantes y reparto; revisar los tres cálculos manualmente; justificar o aprobar las metas; validar los supuestos con el profesor; aportar commits reales de cada integrante; ensayar la exposición y documentar evidencia de cualquier piloto. Si se usa fuera del aula, integrar datos autorizados de una terminal y calibrar el modelo.
+
+## Integración y verificación
+Se implementan navegación horizontal y ocho vistas que cubren los cinco módulos, escena de escala con alerta calculada, KPI explicados mediante ayuda, Pareto y eventos, Decision Lab con tres controles y comparación, Action Center editable con causa/responsable/plazo/evidencia y medición antes/después, informes y descarga de datos.
+
+La revisión detectó y corrigió dos incoherencias: al elegir una grúa de la escena se selecciona también su escala; el filtro de turno se aplica a la escena y el detalle de escala no muestra un buque sin el equipo filtrado.
+
+Pruebas ejecutadas: tests/model.cjs y tests/interface.cjs. La interfaz se ejecuta en un DOM simulado: no equivale a comprobación visual en navegador. El entorno no ofreció la herramienta de navegador para QA, por lo que se omitió la vista previa conforme al flujo de Sites. Publicación verificada por el servicio de alojamiento.
+
+PORTVISION se conserva como proyecto nuevo. El sitio anterior y su rama main permanecen disponibles. Rama de trabajo prevista para el nuevo código: portvision.

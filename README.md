@@ -1,0 +1,93 @@
+# PORTVISION
+
+**De los datos a las decisiones.** Prototipo académico de inteligencia operativa para productividad de grúas de muelle, demoras de la escala y comparación de mejoras.
+
+Proyecto independiente de la versión anterior PORT PERFORMANCE 360. Su dirección visual y funcional se basa en el documento suministrado por el estudiante: **PORTVISION — Documento maestro del producto, experiencia visual y plan de desarrollo, versión visual actualizada, noviembre de 2026**.
+
+## Problema y alcance
+La grúa no alcanza la meta y la operación del buque puede prolongarse. PORTVISION permite detectar la brecha, revisar qué demoras la explican, evaluar una alternativa y registrar una acción para comprobarla después.
+
+**Detectar · Diagnosticar · Simular · Actuar · Medir**
+
+Incluye cinco áreas funcionales: escala del buque; productividad por grúa; registro y Pareto de demoras; simulador de decisiones; plan de mejora. Inicio e informes reúnen los resultados. No es un sistema de garita, patio, inventario ni mantenimiento predictivo.
+
+## Cómo abrir
+1. Descargar el proyecto completo y extraerlo.
+2. Abrir `index.html` con doble clic en Chrome o Edge.
+3. Conservar `css/`, `js/`, `assets/` y `data/` junto al HTML.
+
+La consulta del dashboard no requiere servidor, instalación ni claves. Los archivos JavaScript se cargan como scripts locales; no depende de solicitar el JSON con `fetch` al abrir mediante `file://`. Node.js solo se necesita para regenerar archivos de datos o ejecutar las pruebas de desarrollo, no para usar la página.
+
+## Datos de demostración
+**Datos simulados para fines académicos.** No existe integración en tiempo real con una terminal y los nombres de buques no representan una flota validada.
+
+- Muestra inicial: 15 escalas sintéticas en el período del 1 al 30 de noviembre de 2026.
+- Semilla base: `2026`; la generación debe ser determinista para reproducir el mismo período.
+- Dotación simulada: entre 2 y 6 grúas por buque. Es un supuesto de la demostración, no una regla de dimensionamiento de una terminal real.
+- Cada escala incluye ATA, ATB, Commence, Complete, ATD, movimientos y registros por grúa.
+- Cada demora tiene identificador, causa, clasificación, inicio, fin y duración; se conserva la separación terminal/no terminal.
+- Los filtros y las cifras parten del mismo conjunto de registros. Cambiar el período de demostración no recupera registros reales del puerto.
+
+El generador se encuentra en `data/generar.cjs`. Ejecutarlo desde la raíz del proyecto con `node data/generar.cjs`. El modelo de cálculo se encuentra en `js/model.js`; sus pruebas, en `tests/model.cjs`.
+
+## Cálculos y lectura
+La meta académica inicial de GMPH es **22 movimientos por hora**. Es una referencia del documento maestro, no un estándar universal de la industria. Los otros KPI son informativos mientras el grupo o la terminal no aprueben y justifiquen una meta.
+
+Las tasas agregadas son **suma de movimientos dividida entre suma de los tiempos correspondientes**. No se promedian tasas individuales sin ponderación. Los denominadores cero, negativos o incoherentes deben producir una condición sin dato válido, no un rendimiento aparente.
+
+Para Crane Intensity, el prototipo interpreta working time como la ventana bruta asignada: suma de horas brutas / suma de la ventana bruta más larga de cada escala. Confirmar esa convención con el profesor antes de la entrega.
+
+Las horas de demora acumuladas entre equipos son **horas-grúa**. Pueden ocurrir al mismo tiempo y no equivalen a horas transcurridas del buque. BP utiliza ATB–ATD; VOR utiliza Commence–Complete. Las demoras no terminales están incluidas una sola vez dentro del total de demoras.
+
+Ver las diez fichas técnicas en `docs/fichas_kpi.md` y los tres cálculos didácticos comprobables en `docs/verificacion_manual.md`.
+
+## Simulador y supuestos
+La situación actual procede de las escalas seleccionadas. La propuesta modifica únicamente las demoras terminales relacionadas con los controles:
+
+- Disponibilidad de camiones internos: referencia de 4 camiones por grúa. Espera propuesta = espera registrada × 4 / camiones, dentro del rango exploratorio de 2–10 camiones por grúa. Es un supuesto de sensibilidad, no un modelo de colas calibrado.
+- Relevo de turno: referencia de 45 minutos; el control aplica un factor a la demora de relevo registrada.
+- Reducción de averías: porcentaje supuesto sobre la demora clasificada como avería terminal.
+
+Se conservan movimientos, trabajo neto y demoras externas. El escenario compara productividad, horas-grúa y la brecha frente a la meta. Reducir demora puede aumentar GMPH y GCR; no mejora automáticamente NCR cuando la velocidad de trabajo neta permanece fija.
+
+Los resultados **no garantizan ahorros**. No se convierte una hora-grúa recuperada en una hora de estadía del buque. La permanencia del buque depende de concurrencia de equipos, secuencia, bahías y restricciones que requieren un modelo específico. Antes de una aplicación comercial deben calibrarse el generador, la disponibilidad, las metas y los efectos de las intervenciones con datos de una terminal.
+
+## Calidad y verificación
+La validación debe comprobar orden temporal, duraciones positivas, eventos sin duplicación ni solapamiento que produzca doble conteo, tasas coherentes, filtros e invariantes del simulador.
+
+Comandos de desarrollo:
+
+```sh
+node tests/model.cjs
+```
+
+Abrir también `index.html` en navegador para comprobar navegación, estados vacíos, filtros, etiquetas, controles y legibilidad en escritorio y móvil. La ejecución de pruebas automáticas no sustituye la revisión visual ni la defensa del grupo.
+
+## Estructura
+
+```text
+index.html
+css/
+js/                 # Datos, fórmulas y presentación
+assets/             # Recursos visuales del prototipo
+data/               # Generador y archivos de muestra
+docs/               # Fichas, cálculos y bitácora de IA
+presentacion/       # Guion de demostración y defensa
+tests/              # Verificación del modelo
+```
+
+## Equipo y entrega (completar)
+- Integrantes: pendiente.
+- Grupo: pendiente.
+- Profesor/curso: Medición y Rendimiento de Terminales Portuarias; confirmar datos de entrega con el grupo.
+- Fecha de entrega: pendiente.
+- Reparto de módulos y revisiones: pendiente.
+
+Cada integrante debe aportar sus propios commits y revisiones. El prototipo no acredita participación, presentación, aprobación docente ni validación operacional ya realizada. No se incluyen contraseñas, tokens ni claves en el código.
+
+## Entrega y límites de verificación
+PORTVISION es un proyecto nuevo, separado del dashboard PORT PERFORMANCE anterior. En GitHub se guarda en la rama `portvision`; `main` conserva la versión previa. La publicación de PORTVISION utiliza su propia identidad de Sites.
+
+Verificación: `node tests/model.cjs` y `node tests/interface.cjs`. La segunda usa DOM simulado y comprueba las ocho vistas, alcance de filtros/escena, escenario base, fechas de enero, persistencia de acciones y ayuda de KPI. No sustituye una revisión visual completa en navegador.
+
+Para compartir trabajo del plan entre computadoras, descarga su respaldo JSON; el almacenamiento de acciones en esta entrega es local al navegador. No hay integración real con una terminal ni usuarios/roles operativos compartidos.
