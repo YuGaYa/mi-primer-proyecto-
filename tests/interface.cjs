@@ -42,7 +42,7 @@ assert.equal((get('content').innerHTML.match(/data-procedure-open=/g)||[]).lengt
 assert(run("procedureUI.open('Falta de camiones')"));assert(get('procedureDialog').open);
 assert(get('procedureBody').innerHTML.includes('Ubica la espera'));assert(get('procedureClock').innerHTML.includes('60 min')||get('procedureClock').innerHTML.includes('1 h'));
 assert.equal(run('procedureUI.finish()'),false);
-assert(run('procedureUI.start()'));let plans=run('procedureUI.exportRecords()');assert.equal(plans.length,1);
+assert(run('procedureUI.start()'));assert.equal(get('procedureDeadlineLabel').textContent,'Reprogramar el plazo desde ahora');let plans=run('procedureUI.exportRecords()');assert.equal(plans.length,1);
 assert(plans[0].dueAt>plans[0].startedAt);assert.equal(plans[0].dueAt-plans[0].startedAt,60*60000);
 assert.equal(JSON.parse(storage['portvision-procedures-v1'])[Object.keys(JSON.parse(storage['portvision-procedures-v1']))[0]].steps.length,4);
 for(let i=0;i<4;i++)assert(run(`procedureUI.confirmStep(${i},true)`));
