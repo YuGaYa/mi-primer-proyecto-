@@ -97,7 +97,7 @@ Pulsa **Iniciar** en la consola de simulación. Cada 3 segundos de la aplicació
 
 Las opciones de buque y grúa están junto a la escena. El dibujo usa exactamente los equipos de la escala (2–6), con plumas y carga sobre la cubierta, y mantiene la fase de animación entre actualizaciones. La preferencia de movimiento reducido del dispositivo se respeta.
 
-**Actuar** abre instrucciones para la principal causa de la selección: equipo/buque afectado, tres pasos, responsable propuesto, indicador de seguimiento y un control operativo. La acción puede incorporarse al plan con fecha y evidencia. Las recomendaciones no ejecutan órdenes sobre una terminal real. Mientras se edita el plan, el refresco automático no reemplaza el formulario; «Actualizar diagnóstico» permite refrescarlo cuando se necesite.
+**Actuar / Soluciones** muestra procedimientos por causa para la selección actual: equipo/buque afectado, cuatro pasos, responsable propuesto, plazo e indicador de comprobación. El procedimiento se abre en una ventana; Iniciar fija una fecha y hora límite real. Las recomendaciones no ejecutan órdenes sobre una terminal real. Mientras se consulta un procedimiento, el refresco automático no reemplaza su ventana; «Actualizar diagnóstico» permite refrescarlo cuando se necesite.
 
 Pruebas adicionales: `node tests/live.cjs` (100 pasos coherentes y restauración) y `node tests/action-guidance.cjs` (instrucciones para las seis causas).
 
@@ -106,8 +106,17 @@ La escena principal ocupa el ancho disponible: el puerto y sus carriles están e
 
 Grúas incluye una ficha ilustrada por identificador de equipo y conserva su estado/causa de demora. Antes de iniciar, muestra Asignada. Productividad explica GMPH, GCR y NCR con lecturas sencillas, tiempos y detalles desplegables. Informes contiene diez fichas educativas con significado, utilidad, fórmula, unidad y alcance.
 
-Mis tareas de mejora explica qué registrar, a quién asignarlo y cómo comprobarlo. La comparación antes/después requiere ambas mediciones; dejar una referencia vacía no se interpreta como cero. Los resultados introducidos son evidencia del usuario, no resultados fabricados por la aplicación.
+Soluciones con plazo reemplaza las secciones «Tu decisión de mejora», «Ciclo de validación» y «Mis tareas para mejorar». Cada solución abre cuatro pasos y permite iniciar, confirmar avances, reprogramar el plazo y guardar la revisión. Las confirmaciones son manuales y no cambian los KPI ni acreditan mejora operacional.
 
 Evolución muestra hasta 60 puntos de cada selección durante la sesión. Separa el GMPH actual simulado del escenario estimado; cambiar un control solo cambia la proyección. Los ajustes quedan señalados. El gráfico describe cambios, sin atribuirlos automáticamente a una acción. Cambiar de período o restaurar la muestra reinicia la serie; no es un historial persistente entre dispositivos.
 
-Verificación adicional: tests/scene.cjs, tests/history.cjs y tests/learn.cjs. Se ejecutaron también model, live, action-guidance e interface. La prueba de interfaz cubre la integración de fichas, diez KPI, tareas, referencia vacía y evolución de dos pasos. La herramienta de navegador no está disponible en este entorno, por lo que queda pendiente comprobar visualmente escritorio y móvil.
+Verificación adicional: tests/scene.cjs, tests/history.cjs y tests/learn.cjs. La prueba de interfaz cubre la integración de fichas, diez KPI, procedimientos, referencia vacía y evolución de dos pasos.
+
+## Procedimientos y plazos de atención
+Las seis causas tienen instrucciones específicas: transporte 60 min, preparación de relevo 45 min, diagnóstico/plan de avería 2 h, coordinación de tapas 60 min, revisión de clima 30 min y confirmación/escalamiento de naviera 60 min. Son plazos propuestos de atención o revisión, no garantías de eliminación de la demora. Clima exige condiciones y autorización antes de reanudar; una avería requiere liberación técnica.
+
+El botón «Ver procedimiento y plazo» abre una ventana con alcance, pasos, tiempos orientativos y forma de comprobar el resultado. «Iniciar procedimiento» fija la fecha y hora límite desde ese momento; las fechas se muestran en hora de Panamá. Los plazos usan tiempo real y no el reloj acelerado de la simulación. Se puede ajustar el responsable y ampliar/reprogramar el plazo. La revisión se guarda después de confirmar los cuatro pasos.
+
+La clave de almacenamiento nueva es portvision-procedures-v1. Cada procedimiento queda separado por período, buque, grúa, turno y causa; las entradas desde una ficha de grúa limitan su alcance a ese equipo. Los datos del antiguo plan no se borran del navegador, aunque su interfaz ya no se muestra. El respaldo del informe JSON incluye los procedimientos; no hay sincronización entre navegadores ni órdenes a una terminal.
+
+Pruebas: tests/procedures.cjs comprueba catálogo, contexto, inmutabilidad, fechas, vencimientos y revisión. tests/interface.cjs recorre apertura, inicio, plazo, confirmación, persistencia, alcance por equipo y conservación de los KPI. Las otras seis suites del dashboard permanecen aprobadas.

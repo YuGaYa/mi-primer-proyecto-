@@ -1,0 +1,126 @@
+/* Soluciones concretas y procedimientos de atención. */
+.solution-center{min-width:0;margin-bottom:24px}
+.solution-intro{padding:4px 0 20px;max-width:900px}
+.solution-intro h2{font-size:26px;line-height:1.25;letter-spacing:-.4px;margin:0 0 9px;color:#f1f7ff}
+.solution-intro p{font-size:16px;line-height:1.6;color:#bfd6e9;margin:0;max-width:760px}
+.solution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.solution-card{display:flex;flex-direction:column;min-width:0;padding:23px;border:1px solid #315b79;border-radius:15px;background:linear-gradient(135deg,#11334d,#0a203a);box-shadow:0 8px 24px #020c1826}
+.solution-card.is-priority{grid-column:1/-1;border-color:#2ba9b8;background:linear-gradient(115deg,#10434a,#102c46 72%);box-shadow:inset 4px 0 #31d3cf,0 8px 24px #020c1826}
+.solution-card-top{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:14px}
+.solution-icon{display:grid;place-items:center;width:58px;height:58px;flex:none;border:1px solid #398baf;border-radius:13px;background:#123e59;color:#72dcff}
+.solution-icon svg{display:block;width:40px;height:40px}
+.solution-card.is-priority .solution-icon{background:#15545a;color:#85ffe0;border-color:#339f98}
+.solution-cause{font-size:14px;line-height:1.45;font-weight:650;color:#8edff5;overflow-wrap:anywhere}
+.solution-cause small,.solution-cause .eyebrow{font-size:14px;line-height:1.4;letter-spacing:.3px;color:#a8d7e5}
+.solution-card h3{font-size:22px;line-height:1.3;letter-spacing:-.3px;color:#f1f8ff;margin:0 0 10px}
+.solution-card>p,.solution-card h3+p{font-size:16px;line-height:1.6;color:#c4d9e9;margin:0 0 14px}
+.solution-context{font-size:14px;line-height:1.5;color:#a9cee5;overflow-wrap:anywhere;margin:0 0 15px}
+.solution-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:15px 0;margin:0 0 17px;border-top:1px solid #2b536e;border-bottom:1px solid #2b536e}
+.solution-facts>div{min-width:0}
+.solution-facts dt,.solution-facts small,.solution-facts span{display:block;font-size:14px;line-height:1.5;color:#a5c7de;margin:0 0 3px}
+.solution-facts dd,.solution-facts strong,.solution-facts b{display:block;font-size:16px;line-height:1.45;font-weight:650;color:#e4f3ff;margin:0;overflow-wrap:anywhere}
+.solution-status{display:inline-flex;align-items:center;align-self:flex-start;gap:7px;max-width:100%;font-size:14px;line-height:1.45;font-weight:650;padding:6px 10px;border:1px solid #3b637f;border-radius:7px;color:#c1d9ec;background:#112e47;overflow-wrap:anywhere}
+.solution-status.is-active{color:#8de8ff;background:#123b55;border-color:#2e8aad}
+.solution-status.is-overdue{color:#ffd1a7;background:#512e20;border-color:#ad6b3c}
+.solution-status.is-reviewed{color:#9cf4c5;background:#123f35;border-color:#2c8f6c}
+.solution-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:17px}
+.solution-actions button,.solution-actions .primary,.solution-actions .button{font-size:15px;line-height:1.35;min-height:44px;padding:11px 17px;white-space:normal}
+.solution-actions .solution-status{align-self:center}
+.solution-scope-note{font-size:14px;line-height:1.55;color:#a8c7df;margin:17px 0 0}
+
+/* Modal: cabecera y controles siempre visibles; pasos con desplazamiento. */
+#procedureDialog.procedure-dialog{width:min(900px,calc(100% - 36px));max-width:900px;max-height:90vh;max-height:90dvh;padding:0;border:1px solid #4b98b6;border-radius:16px;background:#0a2037;color:#edf8ff;box-shadow:0 24px 95px #000b;overflow:hidden}
+#procedureDialog.procedure-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#procedureDialog::backdrop{background:#020a16d9;backdrop-filter:blur(5px)}
+.procedure-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:23px 26px 20px;border-bottom:1px solid #2f5c78;background:linear-gradient(110deg,#123d50,#0c2844)}
+.procedure-header>div{min-width:0}
+.procedure-header .eyebrow{font-size:14px;line-height:1.4;letter-spacing:.5px;color:#83e6d3}
+.procedure-header h2{font-size:25px;line-height:1.3;letter-spacing:-.4px;margin:6px 0 0;color:#f1f9ff;overflow-wrap:anywhere}
+.procedure-header>button{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;border:1px solid #416b85;border-radius:9px;background:#102d45;color:#cde9ff;font-size:27px;line-height:1}
+.procedure-body{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px 26px 25px;scrollbar-color:#37657f #102a41;scrollbar-width:thin}
+.procedure-body p,.procedure-dialog p,.procedure-dialog li{font-size:16px;line-height:1.6;color:#c9dfed}
+.procedure-context{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}
+.procedure-context>*{display:inline-block;border:1px solid #355f7d;border-radius:6px;background:#102d46;color:#bde4f7;padding:5px 9px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.procedure-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px;padding:15px 17px;border:1px solid #2b5572;border-radius:10px;background:#0d2b43}
+.procedure-meta>div{min-width:0}
+.procedure-meta dt,.procedure-meta small{display:block;font-size:14px;line-height:1.4;color:#a6c9df;margin:0 0 5px}
+.procedure-meta dd,.procedure-meta b,.procedure-meta strong{display:block;margin:0;color:#e5f7ff;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.procedure-controls{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:15px;margin:0 0 18px}
+.procedure-controls label{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:14px;line-height:1.45;font-weight:600;color:#bcd8e9}
+.procedure-controls input,.procedure-controls select{width:100%;min-width:0;min-height:45px;border:1px solid #42748e;border-radius:8px;background-color:#081b30;color:#f0f9ff;padding:10px 12px;font-size:16px;line-height:1.4;color-scheme:dark}
+.procedure-controls input::placeholder{color:#9ab5c9;opacity:1}
+.procedure-controls input:disabled,.procedure-controls select:disabled{opacity:.7;cursor:not-allowed}
+.procedure-clock{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap;border-left:4px solid #2fc7dd;border-radius:8px;background:#10354b;padding:13px 16px;margin-bottom:18px}
+.procedure-clock strong{display:block;color:#a8f2ff;font-size:17px;line-height:1.4}
+.procedure-clock span,.procedure-clock small,.procedure-clock time{display:block;color:#bbdbea;font-size:14px;line-height:1.5;margin-top:3px}
+.procedure-clock.is-overdue{border-color:#ffad55;background:#432e25}
+.procedure-clock.is-overdue strong{color:#ffd19b}
+.procedure-clock.is-reviewed{border-color:#43df9b;background:#103d33}
+.procedure-clock.is-reviewed strong{color:#a0f4c6}
+.procedure-progress{margin:0 0 19px;color:#c8deed;font-size:14px;line-height:1.5}
+.procedure-progress strong{color:#e5f7ff;font-size:16px}
+.procedure-progress progress{display:block;appearance:none;-webkit-appearance:none;width:100%;height:9px;border:0;border-radius:7px;overflow:hidden;background:#183c56;margin-top:9px;color:#39d5b1}
+.procedure-progress progress::-webkit-progress-bar{background:#183c56;border-radius:7px}
+.procedure-progress progress::-webkit-progress-value{background:linear-gradient(90deg,#168eff,#39d5b1);border-radius:7px}
+.procedure-progress progress::-moz-progress-bar{background:#39d5b1;border-radius:7px}
+.procedure-steps{list-style:none;display:grid;gap:12px;margin:0 0 22px;padding:0}
+.procedure-steps>li{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:13px;border:1px solid #325b76;border-radius:11px;padding:16px;background:#0d2b43}
+.procedure-step-number{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:9px;border:1px solid #3988aa;background:#124763;color:#a4edff;font-size:17px;font-weight:750;line-height:1}
+.procedure-step-copy{min-width:0}
+.procedure-step-copy h3{font-size:18px;line-height:1.4;margin:1px 0 6px;color:#eff8ff}
+.procedure-step-copy p{font-size:16px;line-height:1.6;margin:0 0 10px;color:#c5dce9;overflow-wrap:anywhere}
+.procedure-step-time{display:block;font-size:14px;line-height:1.45;color:#89d6ef;margin:0 0 10px}
+.procedure-step-confirm{display:flex;gap:10px;align-items:center;width:fit-content;max-width:100%;min-height:40px;border:1px solid #3a617b;border-radius:7px;padding:7px 11px;color:#bed7e8;font-size:14px;line-height:1.4;cursor:pointer;background:#102f48}
+.procedure-step-confirm input{width:19px;height:19px;flex:none;margin:0;accent-color:#38d9aa;cursor:pointer}
+.procedure-step-confirm:has(input:disabled){opacity:.65;cursor:not-allowed}
+.procedure-step-confirm input:disabled{cursor:not-allowed}
+.procedure-steps>li.is-done{border-color:#2f816b;background:#0c332e}
+.procedure-steps>li.is-done .procedure-step-number{border-color:#32977d;background:#155541;color:#9bf4c4}
+.procedure-steps>li.is-done .procedure-step-confirm{border-color:#32876c;color:#a5efd0;background:#123e34}
+.procedure-check{border:1px solid #328577;border-radius:10px;background:#10372f;padding:16px 18px;margin:0 0 14px}
+.procedure-check h3,.procedure-check strong{font-size:17px;line-height:1.4;color:#b2f2d4;margin:0 0 8px}
+.procedure-check p{font-size:16px;line-height:1.6;color:#c6e8d8;margin:7px 0}
+.procedure-safety{border-left:3px solid #e9a14c;border-radius:6px;background:#342c26;padding:12px 16px;font-size:14px;line-height:1.6;color:#f0d6b7;margin:0 0 14px}
+.procedure-safety p{font-size:14px;line-height:1.6;color:#f0d6b7;margin:0}
+.procedure-note{font-size:14px!important;line-height:1.55!important;color:#a5c5db!important;margin:10px 0 0}
+.procedure-footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:16px 26px;border-top:1px solid #2e5c75;background:#0b263f}
+.procedure-footer .primary,.procedure-footer .button,.procedure-footer button{min-height:44px;font-size:15px;line-height:1.35;padding:10px 16px;white-space:normal}
+.procedure-footer button:disabled{opacity:.5;cursor:not-allowed;filter:none}
+#procedureNotice{flex-basis:100%;margin:0;color:#9ce2c3;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#procedureNotice:empty{display:none}
+.solution-center button:focus-visible,.procedure-dialog button:focus-visible,.procedure-dialog input:focus-visible,.procedure-dialog select:focus-visible{outline:3px solid #ffcc75;outline-offset:3px}
+
+@media(max-width:850px){
+ .solution-grid{gap:14px}
+ .solution-card{padding:19px}
+ .solution-card h3{font-size:21px}
+ .procedure-meta{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+ .solution-grid{grid-template-columns:1fr}
+ .solution-card.is-priority{grid-column:auto}
+ .solution-intro h2{font-size:23px}
+ .solution-facts{grid-template-columns:1fr;gap:11px}
+ .solution-actions{align-items:stretch}
+ .solution-actions button{width:100%}
+ #procedureDialog.procedure-dialog{width:calc(100% - 16px);max-height:94vh;max-height:94dvh;border-radius:12px}
+ .procedure-header{padding:18px 17px;gap:12px}
+ .procedure-header h2{font-size:22px}
+ .procedure-header>button{width:38px;height:38px}
+ .procedure-body{padding:18px 17px 20px}
+ .procedure-meta{grid-template-columns:1fr;padding:13px 14px;gap:12px}
+ .procedure-controls{grid-template-columns:1fr}
+ .procedure-steps>li{padding:13px;gap:10px;grid-template-columns:29px minmax(0,1fr)}
+ .procedure-step-number{width:28px;height:29px;font-size:16px;border-radius:7px}
+ .procedure-step-copy h3{font-size:17px}
+ .procedure-step-confirm{width:100%}
+ .procedure-footer{padding:13px 17px;gap:9px}
+ .procedure-footer .primary{flex:1 1 100%}
+ .procedure-footer .button{flex:1}
+ .procedure-clock{padding:12px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .solution-center *,.procedure-dialog *{scroll-behavior:auto;transition:none!important}
+}
+
+.procedure-footer{margin:0;text-align:left}.procedure-footer>div{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;width:100%}.solution-actions>span{font-size:14px;line-height:1.5;color:#b9d8e8}#procedureNotice.is-error{color:#ffd2a8}.procedure-clock>p{margin:0;font-size:14px;line-height:1.5;max-width:390px}

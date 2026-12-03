@@ -1,0 +1,75 @@
+const assert = require('node:assert/strict');
+const P = require('../js/procedures.js'), D = require('../js/data.js'), M = require('../js/model.js');
+const now = Date.parse('2026-12-03T14:00:00Z'), rows = M.rows(D.calls), source = JSON.stringify(rows), list = P.list(rows, M);
+assert.equal(list.length, 6);
+assert.equal(list[0].cause, 'Falta de camiones');
+assert.deepEqual(list.map(r => r.hours), [...list.map(r => r.hours)].sort((a, b) => b - a));
+assert.equal(JSON.stringify(rows), source);
+for (const rec of list) {
+  assert.equal(rec.steps.length, 4); assert(rec.owner); assert(rec.deadlineLabel); assert(rec.measure); assert(rec.success); assert(rec.safety);
+  assert(rec.steps.every((s, i) => !i || s.byMinutes >= rec.steps[i - 1].byMinutes));
+  assert(rec.steps.every(s => s.byMinutes <= rec.dueMinutes));
+  const impacted = rows.find(r => r.callId === rec.callId && r.crane === rec.crane);
+  assert(impacted);
+  const affected = r => r.delays.filter(d => d.cause === rec.cause && d.type === rec.type).reduce((n, d) => n + d.hours, 0);
+  assert.equal(affected(impacted), Math.max(...rows.map(affected)));
+  assert.equal(rec.baselineGmph, M.aggregate(rows).gmph);
+  assert.equal(rec.scopeCodes.length, 15);
+}
+const one = rows.find(r => r.crane === 'STS-06'), scoped = P.list([one], M);
+assert(scoped.length); assert(scoped.every(r => r.crane === one.crane && r.callId === one.callId && r.vessel === one.vessel));
+assert(scoped.every(r => JSON.stringify(r.scopeCodes) === JSON.stringify([one.code])));
+const limited = P.list(rows, { aggregate: M.aggregate, causes: () => [{ cause: 'Desconocida', type: 'terminal', hours: 1, percent: 1 }, { cause: 'Clima', type: 'terminal', hours: 1, percent: 1 }] });
+assert.deepEqual(limited, []); assert.deepEqual(P.list([], M), []); assert.deepEqual(P.list(null, M), []);
+assert.deepEqual(P.list(rows, null), []); assert.deepEqual(P.list([{}], M), []);
+list[0].steps[0].title = 'cambio independiente'; assert.notEqual(P.catalog[list[0].cause].steps[0].title, list[0].steps[0].title);
+const recommendation = P.list(rows, M)[0], before = JSON.stringify(recommendation);
+const state = P.create(recommendation, { scopeKey: '2026-11|all|all', owner: '  Coordinación del piloto  ', minutes: 90 }, now);
+assert(state); assert.equal(state.owner, 'Coordinación del piloto'); assert.equal(state.startedAt, now); assert.equal(state.dueAt, now + 90 * 60000);
+assert.equal(state.steps.filter(s => s.done).length, 0); assert.equal(state.reviewedAt, null); assert.equal(JSON.stringify(recommendation), before);
+state.recommendation.summary = 'solo snapshot'; assert.notEqual(recommendation.summary, state.recommendation.summary);
+assert.deepEqual(JSON.parse(JSON.stringify(state)), state);
+const initial = JSON.stringify(state), checked = P.markStep(state, 0, true, now + 1000);
+assert.notEqual(checked, state); assert.notEqual(checked.steps, state.steps); assert(checked.steps[0].done); assert.equal(checked.steps[0].confirmedAt, now + 1000); assert.equal(JSON.stringify(state), initial);
+assert.equal(P.markStep(checked, 0, true, now + 2000).steps[0].confirmedAt, now + 1000);
+assert.equal(P.finish(checked, now + 5000), null);
+let complete = state;
+for (let i = 0; i < 4; i++) complete = P.markStep(complete, i, true, now + i * 1000);
+const reviewed = P.finish(complete, now + 6000); assert(reviewed); assert.equal(reviewed.reviewedAt, now + 6000); assert.equal(complete.reviewedAt, null);
+assert.equal(P.status(reviewed, now + 100000000).code, 'reviewed');
+const reopened = P.markStep(reviewed, 2, false, now + 7000); assert.equal(reopened.reviewedAt, null); assert.equal(reopened.steps[2].confirmedAt, null); assert.equal(P.status(reopened, now + 8000).code, 'active');
+assert.deepEqual(P.status(null, now), { code: 'pending', label: 'Por iniciar', remainingMinutes: null });
+assert.equal(P.status(state, now).remainingMinutes, 90);
+assert.equal(P.status(state, state.dueAt - 1).remainingMinutes, 1);
+assert.equal(P.status(state, state.dueAt).code, 'overdue');
+assert.equal(P.status(state, state.dueAt + 1).remainingMinutes, -1);
+assert.equal(P.status(state, state.dueAt + 120001).remainingMinutes, -3);
+const moved = P.setDeadline(state, 30, now + 600000); assert.equal(moved.dueAt, now + 600000 + 30 * 60000); assert.equal(moved.deadlineMinutes, 30); assert.equal(JSON.stringify(state), initial);
+assert.equal(P.create(recommendation, { scopeKey: 'all' }, now).deadlineMinutes, recommendation.dueMinutes);
+for (const bad of [0, -1, 1.5, 10081, NaN, Infinity, '60', null]) {
+  assert.equal(P.create(recommendation, { scopeKey: 'all', minutes: bad }, now), null);
+  assert.equal(P.setDeadline(state, bad, now), state);
+}
+for (const bad of [NaN, Infinity, '2026-12-03', null, undefined, 9e20]) {
+  assert.equal(P.create(recommendation, { scopeKey: 'all' }, bad), null);
+  assert.equal(P.markStep(state, 0, true, bad), state);
+  assert.equal(P.finish(complete, bad), null);
+  assert.equal(P.setDeadline(state, 30, bad), state);
+  assert.equal(P.status(state, bad).code, 'pending');
+}
+for (const index of [-1, 4, 1.1, '0']) assert.equal(P.markStep(state, index, true, now), state);
+assert.equal(P.markStep(state, 0, 'true', now), state);
+for (const scopeKey of ['', '   ', null, 3]) assert.equal(P.create(recommendation, { scopeKey }, now), null);
+assert.equal(P.create(recommendation, { scopeKey: 'all', owner: '' }, now), null);
+assert.equal(P.create({ ...recommendation, type: 'external' }, { scopeKey: 'all' }, now), null);
+assert.equal(P.create({ ...recommendation, hours: NaN }, { scopeKey: 'all' }, now), null);
+assert.equal(P.create({ ...recommendation, cause: 'inventada' }, { scopeKey: 'all' }, now), null);
+assert.equal(P.create({ ...recommendation, cause: 'constructor', type: undefined }, { scopeKey: 'all' }, now), null);
+assert.equal(P.create({ ...recommendation, steps: [] }, { scopeKey: 'all' }, now), null);
+const circular = { ...recommendation }; circular.circular = circular; assert.equal(P.create(circular, { scopeKey: 'all' }, now), null);
+const weather = P.catalog.Clima, line = P.catalog['Solicitud de la línea'], breakdown = P.catalog.Avería;
+assert.equal(weather.type, 'external'); assert.match(weather.deadlineLabel, /revisión/); assert.match(weather.summary, /no al fin/); assert.match(weather.steps[3].detail, /mantén la suspensión/);
+assert.match(weather.safety, /autorización/); assert.match(line.deadlineLabel, /escalamiento/); assert.match(line.steps[3].detail, /Si no llega/); assert.match(line.safety, /sin la autorización/);
+assert.match(breakdown.deadlineLabel, /Diagnóstico/); assert.match(breakdown.summary, /no garantiza su reparación/); assert.match(breakdown.safety, /sin liberación técnica/);
+assert(Object.isFrozen(P.catalog)); assert(Object.isFrozen(P.catalog.Clima.steps));
+console.log('PASS PROCEDURES: seis causas y plazos, alcance correcto, snapshots JSON, progreso inmutable, cierre/reapertura, vencimiento, validación y coordinación externa segura.');

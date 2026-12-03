@@ -42,3 +42,10 @@ Se amplió la escena para mostrar la carga desde el buque hacia tractores en pri
 Se incorporó una serie temporal por selección: datos actuales simulados frente al escenario estimado. Los ajustes del simulador no se presentan como mejoras ejecutadas. La gráfica señala el primer aumento observado en la simulación y explica el límite de interpretación causal.
 
 Revisión independiente y siete pruebas aprobadas: model, live, action-guidance, scene, history, learn e interface. La revisión corrigió el estado de equipo antes de iniciar y la conversión errónea de referencia vacía a cero. Se comprobó el alcance de filtros, pausa y continuidad de fase, ciclo camión-carga, guía de diez KPI, almacenamiento local y separación entre serie y proyección. No se realizó QA visual porque no hay herramienta de navegador disponible; no se afirma validación portuaria real.
+
+## Simplificación de Soluciones y procedimientos con plazo
+A solicitud del usuario se retiran los bloques Tu decisión de mejora, Ciclo de validación y Mis tareas para mejorar. La vista Soluciones presenta tarjetas por las seis causas, con instrucciones concretas, responsable propuesto y plazo. El botón abre un procedimiento de cuatro pasos; el usuario lo inicia, confirma avances y guarda la revisión. La fecha límite se fija al iniciar y puede reprogramarse; el reloj utiliza tiempo real en hora de Panamá.
+
+Las recomendaciones desde Demoras, Grúas y Simulador abren la misma ventana con su causa y alcance. El caso de una tarjeta de grúa se limita a ese identificador. Se conserva el modelo KPI y no se atribuyen mejoras por marcar casillas. Los plazos de clima/naviera son de revisión o coordinación; avería plantea diagnóstico/plan, sin garantizar reparación. Los registros antiguos no se eliminan del almacenamiento del navegador.
+
+Se verifican ocho suites: model, live, action-guidance, scene, history, learn, procedures e interface. Las nuevas pruebas cubren inicio, plazo, pasos, cierre, reapertura, persistencia y alcance sin modificar los registros de producción.
