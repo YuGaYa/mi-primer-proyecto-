@@ -18,6 +18,11 @@ Incluye cinco áreas funcionales: escala del buque; productividad por grúa; reg
 
 La consulta del dashboard no requiere servidor, instalación ni claves. Los archivos JavaScript se cargan como scripts locales; no depende de solicitar el JSON con `fetch` al abrir mediante `file://`. Node.js solo se necesita para regenerar archivos de datos o ejecutar las pruebas de desarrollo, no para usar la página.
 
+### Entrega HTML autónoma
+`assets/descargas/PORTVISION.html` contiene todos los estilos y scripts en un solo archivo y se puede abrir sin internet. `assets/descargas/PORTVISION-proyecto-completo.zip` incluye el código editable, la copia autónoma, las pruebas, la documentación y el informe PDF. El archivo `assets/descargas/descargar.html` ofrece los botones de descarga.
+
+Para regenerar ambas entregas, ejecuta `python scripts/exportar-html.py`. Los procedimientos de la copia local se guardan en su propio navegador; el progreso de la web publicada no se incorpora al archivo. Si el navegador bloquea el almacenamiento local, el procedimiento sigue funcionando en memoria mientras la página permanezca abierta y muestra un aviso al intentar guardarlo.
+
 ## Datos de demostración
 **Datos simulados para fines académicos.** No existe integración en tiempo real con una terminal y los nombres de buques no representan una flota validada.
 

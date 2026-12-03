@@ -1,0 +1,941 @@
+<!doctype html>
+<!-- PORTVISION: versión HTML autónoma; datos simulados para fines académicos. -->
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071426"><title>PORTVISION · De los datos a las decisiones</title><meta name="description" content="Inteligencia operativa de muelle. Detecta brechas, entiende demoras y compara decisiones con datos simulados."><style data-source="css/style.css">
+:root{--bg:#061122;--panel:#0b1e38;--panel2:#102948;--line:#21466a;--text:#f1f7ff;--muted:#a5bbd3;--cyan:#00c4ed;--blue:#168eff;--green:#3be395;--orange:#ffad3f;--red:#ff687b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 40% 0,#163a6670,transparent 50%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button,a,input,select,textarea{outline-offset:4px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #76ddff}button{transition:background .15s,border-color .15s,transform .15s}button:hover{filter:brightness(1.1)}a{color:#83dcff}.app-header{display:flex;align-items:center;gap:25px;border-bottom:1px solid #1575a9;background:#07152bef;padding:15px max(24px,calc((100vw - 1600px)/2));position:relative;z-index:2}.brand{display:flex;align-items:center;gap:9px;color:white;text-decoration:none;flex:none}.brand>svg{width:58px;height:50px;filter:drop-shadow(0 0 10px #0089ff80)}.brand>span{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1.1}.brand>span>span{color:#04c7f4}.brand small{display:block;font-size:10px;font-weight:400;letter-spacing:.5px;color:#8adfff;margin-top:5px}.app-header nav{display:flex;align-items:center;gap:3px;flex:1;justify-content:center}.app-header nav button{background:transparent;border:1px solid transparent;color:#c9d9ed;padding:10px 13px;border-radius:24px;font-size:14px;white-space:nowrap}.app-header nav button.active{background:linear-gradient(120deg,#0079f9,#08b5f0);color:white;border-color:#39bfff;box-shadow:0 0 15px #007cff50}.demo-chip{font-size:10px;letter-spacing:.6px;padding:7px 9px;border:1px solid #306787;border-radius:7px;color:#8fd9f5;white-space:nowrap}main{max-width:1600px;margin:auto;padding:0 25px}.page-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:25px 0 22px}.eyebrow{font-size:10px;font-weight:750;letter-spacing:1.5px;color:#59b9e9}h1{font-size:32px;letter-spacing:-.7px;margin:5px 0 3px;line-height:1.2}.page-heading p{font-size:15px;color:#c0d3e9;margin:5px 0}.data-status{display:flex;align-items:center;gap:12px;padding:12px 17px;border:1px solid #1e745b;background:linear-gradient(120deg,#123f36,#0a2038);border-radius:20px 6px 20px 6px;flex:none}.data-status b{font-size:13px;color:#95f5b9}.data-status small{display:block;font-size:11px;color:#bdcfe0}.status-symbol{display:grid;place-items:center;font-size:24px;width:36px;height:36px;border-radius:50%;background:#2cdf8d;color:#07382a;box-shadow:0 0 15px #1bff9760}.global-filters{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:18px;background:#0a2039;border:1px solid #244969;border-radius:10px;padding:12px 15px}.global-filters label{display:flex;flex-direction:column;gap:4px;color:#b5cbe1;font-size:12px}.global-filters input,.global-filters select{background-color:#0a192e;border:1px solid #315572;color:#eef6ff;border-radius:6px;padding:7px 11px;min-width:135px;font-size:13px;color-scheme:dark}select{appearance:none;background:#0c2139 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%238ad5ff'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:30px!important}.global-filters #callFilter{max-width:255px}.filter-reset{border:0;background:transparent;color:#6fccef;padding:8px;font-size:12px}.global-filters p{flex-basis:100%;margin:0;font-size:12px;color:#ffb98b}.global-filters p:empty{display:none}.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.kpi{display:flex;align-items:center;gap:15px;background:linear-gradient(130deg,#123958,#07182f);border:1px solid #226e9b;border-radius:13px;padding:17px 18px;min-height:110px;box-shadow:inset 0 0 20px #007cff09}.kpi.critical{background:linear-gradient(130deg,#683536,#301a32);border-color:#cb6a43;box-shadow:inset 0 0 20px #ff674520}.kpi.good{border-color:#26795c}.kpi-icon{width:48px;height:48px;flex:none;display:grid;place-items:center;font-size:34px;color:#64d6ff;filter:drop-shadow(0 0 7px #20a3f360)}.kpi.critical .kpi-icon{color:#ffbc69}.kpi>div:last-child{min-width:0;flex:1}.kpi-label{font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}.kpi-number{font-size:34px;font-weight:750;line-height:1.2;display:inline-block;margin-top:4px}.kpi-number small{font-size:16px;font-weight:400;color:#bdcde3}.kpi-unit{display:block;font-size:11px;color:#b1c8df}.kpi-state{font-size:11px;float:right;padding-top:12px;color:#ffb471}.kpi.good .kpi-state{color:#64eaa7}.info-button{border:1px solid #5b8aa7;background:none;color:#90d9ff;width:17px;height:17px;border-radius:50%;font-size:11px;line-height:1;padding:0;font-weight:700}.panel{border:1px solid #235578;border-radius:12px;background:linear-gradient(140deg,#0d2b4b,#08182f);padding:18px;min-width:0;overflow:hidden}.panel h2{font-size:17px;margin:0;line-height:1.3}.panel h3{font-size:15px;margin:16px 0 8px}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.panel-top h2:before{content:'';display:inline-block;width:4px;height:15px;background:#09bce9;margin-right:9px;border-radius:2px;vertical-align:middle}.muted,.caption{color:var(--muted)}.caption{font-size:12px}.panel p{margin:8px 0;font-size:14px}.home-main{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(320px,1fr);gap:16px;margin-bottom:16px}.home-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-bottom:20px}.diagnostic{display:flex;flex-direction:column}.diagnostic p{font-size:12px}.category-header{background:#15385c;padding:7px 10px;border-radius:6px;font-size:12px;font-weight:700;margin:8px 0}.category-header.external{background:#263557}.delay-bar{display:grid;grid-template-columns:130px 1fr 45px;align-items:center;gap:9px;margin:9px 0;font-size:12px}.track{height:9px;border-radius:6px;background:#193452;overflow:hidden}.track>i{display:block;height:100%;background:linear-gradient(90deg,#0088f7,#02c6e9);border-radius:6px}.delay-bar:first-of-type .track>i{background:linear-gradient(90deg,#ff941f,#ffd75c)}.diagnosis-action{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #284661;gap:10px}.button,.primary,.subtle{border-radius:7px;padding:9px 13px;font-size:13px;border:1px solid #2c7d9e;color:#d9f2ff;background:#123756}.primary{background:linear-gradient(120deg,#087de5,#0a9bbf);border-color:#27b8ea;color:white;font-weight:650}.subtle{padding:5px 10px;font-size:11px;background:#102f50}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#a4bfd8;background:#0b2441}td,th{padding:11px 10px;border-bottom:1px solid #25415c;white-space:nowrap}td{color:#d9e7f5}td:first-child{font-weight:600}.pill{display:inline-block;border-radius:5px;font-size:11px;padding:3px 7px;color:#ffbd77;background:#69422966}.pill.success{background:#1b624a77;color:#7becb4}.pill.external{background:#53447777;color:#c5b0f1}.trend-svg{width:100%;height:auto;display:block;margin-top:4px}svg text{font-family:system-ui}.trend-legend{display:flex;gap:15px;font-size:10px;color:#a6c5df;justify-content:flex-end;margin-bottom:6px}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#00c9f8;margin-right:5px}.legend-line{display:inline-block;width:16px;border-top:2px dashed #e4f2ff;vertical-align:middle;margin-right:5px}.decision-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.decision-controls label{font-size:12px;color:#c1d5e9;display:block}.control-value{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.control-value output{font-size:22px;font-weight:700;color:#eff8ff}.control-value output small{font-size:11px;color:#9ab7d0}.stepper{width:27px;height:27px;border:1px solid #38618a;border-radius:50%;background:#193d64;color:white;line-height:1;padding:0}input[type=range]{width:100%;accent-color:#04bdec;margin-top:13px;cursor:pointer}.comparison-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.comparison-box{border:1px solid #3d6489;border-radius:9px;padding:11px;text-align:center;background:#0e2541}.comparison-box.proposed{border-color:#1d987f;background:linear-gradient(110deg,#153c43,#0b2e35)}.comparison-box>span{font-size:11px;color:#b8d1e6}.comparison-box strong{display:block;font-size:27px;line-height:1.3}.comparison-box small{font-size:11px;color:#a1bed4}.scenario-result{background:#124e3d;border:1px solid #267b5c;border-radius:7px;text-align:center;font-size:12px;padding:6px;margin-top:10px;color:#7af1b3}.scenario-result.negative{background:#4a2b2f;border-color:#8a3b44;color:#ffadb2}.scenario-note{font-size:10px!important;color:#e9c27b;text-align:right}.empty-state{text-align:center;padding:55px 20px}.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}.three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}.stack{display:grid;gap:18px}.metric-list{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.metric-small{padding:18px;background:#102c46;border:1px solid #2c526e;border-radius:10px}.metric-small span{font-size:12px;color:#b3cbe1;display:block}.metric-small strong{font-size:27px;display:block;margin-top:8px}.timeline{display:flex;margin:22px 0 12px;overflow:auto;gap:10px}.timeline>div{flex:1;min-width:130px;border-top:3px solid #1a9fd1;padding-top:11px}.timeline b{display:block;font-size:14px}.timeline small{font-size:12px;color:#a9c4dc}.vessel-identity{display:flex;justify-content:space-between;gap:20px;align-items:center;background:linear-gradient(110deg,#133d53,#10243f);padding:25px;border-radius:12px;border:1px solid #2d647a;margin-bottom:18px}.vessel-identity h2{font-size:28px;margin:5px 0}.vessel-identity p{color:#b9d0e4;font-size:14px;margin:5px 0}.vessel-badge{width:120px;height:85px;flex:none}.filter-row{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:16px}.filter-row label{font-size:12px;color:#abc5df}.filter-row select,.filter-row input{background-color:#0c233e;border:1px solid #34617c;color:#e8f3ff;padding:7px 10px;border-radius:6px;font-size:13px}.recommendation{border:1px solid #32647c;background:#102e45;padding:20px;border-radius:12px}.recommendation .eyebrow{color:#ffbd6a}.recommendation h3{font-size:18px;margin:10px 0}.recommendation p{color:#c0d4e6;font-size:14px}.recommendation details{font-size:13px;color:#b1cadf;margin:14px 0}details>summary{cursor:pointer;color:#83d9f6;padding:10px 0;font-size:13px}.action-list{display:grid;gap:15px}.action-item{border:1px solid #33566e;border-radius:10px;background:#0d2a42;padding:18px}.action-fields{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:14px}.action-fields label,.action-item>label{font-size:12px;color:#afc9de;display:grid;gap:6px}.action-item input,.action-item select,.action-item textarea{width:100%;min-width:0;border:1px solid #355d7a;background:#081d33;color:#e4f0ff;padding:9px;border-radius:6px;font-size:13px}.action-item textarea{margin-top:5px;min-height:65px;resize:vertical}.action-item>label{margin-top:12px}.form-error{color:#ffadb6;font-size:12px}.catalog details{border-bottom:1px solid #2b4a64;padding:5px}.catalog h3{color:#e6f3ff}.catalog p{font-size:14px;color:#bad0e1}.download-row{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}.help-line{font-size:12px;color:#95b5cc;margin-top:12px}.report-summary{padding:20px;background:#12364a;border-left:3px solid #41cca7;margin:15px 0}footer{margin:20px 0 0;border-top:1px solid #254663;padding:18px 0 22px}.decision-journey{display:flex;justify-content:center;align-items:center;gap:22px}.decision-journey button{background:none;border:0;color:#d2e6f6;font-size:13px;display:flex;align-items:center;gap:9px}.decision-journey button>span{font-size:25px;color:#10caff;text-shadow:0 0 15px #00aaff}.decision-journey i{width:30px;height:1px;background:linear-gradient(90deg,#173b5e,#149ad1)}footer>p{text-align:center;font-size:10px;color:#809fb9;margin:15px 0 0}dialog{border:1px solid #3e7798;border-radius:15px;background:#0b2540;color:#eaf6ff;max-width:610px;width:calc(100% - 32px);padding:25px;box-shadow:0 25px 90px #0009}dialog::backdrop{background:#030d1ccc;backdrop-filter:blur(4px)}.dialog-top{display:flex;justify-content:space-between;gap:20px;align-items:start}.dialog-top h2{font-size:22px;margin:0}.dialog-top button{background:none;border:0;color:#c8e8ff;font-size:28px;padding:0;line-height:1}dialog p,dialog li{font-size:15px;color:#c3d9e8}dialog .formula{padding:14px;background:#14364f;color:#9ee8ff;border-radius:7px}button:disabled{opacity:.45;cursor:not-allowed}.row-action{background:#164565;border:1px solid #2e7199;border-radius:5px;color:#bde7fc;padding:5px 9px;font-size:12px}.flow-chip{display:inline-flex;padding:4px 8px;background:#153d56;border:1px solid #2b687f;border-radius:5px;font-size:11px;color:#92dcee}@media(min-width:1650px){.home-main{grid-template-columns:2fr 1fr}.page-heading{padding-top:30px}.kpi{min-height:120px}}@media(max-width:1200px){.app-header{flex-wrap:wrap;gap:12px;padding:14px 22px}.app-header nav{order:3;flex-basis:100%;justify-content:start;overflow:auto}.demo-chip{margin-left:auto}.home-main{grid-template-columns:minmax(0,1.5fr) minmax(285px,1fr)}.kpi{padding:14px;gap:10px}.kpi-icon{width:34px;font-size:28px}.kpi-label{font-size:12px}.kpi-number{font-size:29px}.kpi-state{float:none;padding-top:0;display:block}.delay-bar{grid-template-columns:110px 1fr 40px}.action-fields{grid-template-columns:1fr 1fr}}@media(max-width:900px){.home-main,.home-bottom{grid-template-columns:1fr}.kpi-grid,.metric-list{grid-template-columns:repeat(2,1fr)}.three-col{grid-template-columns:1fr 1fr}.page-heading h1{font-size:28px}.data-status{padding:10px}.global-filters{gap:10px}.global-filters label{flex:1;min-width:135px}.global-filters #callFilter{max-width:none}.decision-journey{gap:10px}.decision-journey i{width:15px}.two-col{grid-template-columns:1fr}}@media(max-width:600px){main{padding:0 14px}.app-header{padding:12px 14px}.brand>span{font-size:23px}.brand>svg{width:45px}.demo-chip{font-size:8px}.app-header nav button{padding:8px 12px}.page-heading{align-items:start;flex-direction:column;gap:13px;padding:20px 0}.page-heading h1{font-size:27px}.page-heading p{font-size:14px}.data-status{border-radius:8px;flex-direction:row;padding:7px 10px}.data-status small{display:none}.status-symbol{width:23px;height:23px;font-size:16px}.kpi-grid{gap:10px}.kpi{display:block;position:relative;padding:14px;min-height:125px}.kpi-icon{position:absolute;right:9px;top:11px;font-size:23px;width:25px;height:25px;opacity:.65}.kpi-label{padding-right:22px;font-size:11px;min-height:30px}.kpi-number{font-size:31px}.kpi-unit{font-size:10px}.panel{padding:15px}.panel h2{font-size:16px}.decision-controls{gap:12px}.control-value output{font-size:20px}.stepper{width:24px;height:24px}.comparison-pair{gap:10px}.three-col{grid-template-columns:1fr}.action-fields{grid-template-columns:1fr}.decision-journey{flex-wrap:wrap;gap:11px}.decision-journey button{font-size:11px;gap:5px}.decision-journey button>span{font-size:21px}.decision-journey i{display:none}.vessel-identity{padding:18px}.vessel-identity h2{font-size:23px}.vessel-badge{width:85px}.metric-list{gap:10px}.metric-small{padding:13px}.metric-small strong{font-size:22px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media print{body{background:white;color:#123}.app-header nav,.global-filters,.decision-journey,.demo-chip,.info-button,.download-row{display:none}.app-header{background:white}.brand{color:#123}.data-status{display:none}main{max-width:none;padding:0}.panel,.kpi,.metric-small,.action-item{background:white;color:#123;box-shadow:none;break-inside:avoid}.panel p,.caption,.kpi-label,.kpi-unit,td,.metric-small span{color:#234}.page-heading p{color:#345}th{background:#eee;color:#123}.home-main,.home-bottom{display:block}.panel{margin-bottom:15px}footer p{color:#345}}
+.global-filters input,.global-filters select,.app-header nav button,.button,.primary,.filter-row input,.filter-row select,.action-item input,.action-item select,.action-item textarea{font-size:14px}.kpi-label{font-size:14px}.delay-bar{font-size:13px}.decision-controls label{font-size:14px}table{font-size:14px}.pv-scene-cranes button{font-size:12px!important}.home-main>#sceneHost{display:flex;flex-direction:column;justify-content:center;min-width:0}.kpi-icon svg{width:100%;height:100%}@media(max-width:700px){.kpi-label{font-size:12px}.decision-controls label{font-size:12px}.global-filters input,.global-filters select{font-size:14px}}
+.live-console{display:flex;justify-content:space-between;gap:16px;align-items:center;background:linear-gradient(110deg,#13354a,#0b203a);border:1px solid #2c6a85;border-radius:10px;padding:13px 17px;margin-bottom:17px}.live-console>div:first-child{display:flex;align-items:center;gap:12px}.live-status-mark{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:#1c4563;color:#84c9f0;font-size:16px}.live-console.running{border-color:#2ca685}.live-console.running .live-status-mark{color:#8affc8;background:#155140;box-shadow:0 0 13px #32e19e30}.live-console b{font-size:14px}.live-console small{display:block;font-size:11px;color:#a7c4da;max-width:520px}.live-console-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.live-console-actions>span{font-size:11px;color:#8ee7c5}.live-console-actions button{font-size:12px;padding:8px 11px}.scene-selectors{display:flex;align-items:end;gap:12px;padding:12px 14px;border:1px solid #245372;background:#102e47;border-radius:10px 10px 0 0}.scene-selectors label{display:flex;flex-direction:column;gap:5px;color:#b2cfe5;font-size:12px;flex:1}.scene-selectors select{width:100%;min-width:0;border:1px solid #356b89;background-color:#0b223c;color:#edf8ff;border-radius:6px;padding:8px 10px;font-size:13px}.scene-selectors>span{font-size:10px;color:#8ba9bf;max-width:180px}.act-now{border:1px solid #2a9b7f;border-radius:13px;background:linear-gradient(125deg,#113f42,#0b2942);padding:25px;margin-bottom:20px}.act-now-title{display:flex;justify-content:space-between;align-items:start;gap:20px}.act-now h2{font-size:25px;line-height:1.3;margin:8px 0}.act-now p{font-size:14px;color:#c3dbe8}.act-now .eyebrow{color:#7deec6}.act-now ol{display:grid;gap:11px;margin:20px 0;padding-left:23px}.act-now li{padding-left:8px;color:#e3f2fa;font-size:15px}.act-now li::marker{color:#6ee7be;font-weight:750}.act-followup{padding:12px 17px;background:#0c253a;border-radius:8px;margin-bottom:18px}.act-followup p{margin:6px 0;font-size:13px}.act-now .caption{font-size:11px;color:#91b5c7;margin-bottom:0}@media(max-width:900px){.live-console{align-items:start;flex-direction:column}.live-console-actions{width:100%;justify-content:flex-end}.live-console-actions>span{margin-right:auto}.scene-selectors{flex-wrap:wrap}.scene-selectors>span{max-width:none;flex-basis:100%}}@media(max-width:600px){.scene-selectors{padding:11px;gap:10px}.scene-selectors label{flex-basis:100%}.act-now{padding:18px}.act-now-title{flex-direction:column;gap:10px}.act-now h2{font-size:22px}.live-console small{font-size:10px}.live-console-actions button{font-size:11px}.live-console-actions>span{flex-basis:100%}}
+.scene-wide{margin-bottom:18px;width:100%;min-width:0}.scene-wide .scene-selectors{padding:14px 18px}.scene-wide .scene-selectors label{font-size:14px}.scene-wide .scene-selectors select{font-size:14px}.home-main{grid-template-columns:1fr 1fr}.scene-wide .pv-scene{width:100%}.equipment-section{margin-bottom:18px}.equipment-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.equipment-grid>article{border:1px solid #315877;border-radius:12px;background:#102c44;overflow:hidden;padding:14px;display:flex;flex-direction:column;gap:12px}.equipment-grid>article>.button{margin-top:auto}.action-measure-note{padding:12px 15px;border:1px solid #326b78;background:#103443;border-radius:8px;color:#b9e7dc!important;font-size:13px!important}.pattern-panel{margin-bottom:18px}.home-bottom>.pattern-panel{margin-bottom:0}.page-heading p{max-width:800px}.home-main .diagnostic .delay-bar{grid-template-columns:140px 1fr 55px}.home-main .diagnostic{min-height:300px}@media(max-width:1000px){.home-main{grid-template-columns:1fr}.equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.equipment-grid{grid-template-columns:1fr}.scene-wide .scene-selectors{padding:12px}.home-main .diagnostic .delay-bar{grid-template-columns:120px 1fr 50px}.home-main .diagnostic{min-height:0}}
+
+</style><style data-source="css/scene.css">
+/* Puerto en primer plano; buque y mar al fondo. Cada grúa tiene su ciclo. */
+.pv-scene{border:1px solid #159dd7;border-radius:15px;overflow:hidden;background:#061a37;min-width:0;box-shadow:0 0 20px #009ae914,inset 0 0 18px #007db30a}.pv-scene-image{position:relative;aspect-ratio:1200/620;min-height:320px;isolation:isolate;overflow:hidden;background:#0b3150}.pv-terminal-drawing{width:100%;height:100%;display:block;margin:0}.pv-crane-shadow{fill:none;stroke:#05192A;stroke-width:10;stroke-linejoin:round}.pv-crane-frame{fill:none;stroke:var(--crane-color);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.pv-gantry.is-focused .pv-crane-frame{filter:drop-shadow(0 0 2px #58D7FF)}.pv-gantry.is-alert .pv-crane-frame{filter:drop-shadow(0 0 2px #F4A53E)}.pv-gantry.is-stopped .pv-crane-frame{stroke:#FF8C70;filter:drop-shadow(0 0 2px #F57459)}
+.pv-trolley{transform:translateX(75px);animation:pvTrolleyTransfer 24s ease-in-out infinite;animation-delay:var(--cycle-delay);animation-play-state:var(--cycle-state)}.pv-hoist-cable{transform-origin:0 135px;animation:pvCableTransfer 24s ease-in-out infinite;animation-delay:var(--cycle-delay);animation-play-state:var(--cycle-state)}.pv-spreader{transform:translateY(160px);animation:pvSpreaderTransfer 24s ease-in-out infinite;animation-delay:var(--cycle-delay);animation-play-state:var(--cycle-state)}.pv-transfer-cargo{animation:pvCargoInAir 24s steps(1,end) infinite;animation-delay:var(--cycle-delay);animation-play-state:var(--cycle-state)}.pv-ship-cargo{animation:pvCargoOnShip 24s steps(1,end) infinite;animation-delay:var(--cycle-delay);animation-play-state:var(--cycle-state)}.pv-terminal-truck{animation:pvTruckRelay 24s linear infinite;animation-delay:var(--cycle-delay);animation-play-state:var(--cycle-state)}.pv-truck-cargo{animation:pvCargoOnTruck 24s steps(1,end) infinite;animation-delay:var(--cycle-delay);animation-play-state:var(--cycle-state)}
+@keyframes pvTrolleyTransfer{0%{transform:translateX(75px)}12.5%,37.5%{transform:translateX(-40px)}50%,100%{transform:translateX(75px)}}
+@keyframes pvCableTransfer{0%,12.5%{transform:scaleY(1)}25%{transform:scaleY(3.48)}37.5%,50%{transform:scaleY(1)}62.5%{transform:scaleY(12.8)}75%,100%{transform:scaleY(1)}}
+@keyframes pvSpreaderTransfer{0%,12.5%{transform:translateY(160px)}25%{transform:translateY(222px)}37.5%,50%{transform:translateY(160px)}62.5%{transform:translateY(455px)}75%,100%{transform:translateY(160px)}}
+@keyframes pvCargoInAir{0%,24.999%{opacity:0}25%,62.499%{opacity:1}62.5%,100%{opacity:0}}
+@keyframes pvCargoOnShip{0%,24.999%{opacity:1}25%,100%{opacity:0}}
+@keyframes pvCargoOnTruck{0%,62.499%{opacity:0}62.5%,74.999%{opacity:1}75%,100%{opacity:0}}
+@keyframes pvTruckRelay{0%,62.5%{transform:translateX(0);opacity:1}73.5%{transform:translateX(430px);opacity:0}75%{transform:translateX(-430px);opacity:0}87.5%,100%{transform:translateX(0);opacity:1}}
+.pv-equipment-id{font:750 15px system-ui;fill:#D9EFFC;paint-order:stroke;stroke:#17394E;stroke-width:3px}.pv-equipment-state{font:11px system-ui;fill:#9ED4E8}.pv-equipment-state.is-delay{fill:#FFC0A7}.pv-equipment-cause{font:11px system-ui;fill:#FFDECA;paint-order:stroke;stroke:#17394E;stroke-width:3px}.pv-scene-scale{position:absolute;z-index:4;top:12px;left:12px;display:flex;gap:8px;align-items:center;max-width:calc(100% - 24px);padding:7px 11px;border:1px solid #49b9e9a3;border-radius:9px;background:#03224fea;color:#e5f6ff;font-size:13px;line-height:1.3;box-shadow:0 4px 14px #020d2333}.pv-scene-scale>svg{width:24px;height:22px;flex:none;color:#69dcff}.pv-scene-scale span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pv-scene-scale b{font-weight:650}.pv-scene-callout{position:absolute;z-index:4;right:12px;top:12px;display:flex;gap:8px;max-width:245px;padding:9px 12px;border:1px solid #35c7a6;border-radius:10px;background:linear-gradient(120deg,#073c36f5,#062b36f0);color:#c8fff0;box-shadow:0 5px 24px #0005}.pv-scene-callout.is-alert{border-color:#ffae37;background:linear-gradient(120deg,#683509f5,#351c0df0);color:#ffce78;box-shadow:0 0 15px #ff8c223b}.pv-scene-callout-icon{display:grid;place-items:center;width:25px;height:25px;border-radius:6px;background:#2bc296;color:#032a20;font-size:18px;font-weight:800;flex:none}.pv-scene-callout.is-alert .pv-scene-callout-icon{background:#ffc148;color:#5c2c00}.pv-scene-callout strong{display:block;font-size:16px;line-height:1.2}.pv-scene-callout span:not(.pv-scene-callout-icon){display:block;font-size:12px;color:#f3f8ff;line-height:1.4;margin-top:3px}.pv-scene-callout small{display:block;font-size:11px;color:#b9d6e0;margin-top:2px}.pv-scene-callout.is-alert small{color:#ffd4a5}.pv-scene-art-note{position:absolute;bottom:8px;left:12px;z-index:4;color:#d6efff;font-size:11px;line-height:1.3;background:#03152dbd;border-radius:4px;padding:4px 7px}.pv-scene-cranes{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;background:linear-gradient(90deg,#061d3c,#082b4b);border-top:1px solid #137eb148;min-width:0}.pv-scene-cranes>span{font-size:12px;line-height:1.3;color:#97c9e2}.pv-scene-cranes>div{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.pv-scene-cranes button{border:1px solid #205b83;border-radius:6px;padding:7px 9px;background:#0b2949;color:#c5e8fa;font:600 12px/1.2 system-ui;cursor:pointer}.pv-scene-cranes button.is-below{color:#ffc16c;border-color:#745128}.pv-scene-cranes button.is-selected{background:#007bbc;border-color:#52c5f2;color:#fff}.pv-scene-cranes button.is-stopped{color:#FFC3AD;border-color:#D3755B;background:#512E2A}.pv-scene button:focus-visible{outline:3px solid #ffcb67;outline-offset:3px}.pv-scene-empty{min-height:320px;display:grid;place-items:center;color:#a7cde2;padding:25px}.pv-scene-empty p{margin:0;font-size:15px}
+.pv-equipment{border:1px solid #2E6383;border-radius:13px;background:radial-gradient(ellipse at 50% 55%,#1D4A6566,transparent 70%),#0B243E;overflow:hidden;padding:16px;text-align:center}.pv-equipment-heading{display:flex;justify-content:space-between;gap:10px;align-items:center}.pv-equipment-heading>strong{font-size:18px;color:#E1F4FF}.pv-equipment-heading>span{font-size:11px;color:#94DDBD;background:#164E3E;padding:4px 7px;border-radius:5px}.pv-equipment.is-stopped .pv-equipment-heading>span{background:#633B36;color:#FFD0B8}.pv-equipment>svg{display:block;width:100%;height:230px;margin:0}.pv-equipment-reading{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 0;border-top:1px solid #2B4D66}.pv-equipment-reading>b{font-size:22px;color:#7CE0FB}.pv-equipment-reading>span{font-size:12px;color:#BCD4E6}.pv-equipment>p{font-size:12px;color:#FFCBAD}.pv-equipment>small{font-size:10px;color:#8AAEC6}
+@media(max-width:700px){.pv-scene{overflow:auto}.pv-scene-image{min-width:720px;aspect-ratio:1200/620;min-height:372px}.pv-scene-scale{font-size:12px;max-width:65%}.pv-scene-callout{max-width:225px}.pv-scene-art-note{font-size:10px}.pv-scene-cranes{position:sticky;left:0;align-items:start;flex-direction:column;gap:8px}.pv-scene-cranes>div{justify-content:flex-start}.pv-scene-cranes button{font-size:12px}.pv-equipment>svg{height:220px}}
+@media(prefers-reduced-motion:reduce){.pv-scene *,.pv-equipment *{animation:none!important;transition:none!important}.pv-transfer-cargo,.pv-truck-cargo{opacity:0!important}.pv-ship-cargo{opacity:1!important}.pv-trolley{transform:translateX(-40px)!important}.pv-spreader{transform:translateY(160px)!important}}
+/* La ficha del equipo muestra únicamente la grúa, no una miniatura de la terminal. */
+.pv-equipment .pv-terminal-truck,.pv-equipment .pv-ship-cargo{display:none}
+.pv-equipment .pv-trolley{animation:none;transform:translateX(-15px)}
+.pv-equipment .pv-hoist-cable,.pv-equipment .pv-spreader{animation:none}
+.pv-equipment .pv-transfer-cargo{animation:none;opacity:1}
+
+/* Controles y estados legibles al ampliar la operación. */
+.pv-scene-cranes>span,.pv-scene-cranes button,.pv-scene-scale{font-size:14px}
+.pv-scene-callout span:not(.pv-scene-callout-icon){font-size:14px}
+.pv-scene-callout small,.pv-equipment-reading>span,.pv-equipment>p{font-size:14px}
+.pv-scene-art-note,.pv-equipment>small{font-size:12px}
+.pv-equipment-heading>span{font-size:14px}
+.pv-equipment-state,.pv-equipment-cause{font-size:14px}
+@media(max-width:700px){.pv-scene-cranes button,.pv-scene-scale{font-size:14px}.pv-scene-art-note{font-size:12px}}
+
+</style><style data-source="css/learn.css">
+/* Explicaciones y fichas: estilos limitados a PVLearn. */
+.pv-learn{font-size:16px;line-height:1.55;color:#e8f4ff}.pv-learn h2{font-size:22px;line-height:1.25;margin:7px 0 10px;color:#f4f9ff}.pv-learn h3{font-size:22px;line-height:1.2;margin:0}.pv-learn h4{font-size:17px;line-height:1.3;margin:14px 0 8px}.pv-learn p{margin:10px 0;color:#bdd2e6;font-size:15px}.pv-learn-eyebrow{font-size:12px;letter-spacing:1.3px;font-weight:750;color:#5ccee9}.pv-learn-intro{margin:5px 0 20px;max-width:1000px}.pv-learn-metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:22px}.pv-learn-metric,.pv-learn-panel,.pv-learn-guide-card{background:linear-gradient(140deg,#10314e,#0b1f37);border:1px solid #2d5876;border-radius:12px;padding:22px;min-width:0}.pv-learn-gmph{border-top:3px solid #33baff}.pv-learn-gcr{border-top:3px solid #44d8ac}.pv-learn-ncr{border-top:3px solid #a687f5}.pv-learn-card-heading{display:flex;justify-content:space-between;align-items:start;gap:12px}.pv-learn-card-heading>span{font-size:16px;font-weight:650;color:#eaf6ff}.pv-learn-info{display:grid;place-items:center;width:25px;height:25px;flex:none;border:1px solid #5883a1;border-radius:50%;background:#173e59;color:#bcf1ff;font-size:14px;font-weight:700;padding:0}.pv-learn-code{font-size:17px;font-weight:750;color:#77d8ff;margin-top:16px}.pv-learn-code small{display:block;font-size:13px;line-height:1.4;font-weight:400;color:#b8cfe5;margin-top:2px}.pv-learn-value{font-size:41px;letter-spacing:-1px;font-weight:750;color:white;margin:9px 0 7px;line-height:1.25}.pv-learn-value>span{font-size:14px;font-weight:400;letter-spacing:0;color:#b7d0e5}.pv-learn-state{display:inline-block;background:#25445c;color:#cee3f4;font-size:12px;font-weight:650;border-radius:5px;padding:5px 8px;line-height:1.4}.pv-learn-state.pv-learn-warning{background:#654421;color:#ffe0ad}.pv-learn-state.pv-learn-success{background:#155340;color:#adf8d0}.pv-learn-metric>p{font-size:15px;min-height:70px}.pv-learn-purpose{border-top:1px solid #31516a;padding-top:12px;display:grid;gap:4px;font-size:14px}.pv-learn-purpose b{color:#b5ebdf}.pv-learn-purpose span{color:#c4d9e8}.pv-learn-goal{font-size:13px;color:#91adc4;margin-top:15px}.pv-learn-panel{margin-bottom:22px}.pv-learn-timebar{height:26px;border-radius:8px;overflow:hidden;display:flex;background:#24435e;margin:22px 0 18px}.pv-learn-segment{height:100%;display:block}.pv-learn-work{background:#39cda0}.pv-learn-terminal{background:#f4ac4d}.pv-learn-external{background:#8f94ee}.pv-learn-timelegend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.pv-learn-timelegend>div{display:flex;gap:10px;align-items:start}.pv-learn-timelegend i{display:block;width:12px;height:12px;border-radius:3px;flex:none;margin-top:5px}.pv-learn-timelegend span{font-size:14px;color:#c5d9e9}.pv-learn-timelegend strong{display:block;color:white;font-size:23px;line-height:1.4}.pv-learn-denominators{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:21px;padding-top:18px;border-top:1px solid #31516a}.pv-learn-denominators span{font-size:14px;color:#bad0e5}.pv-learn-denominators b{display:block;font-size:16px;color:#80d9f7;margin-bottom:3px}.pv-learn .pv-learn-note{font-size:13px;color:#8faec5;margin-top:16px}.pv-learn-decision{display:flex;gap:28px;align-items:center;justify-content:space-between;background:linear-gradient(115deg,#143f44,#112d45);border:1px solid #398372;border-radius:12px;padding:25px;margin-bottom:22px}.pv-learn-decision>div{max-width:980px}.pv-learn-button{border:1px solid #46b9cd;background:#0f6f88;color:white;font-size:14px;font-weight:650;border-radius:7px;padding:12px 17px;flex:none}.pv-learn-details summary{cursor:pointer;color:#9ce6fa;font-size:16px;font-weight:600}.pv-learn-table{overflow:auto;max-width:100%;margin-top:18px}.pv-learn-table table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:14px}.pv-learn-table th{background:#112b42;color:#a8c9e0;font-size:12px;letter-spacing:.4px}.pv-learn-table td,.pv-learn-table th{padding:12px;border-bottom:1px solid #2a485e}.pv-learn-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.pv-learn-guide-card .pv-learn-fullname{font-size:14px;color:#8bb7d1;margin-top:3px}.pv-learn-guide-card p{font-size:14px}.pv-learn-guide-value{font-size:29px;color:#8ceacb;font-weight:750;line-height:1.3;margin:13px 0}.pv-learn-guide-value span{font-size:14px;color:#b3cde1;font-weight:400}.pv-learn-formula{display:grid;gap:5px;padding:12px 14px;background:#0b2034;border:1px solid #284961;border-radius:7px;margin-top:15px;font-size:14px}.pv-learn-formula b{color:#7ad3ec}.pv-learn-formula span{color:#c5dbe9}.pv-learn-guide-card .pv-learn-target{font-size:13px;color:#e3c48a;margin-top:14px}.pv-learn-guide-card small{display:block;font-size:12px;color:#8faec5;margin-top:8px}.pv-learn-guide-notes{background:#112d46;border:1px solid #31516a;padding:15px 22px;border-radius:10px;margin-top:20px}.pv-learn-guide-notes p{font-size:14px}.pv-learn-plan-intro{background:linear-gradient(115deg,#123c4b,#172945);border:1px solid #386a7d;border-radius:12px;padding:24px;margin-bottom:22px}.pv-learn-plan-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;margin:22px 0 0;padding:0}.pv-learn-plan-steps li{display:grid;gap:8px;background:#0c2338;border:1px solid #2d536c;border-radius:9px;padding:16px;align-content:start}.pv-learn-plan-steps b{color:#7de0d4;font-size:15px}.pv-learn-plan-steps span{font-size:14px;color:#c2d7e7}@media(max-width:1050px){.pv-learn-metric-grid{grid-template-columns:1fr}.pv-learn-metric>p{min-height:0}.pv-learn-plan-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-learn-decision{flex-direction:column;align-items:start}}@media(max-width:700px){.pv-learn-guide-grid,.pv-learn-plan-steps{grid-template-columns:1fr}.pv-learn-timelegend,.pv-learn-denominators{grid-template-columns:1fr;gap:15px}.pv-learn-timelegend span{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pv-learn-timelegend strong{font-size:20px}.pv-learn-panel,.pv-learn-metric,.pv-learn-guide-card,.pv-learn-plan-intro{padding:18px}.pv-learn-value{font-size:37px}.pv-learn h2{font-size:21px}.pv-learn-decision{padding:20px}.pv-learn-table td,.pv-learn-table th{padding:10px}}@media print{.pv-learn{color:#123}.pv-learn-panel,.pv-learn-metric,.pv-learn-guide-card,.pv-learn-decision,.pv-learn-plan-intro{background:white;color:#123;break-inside:avoid}.pv-learn h2,.pv-learn p,.pv-learn-value,.pv-learn-guide-value,.pv-learn-timelegend strong{color:#123}.pv-learn-button,.pv-learn-info{display:none}}
+
+</style><style data-source="css/procedures.css">
+/* Soluciones concretas y procedimientos de atención. */
+.solution-center{min-width:0;margin-bottom:24px}
+.solution-intro{padding:4px 0 20px;max-width:900px}
+.solution-intro h2{font-size:26px;line-height:1.25;letter-spacing:-.4px;margin:0 0 9px;color:#f1f7ff}
+.solution-intro p{font-size:16px;line-height:1.6;color:#bfd6e9;margin:0;max-width:760px}
+.solution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.solution-card{display:flex;flex-direction:column;min-width:0;padding:23px;border:1px solid #315b79;border-radius:15px;background:linear-gradient(135deg,#11334d,#0a203a);box-shadow:0 8px 24px #020c1826}
+.solution-card.is-priority{grid-column:1/-1;border-color:#2ba9b8;background:linear-gradient(115deg,#10434a,#102c46 72%);box-shadow:inset 4px 0 #31d3cf,0 8px 24px #020c1826}
+.solution-card-top{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:14px}
+.solution-icon{display:grid;place-items:center;width:58px;height:58px;flex:none;border:1px solid #398baf;border-radius:13px;background:#123e59;color:#72dcff}
+.solution-icon svg{display:block;width:40px;height:40px}
+.solution-card.is-priority .solution-icon{background:#15545a;color:#85ffe0;border-color:#339f98}
+.solution-cause{font-size:14px;line-height:1.45;font-weight:650;color:#8edff5;overflow-wrap:anywhere}
+.solution-cause small,.solution-cause .eyebrow{font-size:14px;line-height:1.4;letter-spacing:.3px;color:#a8d7e5}
+.solution-card h3{font-size:22px;line-height:1.3;letter-spacing:-.3px;color:#f1f8ff;margin:0 0 10px}
+.solution-card>p,.solution-card h3+p{font-size:16px;line-height:1.6;color:#c4d9e9;margin:0 0 14px}
+.solution-context{font-size:14px;line-height:1.5;color:#a9cee5;overflow-wrap:anywhere;margin:0 0 15px}
+.solution-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:15px 0;margin:0 0 17px;border-top:1px solid #2b536e;border-bottom:1px solid #2b536e}
+.solution-facts>div{min-width:0}
+.solution-facts dt,.solution-facts small,.solution-facts span{display:block;font-size:14px;line-height:1.5;color:#a5c7de;margin:0 0 3px}
+.solution-facts dd,.solution-facts strong,.solution-facts b{display:block;font-size:16px;line-height:1.45;font-weight:650;color:#e4f3ff;margin:0;overflow-wrap:anywhere}
+.solution-status{display:inline-flex;align-items:center;align-self:flex-start;gap:7px;max-width:100%;font-size:14px;line-height:1.45;font-weight:650;padding:6px 10px;border:1px solid #3b637f;border-radius:7px;color:#c1d9ec;background:#112e47;overflow-wrap:anywhere}
+.solution-status.is-active{color:#8de8ff;background:#123b55;border-color:#2e8aad}
+.solution-status.is-overdue{color:#ffd1a7;background:#512e20;border-color:#ad6b3c}
+.solution-status.is-reviewed{color:#9cf4c5;background:#123f35;border-color:#2c8f6c}
+.solution-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:17px}
+.solution-actions button,.solution-actions .primary,.solution-actions .button{font-size:15px;line-height:1.35;min-height:44px;padding:11px 17px;white-space:normal}
+.solution-actions .solution-status{align-self:center}
+.solution-scope-note{font-size:14px;line-height:1.55;color:#a8c7df;margin:17px 0 0}
+
+/* Modal: cabecera y controles siempre visibles; pasos con desplazamiento. */
+#procedureDialog.procedure-dialog{width:min(900px,calc(100% - 36px));max-width:900px;max-height:90vh;max-height:90dvh;padding:0;border:1px solid #4b98b6;border-radius:16px;background:#0a2037;color:#edf8ff;box-shadow:0 24px 95px #000b;overflow:hidden}
+#procedureDialog.procedure-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#procedureDialog::backdrop{background:#020a16d9;backdrop-filter:blur(5px)}
+.procedure-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:23px 26px 20px;border-bottom:1px solid #2f5c78;background:linear-gradient(110deg,#123d50,#0c2844)}
+.procedure-header>div{min-width:0}
+.procedure-header .eyebrow{font-size:14px;line-height:1.4;letter-spacing:.5px;color:#83e6d3}
+.procedure-header h2{font-size:25px;line-height:1.3;letter-spacing:-.4px;margin:6px 0 0;color:#f1f9ff;overflow-wrap:anywhere}
+.procedure-header>button{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;border:1px solid #416b85;border-radius:9px;background:#102d45;color:#cde9ff;font-size:27px;line-height:1}
+.procedure-body{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px 26px 25px;scrollbar-color:#37657f #102a41;scrollbar-width:thin}
+.procedure-body p,.procedure-dialog p,.procedure-dialog li{font-size:16px;line-height:1.6;color:#c9dfed}
+.procedure-context{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}
+.procedure-context>*{display:inline-block;border:1px solid #355f7d;border-radius:6px;background:#102d46;color:#bde4f7;padding:5px 9px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.procedure-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px;padding:15px 17px;border:1px solid #2b5572;border-radius:10px;background:#0d2b43}
+.procedure-meta>div{min-width:0}
+.procedure-meta dt,.procedure-meta small{display:block;font-size:14px;line-height:1.4;color:#a6c9df;margin:0 0 5px}
+.procedure-meta dd,.procedure-meta b,.procedure-meta strong{display:block;margin:0;color:#e5f7ff;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.procedure-controls{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:15px;margin:0 0 18px}
+.procedure-controls label{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:14px;line-height:1.45;font-weight:600;color:#bcd8e9}
+.procedure-controls input,.procedure-controls select{width:100%;min-width:0;min-height:45px;border:1px solid #42748e;border-radius:8px;background-color:#081b30;color:#f0f9ff;padding:10px 12px;font-size:16px;line-height:1.4;color-scheme:dark}
+.procedure-controls input::placeholder{color:#9ab5c9;opacity:1}
+.procedure-controls input:disabled,.procedure-controls select:disabled{opacity:.7;cursor:not-allowed}
+.procedure-clock{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap;border-left:4px solid #2fc7dd;border-radius:8px;background:#10354b;padding:13px 16px;margin-bottom:18px}
+.procedure-clock strong{display:block;color:#a8f2ff;font-size:17px;line-height:1.4}
+.procedure-clock span,.procedure-clock small,.procedure-clock time{display:block;color:#bbdbea;font-size:14px;line-height:1.5;margin-top:3px}
+.procedure-clock.is-overdue{border-color:#ffad55;background:#432e25}
+.procedure-clock.is-overdue strong{color:#ffd19b}
+.procedure-clock.is-reviewed{border-color:#43df9b;background:#103d33}
+.procedure-clock.is-reviewed strong{color:#a0f4c6}
+.procedure-progress{margin:0 0 19px;color:#c8deed;font-size:14px;line-height:1.5}
+.procedure-progress strong{color:#e5f7ff;font-size:16px}
+.procedure-progress progress{display:block;appearance:none;-webkit-appearance:none;width:100%;height:9px;border:0;border-radius:7px;overflow:hidden;background:#183c56;margin-top:9px;color:#39d5b1}
+.procedure-progress progress::-webkit-progress-bar{background:#183c56;border-radius:7px}
+.procedure-progress progress::-webkit-progress-value{background:linear-gradient(90deg,#168eff,#39d5b1);border-radius:7px}
+.procedure-progress progress::-moz-progress-bar{background:#39d5b1;border-radius:7px}
+.procedure-steps{list-style:none;display:grid;gap:12px;margin:0 0 22px;padding:0}
+.procedure-steps>li{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:13px;border:1px solid #325b76;border-radius:11px;padding:16px;background:#0d2b43}
+.procedure-step-number{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:9px;border:1px solid #3988aa;background:#124763;color:#a4edff;font-size:17px;font-weight:750;line-height:1}
+.procedure-step-copy{min-width:0}
+.procedure-step-copy h3{font-size:18px;line-height:1.4;margin:1px 0 6px;color:#eff8ff}
+.procedure-step-copy p{font-size:16px;line-height:1.6;margin:0 0 10px;color:#c5dce9;overflow-wrap:anywhere}
+.procedure-step-time{display:block;font-size:14px;line-height:1.45;color:#89d6ef;margin:0 0 10px}
+.procedure-step-confirm{display:flex;gap:10px;align-items:center;width:fit-content;max-width:100%;min-height:40px;border:1px solid #3a617b;border-radius:7px;padding:7px 11px;color:#bed7e8;font-size:14px;line-height:1.4;cursor:pointer;background:#102f48}
+.procedure-step-confirm input{width:19px;height:19px;flex:none;margin:0;accent-color:#38d9aa;cursor:pointer}
+.procedure-step-confirm:has(input:disabled){opacity:.65;cursor:not-allowed}
+.procedure-step-confirm input:disabled{cursor:not-allowed}
+.procedure-steps>li.is-done{border-color:#2f816b;background:#0c332e}
+.procedure-steps>li.is-done .procedure-step-number{border-color:#32977d;background:#155541;color:#9bf4c4}
+.procedure-steps>li.is-done .procedure-step-confirm{border-color:#32876c;color:#a5efd0;background:#123e34}
+.procedure-check{border:1px solid #328577;border-radius:10px;background:#10372f;padding:16px 18px;margin:0 0 14px}
+.procedure-check h3,.procedure-check strong{font-size:17px;line-height:1.4;color:#b2f2d4;margin:0 0 8px}
+.procedure-check p{font-size:16px;line-height:1.6;color:#c6e8d8;margin:7px 0}
+.procedure-safety{border-left:3px solid #e9a14c;border-radius:6px;background:#342c26;padding:12px 16px;font-size:14px;line-height:1.6;color:#f0d6b7;margin:0 0 14px}
+.procedure-safety p{font-size:14px;line-height:1.6;color:#f0d6b7;margin:0}
+.procedure-note{font-size:14px!important;line-height:1.55!important;color:#a5c5db!important;margin:10px 0 0}
+.procedure-footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:16px 26px;border-top:1px solid #2e5c75;background:#0b263f}
+.procedure-footer .primary,.procedure-footer .button,.procedure-footer button{min-height:44px;font-size:15px;line-height:1.35;padding:10px 16px;white-space:normal}
+.procedure-footer button:disabled{opacity:.5;cursor:not-allowed;filter:none}
+#procedureNotice{flex-basis:100%;margin:0;color:#9ce2c3;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#procedureNotice:empty{display:none}
+.solution-center button:focus-visible,.procedure-dialog button:focus-visible,.procedure-dialog input:focus-visible,.procedure-dialog select:focus-visible{outline:3px solid #ffcc75;outline-offset:3px}
+
+@media(max-width:850px){
+ .solution-grid{gap:14px}
+ .solution-card{padding:19px}
+ .solution-card h3{font-size:21px}
+ .procedure-meta{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+ .solution-grid{grid-template-columns:1fr}
+ .solution-card.is-priority{grid-column:auto}
+ .solution-intro h2{font-size:23px}
+ .solution-facts{grid-template-columns:1fr;gap:11px}
+ .solution-actions{align-items:stretch}
+ .solution-actions button{width:100%}
+ #procedureDialog.procedure-dialog{width:calc(100% - 16px);max-height:94vh;max-height:94dvh;border-radius:12px}
+ .procedure-header{padding:18px 17px;gap:12px}
+ .procedure-header h2{font-size:22px}
+ .procedure-header>button{width:38px;height:38px}
+ .procedure-body{padding:18px 17px 20px}
+ .procedure-meta{grid-template-columns:1fr;padding:13px 14px;gap:12px}
+ .procedure-controls{grid-template-columns:1fr}
+ .procedure-steps>li{padding:13px;gap:10px;grid-template-columns:29px minmax(0,1fr)}
+ .procedure-step-number{width:28px;height:29px;font-size:16px;border-radius:7px}
+ .procedure-step-copy h3{font-size:17px}
+ .procedure-step-confirm{width:100%}
+ .procedure-footer{padding:13px 17px;gap:9px}
+ .procedure-footer .primary{flex:1 1 100%}
+ .procedure-footer .button{flex:1}
+ .procedure-clock{padding:12px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .solution-center *,.procedure-dialog *{scroll-behavior:auto;transition:none!important}
+}
+
+.procedure-footer{margin:0;text-align:left}.procedure-footer>div{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;width:100%}.solution-actions>span{font-size:14px;line-height:1.5;color:#b9d8e8}#procedureNotice.is-error{color:#ffd2a8}.procedure-clock>p{margin:0;font-size:14px;line-height:1.5;max-width:390px}
+
+</style></head>
+<body>
+<header class="app-header"><a class="brand" href="#inicio" aria-label="PORTVISION Inicio"><svg viewBox="0 0 64 52" aria-hidden="true"><path d="m5 31 27-7 26 8-9 13H18z" fill="#72d9ff"/><path d="M21 19h22v13H18V24h3z" fill="#e6f7ff"/><path d="M28 11h9v8h-9zm4-8h2v8h-2z" fill="#9edfff"/><path d="M5 47q9-6 18 0t18 0 18 0" fill="none" stroke="#08b9ff" stroke-width="3"/></svg><span>PORT<span>VISION</span><small>De los datos a las decisiones</small></span></a>
+<nav aria-label="Navegación principal"><button data-page="inicio" class="active">Inicio</button><button data-page="escalas">Escalas</button><button data-page="gruas">Grúas</button><button data-page="productividad">Productividad</button><button data-page="demoras">Demoras</button><button data-page="simulador">Simulador</button><button data-page="mejoras">Soluciones</button><button data-page="informes">Informes</button></nav><span class="demo-chip">DEMO ACADÉMICA</span></header>
+<main>
+<section class="page-heading"><div><div class="eyebrow">INTELIGENCIA OPERATIVA DE MUELLE</div><h1 id="pageTitle">Control de productividad de grúas</h1><p id="pageSubtitle">Detecta dónde se pierde tiempo y evalúa cómo recuperar productividad.</p></div><div class="data-status"><span class="status-symbol">✓</span><div><b>Datos simulados</b><small>Sin conexión a una terminal real</small></div></div></section>
+<div id="liveDock"></div>
+<form class="global-filters" id="filters"><label>Período desde<input id="from" type="date" value="2026-11-01" required></label><label>Hasta<input id="to" type="date" value="2026-11-30" required></label><label>Escala / buque<select id="callFilter"><option value="all">Todas las escalas</option></select></label><label>Grúa<select id="craneFilter"><option value="all">Todas las grúas</option></select></label><label>Turno<select id="shiftFilter"><option value="all">Todos</option><option>Día</option><option>Noche</option></select></label><button type="button" class="filter-reset" id="resetFilters">Restablecer</button><p id="filterNotice" role="status"></p></form>
+<div id="content" aria-live="polite"></div>
+<footer><div class="decision-journey"><button data-route="inicio"><span>◎</span>Detectar</button><i></i><button data-route="demoras"><span>⌕</span>Diagnosticar</button><i></i><button data-route="simulador"><span>⚗</span>Simular</button><i></i><button data-route="mejoras"><span>✓</span>Actuar</button><i></i><button data-route="informes"><span>▥</span>Medir</button></div><p>Datos simulados para fines académicos · Meta GMPH de referencia: 22 mov/h · Las proyecciones dependen de los supuestos.</p></footer>
+</main><dialog id="infoDialog"><div class="dialog-top"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Cerrar explicación">×</button></div><div id="dialogBody"></div></dialog>
+<dialog id="procedureDialog" class="procedure-dialog" aria-labelledby="procedureTitle"><header class="procedure-header"><div><span class="eyebrow">PROCEDIMIENTO Y PLAZO</span><h2 id="procedureTitle"></h2></div><button class="button" data-procedure-close aria-label="Cerrar procedimiento">×</button></header><div id="procedureBody" class="procedure-body"></div><footer class="procedure-footer"><p id="procedureNotice" role="status"></p><div><button id="procedureStart" class="primary" data-procedure-start>Iniciar procedimiento</button><button id="procedureFinish" class="primary" data-procedure-finish hidden>Guardar revisión completada</button><button class="button" data-procedure-close>Cerrar</button></div></footer></dialog>
+<script data-source="js/data.js">
+/* PORTVISION — datos sintéticos reproducibles. No representa una terminal real. */
+(function (root) {
+  'use strict';
+  const HOUR = 3600000, DAY = 86400000, SEED = 2026;
+  const vessels = [
+    ['Ocean Star', 4, 'Post-Panamax', 9800, 300],
+    ['Pacific Horizon', 3, 'Panamax', 5200, 265],
+    ['Istmo Express', 2, 'Alimentador', 2400, 185],
+    ['Atlantic Crown', 5, 'Neopanamax', 14200, 360],
+    ['Mar Caribe', 3, 'Panamax', 6000, 275],
+    ['Blue Meridian', 6, 'Gran portacontenedores', 18600, 395],
+    ['Canal Voyager', 4, 'Post-Panamax', 10500, 315],
+    ['Bahía Serena', 2, 'Alimentador', 2800, 195],
+    ['Port Explorer', 5, 'Neopanamax', 13600, 350],
+    ['Costa Aurora', 3, 'Panamax', 5600, 270],
+    ['Horizon Panamá', 6, 'Gran portacontenedores', 19000, 398],
+    ['Coral Wind', 4, 'Post-Panamax', 9600, 305],
+    ['Estrella del Sur', 3, 'Panamax', 5800, 270],
+    ['Marea Norte', 5, 'Neopanamax', 14800, 365],
+    ['Pacific Pearl', 4, 'Post-Panamax', 10000, 310]
+  ];
+  const causes = [
+    ['Falta de camiones', 'terminal'], ['Cambio de turno', 'terminal'],
+    ['Avería', 'terminal'], ['Tapas de escotilla', 'terminal'],
+    ['Clima', 'external'], ['Solicitud de la línea', 'external']
+  ];
+  function dateValue(text) {
+    if (typeof text !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(text)) return NaN;
+    const value = Date.parse(text + 'T00:00:00Z');
+    return Number.isFinite(value) && new Date(value).toISOString().slice(0, 10) === text ? value : NaN;
+  }
+  function makeRandom(seed) {
+    let value = seed >>> 0;
+    return function () { value = (Math.imul(value, 1664525) + 1013904223) >>> 0; return value / 4294967296; };
+  }
+  function generate(from, to) {
+    const start = dateValue(from), end = dateValue(to);
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start > end) return [];
+    const days = Math.round((end - start) / DAY) + 1, count = Math.min(15, days);
+    return Array.from({ length: count }, function (_, index) {
+      const date = start + (count === 1 ? 0 : Math.floor(index * (days - 1) / (count - 1))) * DAY;
+      const random = makeRandom((SEED ^ (date / DAY) ^ Math.imul(index + 1, 2654435761)) >>> 0);
+      const vessel = vessels[index % vessels.length];
+      const dateKey = new Date(date).toISOString().slice(0, 10);
+      const id = 'E-' + dateKey.replace(/-/g, '');
+      const ata = date + (5 + random() * 2) * HOUR;
+      const atb = ata + (0.7 + random() * 1.8) * HOUR;
+      const commence = Math.round(atb + (0.5 + random() * 1.4) * HOUR);
+      const cranes = Array.from({ length: vessel[1] }, function (_, craneIndex) {
+        const craneId = 'STS-' + String(craneIndex + 1).padStart(2, '0');
+        const activeRate = 29.5 + random() * 5;
+        const activeHours = 11 + random() * 8;
+        const moves = Math.round(activeRate * activeHours);
+        const netMs = Math.round(moves / activeRate * HOUR);
+        const severity = (craneIndex === 2 ? 1.25 : 0.85) * (0.7 + random() * 0.6);
+        const durations = [
+          (2.8 + random() * 2.8) * severity,
+          (1.4 + random() * 1.4) * severity,
+          (0.6 + random() * 1.3) * severity,
+          (0.4 + random() * 0.7) * severity,
+          (0.5 + random() * 0.7),
+          (0.25 + random() * 0.65)
+        ].map(function (h) { return Math.max(60000, Math.round(h * HOUR)); });
+        const workGap = Math.floor(netMs / 7);
+        let cursor = commence + workGap;
+        const delays = causes.map(function (cause, eventIndex) {
+          const begin = cursor, finish = begin + durations[eventIndex];
+          cursor = finish + workGap;
+          return {
+            id: id + '-' + craneId + '-D' + (eventIndex + 1), cause: cause[0], type: cause[1],
+            start: new Date(begin).toISOString(), end: new Date(finish).toISOString(),
+            hours: durations[eventIndex] / HOUR
+          };
+        });
+        const grossMs = netMs + durations.reduce(function (a, b) { return a + b; }, 0);
+        return {
+          id: craneId, shift: craneIndex % 2 === 0 ? 'Día' : 'Noche', working: true, status: 'operativa',
+          moves: moves, grossHours: grossMs / HOUR,
+          startedAt: new Date(commence).toISOString(), endedAt: new Date(commence + grossMs).toISOString(),
+          delays: delays
+        };
+      });
+      const complete = Math.max.apply(null, cranes.map(function (c) { return Date.parse(c.endedAt); }));
+      const atd = complete + (0.5 + random() * 1.2) * HOUR;
+      return {
+        id: id, code: 'E' + String(index + 1).padStart(2, '0'), name: vessel[0],
+        sizeClass: vessel[2], capacityTEU: vessel[3], lengthMeters: vessel[4],
+        ata: new Date(ata).toISOString(), atb: new Date(atb).toISOString(),
+        commence: new Date(commence).toISOString(), complete: new Date(complete).toISOString(),
+        atd: new Date(atd).toISOString(), trucksPerCrane: 4, cranes: cranes
+      };
+    });
+  }
+  const api = { seed: SEED, from: '2026-11-01', to: '2026-11-30', generate: generate };
+  api.calls = generate(api.from, api.to);
+  root.PVData = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+</script><script data-source="js/model.js">
+/* PORTVISION — fórmulas académicas: agregación por cociente de sumas. */
+(function (root) {
+  'use strict';
+  const HOUR = 3600000, sum = (items, pick) => items.reduce((value, item) => value + pick(item), 0);
+  const ratio = (moves, time) => Number.isFinite(moves) && Number.isFinite(time) && moves >= 0 && time > 0 ? moves / time : null;
+  const hours = (start, end) => (Date.parse(end) - Date.parse(start)) / HOUR;
+  function validRecord(row) {
+    if (![row.moves, row.grossHours].every(Number.isFinite) || row.moves < 0 || row.grossHours <= 0 || !Array.isArray(row.delays)) return false;
+    if (row.startedAt || row.endedAt) {
+      const begin = Date.parse(row.startedAt), finish = Date.parse(row.endedAt);
+      if (!Number.isFinite(begin) || !Number.isFinite(finish) || finish <= begin || Math.abs((finish - begin) / HOUR - row.grossHours) > 1e-7) return false;
+    }
+    const ids = new Set(), events = row.delays.slice().sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+    let previousEnd = -Infinity, total = 0;
+    for (const event of events) {
+      const start = Date.parse(event.start), end = Date.parse(event.end);
+      if (!event.id || ids.has(event.id) || !['terminal', 'external'].includes(event.type) || !event.cause || !Number.isFinite(start) || !Number.isFinite(end) || end <= start || start < previousEnd || !Number.isFinite(event.hours) || event.hours <= 0 || Math.abs(hours(event.start, event.end) - event.hours) > 1e-7) return false;
+      if (row.startedAt && start < Date.parse(row.startedAt) || row.endedAt && end > Date.parse(row.endedAt)) return false;
+      ids.add(event.id); previousEnd = end; total += event.hours;
+    }
+    return row.grossHours - total > 0;
+  }
+  function rows(calls, filters = {}) {
+    const crane = filters.crane || 'all', shift = filters.shift || 'all';
+    return calls.flatMap(call => call.cranes.filter(c => (crane === 'all' || c.id === crane) && (shift === 'all' || c.shift === shift)).map(c => {
+      const terminal = sum(c.delays.filter(d => d.type === 'terminal'), d => d.hours), external = sum(c.delays.filter(d => d.type === 'external'), d => d.hours);
+      return { ...c, crane: c.id, callId: call.id, code: call.code, vessel: call.name, vesselName: call.name, terminalHours: terminal, externalHours: external, netHours: c.grossHours - terminal - external, valid: validRecord(c) };
+    }));
+  }
+  function aggregate(records) {
+    const eventIds = records.flatMap(r => Array.isArray(r.delays) ? r.delays.map(d => d.id) : []);
+    const valid = records.length > 0 && records.every(validRecord) && new Set(eventIds).size === eventIds.length;
+    const moves = sum(records, r => r.moves), gross = sum(records, r => r.grossHours);
+    const terminal = sum(records, r => sum(r.delays.filter(d => d.type === 'terminal'), d => d.hours));
+    const external = sum(records, r => sum(r.delays.filter(d => d.type === 'external'), d => d.hours));
+    const net = gross - terminal - external;
+    return { moves, gross, terminal, external, net, gmph: valid ? ratio(moves, gross) : null, gcr: valid ? ratio(moves, gross - external) : null, ncr: valid ? ratio(moves, net) : null, valid, craneRecords: records.length };
+  }
+  function vesselMetrics(calls) {
+    const a = aggregate(rows(calls)), berthHours = sum(calls, c => hours(c.atb, c.atd)), operatingHours = sum(calls, c => hours(c.commence, c.complete));
+    const pre = calls.length ? sum(calls, c => hours(c.atb, c.commence)) / calls.length : null;
+    const post = calls.length ? sum(calls, c => hours(c.complete, c.atd)) / calls.length : null;
+    const longCraneHours = sum(calls, c => Math.max(0, ...c.cranes.map(g => g.grossHours)));
+    return { bp: ratio(a.moves, berthHours), vor: ratio(a.moves, operatingHours), pre, post, intensity: ratio(a.gross, longCraneHours), moves: a.moves, berthHours, operatingHours, longCraneHours, callCount: calls.length };
+  }
+  function causes(records) {
+    const grouped = new Map();
+    records.forEach(r => r.delays.forEach(d => {
+      const key = d.cause + '|' + d.type;
+      if (!grouped.has(key)) grouped.set(key, { cause: d.cause, type: d.type, hours: 0, events: 0 });
+      const group = grouped.get(key); group.hours += d.hours; group.events++;
+    }));
+    const values = [...grouped.values()], total = sum(values, d => d.hours);
+    return values.sort((a, b) => b.hours - a.hours).map(d => ({ ...d, percent: total ? d.hours / total * 100 : 0 }));
+  }
+  function simulate(calls, options = {}) {
+    const trucks = Number(options.trucks ?? 6), turnMinutes = Number(options.turnMinutes ?? 30), breakdownReduction = Number(options.breakdownReduction ?? 20);
+    const parameters = { trucks, turnMinutes, breakdownReduction };
+    const assumptions = [
+      'Referencia académica: 4 camiones por grúa y 45 minutos por relevo.',
+      'Espera de camiones propuesta = espera registrada × 4 / camiones; sensibilidad acotada a 2–10 camiones.',
+      'Demora por cambio de turno propuesta = demora registrada × minutos de relevo / 45.',
+      'La reducción de averías se aplica solo a horas registradas como Avería.',
+      'Se conservan movimientos, tiempo de trabajo activo y demoras no terminales.',
+      'El ahorro se expresa en horas-grúa, no en horas de estadía de buque; no constituye una predicción garantizada.'
+    ];
+    const original = rows(calls), base = aggregate(original);
+    const validParameters = Number.isFinite(trucks) && trucks >= 2 && trucks <= 10 && Number.isFinite(turnMinutes) && turnMinutes >= 0 && turnMinutes <= 90 && Number.isFinite(breakdownReduction) && breakdownReduction >= 0 && breakdownReduction <= 100;
+    if (!validParameters || !base.valid) return { base, proposed: { ...base, gmph: null, gcr: null, ncr: null, valid: false }, changes: [], savedCraneHours: null, deltaGmph: null, percentGain: null, parameters, assumptions, valid: false };
+    const after = original.map(r => {
+      let delayTotal = 0;
+      const delays = r.delays.map(d => {
+        let value = d.hours;
+        if (d.type === 'terminal') {
+          if (d.cause === 'Falta de camiones') value *= 4 / trucks;
+          else if (d.cause === 'Cambio de turno') value *= turnMinutes / 45;
+          else if (d.cause === 'Avería') value *= 1 - breakdownReduction / 100;
+        }
+        delayTotal += value;
+        return { ...d, hours: value };
+      });
+      return { ...r, grossHours: r.netHours + delayTotal, delays };
+    });
+    // El escenario altera duraciones, no inventa nuevas marcas temporales de eventos.
+    // Se agregan directamente sus duraciones para no tratarlas como eventos históricos.
+    const terminal = sum(after, r => sum(r.delays.filter(d => d.type === 'terminal'), d => d.hours));
+    const external = sum(after, r => sum(r.delays.filter(d => d.type === 'external'), d => d.hours));
+    const gross = base.net + terminal + external;
+    const proposed = { moves: base.moves, gross, terminal, external, net: base.net, gmph: ratio(base.moves, gross), gcr: ratio(base.moves, gross - external), ncr: ratio(base.moves, base.net), valid: true, craneRecords: base.craneRecords };
+    const beforeCauses = causes(original), afterCauses = causes(after);
+    const changes = beforeCauses.map(d => { const next = afterCauses.find(n => n.cause === d.cause && n.type === d.type); return { cause: d.cause, type: d.type, before: d.hours, after: next ? next.hours : 0, saved: d.hours - (next ? next.hours : 0) }; });
+    const deltaGmph = proposed.gmph - base.gmph;
+    return { base, proposed, changes, savedCraneHours: base.gross - proposed.gross, deltaGmph, percentGain: base.gmph ? deltaGmph / base.gmph * 100 : null, parameters, assumptions, valid: true };
+  }
+  const api = { rows, aggregate, vesselMetrics, causes, simulate, validRecord, ratio, hours };
+  root.PVModel = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+</script><script data-source="js/scene.js">
+/* Vista desde el puerto hacia el mar. Las cargas y los camiones son ilustrativos;
+   estados y rendimiento proceden del modelo, nunca se modifican aquí los KPI. */
+(function(root){
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const number=v=>Number.isFinite(v)?v.toLocaleString('es-PA',{minimumFractionDigits:1,maximumFractionDigits:1}):'N/D';
+  const colors=['#45B6D5','#EA9C49','#61B798','#B77C78','#7F9EC4','#D5B66C'];
+  const clocks=new Map();let renderId=0;
+  function rate(c){return Number.isFinite(c?.moves)&&c.moves>=0&&Number.isFinite(c?.grossHours)&&c.grossHours>0?c.moves/c.grossHours:null;}
+  function clock(callId,c,index,live,elapsed){const key=String(callId)+'|'+c.id,stopped=live&&c.liveState==='demora';let m=clocks.get(key);if(!m||elapsed<m.last){m={time:live?elapsed+index*2.2:0,last:elapsed,stopped};}else{if(live&&!m.stopped)m.time+=Math.max(0,elapsed-m.last);m.last=elapsed;m.stopped=stopped;}clocks.set(key,m);return {time:m.time,stopped,paused:!live||stopped};}
+  function cargo(x,y,color,small=false){const w=small?48:66,h=small?23:30;return `<g transform="translate(${x} ${y})"><path d="M${-w/2} 0h${w}v${h}h${-w}z" fill="${color}" stroke="#173448" stroke-width="1.4"/><path d="m${-w/2} 0 7-5h${w}l-7 5z" fill="#DFEFF0" opacity=".55"/><path d="m${w/2} 0 7-5v${h}l-7 5z" fill="#071A2A" opacity=".55"/>${Array.from({length:small?5:7},(_,i)=>{const x=-w/2+7+i*(w-14)/(small?4:6);return `<path d="M${x} 4v${h-8}" stroke="#1A3F4E" stroke-opacity=".45" stroke-width="2"/><path d="M${x+2} 4v${h-8}" stroke="#F1FFFF" stroke-opacity=".2"/>`}).join('')}</g>`;}
+  function gantry(c,bay,index,focus,goal,state){const r=rate(c),below=c.id===focus?.id&&Number.isFinite(r)&&r<goal,selected=c.id===focus?.id,stop=state.stopped,color=stop?'#FF8C70':below?'#FFAF38':selected?'#5BDCFF':'#5C9FBD',reason=String(c.liveCause||'Demora registrada'),delay=-(state.time%24),phase=Math.floor((state.time%24)/3),status=stop?'Detenida: '+reason:['Trolley hacia el buque','Bajando hacia la cubierta','Sujetando y elevando la carga','Trasladando hacia el camión','Depositando en la plataforma','Camión sale cargado','Llega otro camión vacío','Equipo listo para el siguiente ciclo'][phase];return `<g class="pv-gantry ${below?'is-alert':''} ${selected?'is-focused':''} ${stop?'is-stopped':''}" transform="translate(${bay} 0)" style="--crane-color:${color};--cycle-delay:${delay}s;--cycle-state:${state.paused?'paused':'running'}"><title>${esc(c.id)} · ${esc(status)} · ${number(r)} mov/h</title><ellipse cx="55" cy="462" rx="70" ry="13" fill="${color}" opacity="${selected||stop?'.23':'.07'}"/><path class="pv-crane-shadow" d="M8 462 28 126h55l25 336M28 126 56 46 83 126M56 46v416M-90 126h231"/><path class="pv-crane-frame" d="M8 462 28 126h55l25 336M28 126 56 46 83 126M56 46v416M-90 126h231"/><path d="m-90 126 146-80 85 80M28 126l80 336M83 126 8 462M28 126h55M24 195h63M20 270h72M16 346h82" fill="none" stroke="${color}" stroke-width="2.3" opacity=".8"/><path d="M-90 137h231M-3 462h29m68 0h29" stroke="#BEDBE5" stroke-width="5"/><path d="M24 111h65v22H24z" fill="#CBDFE9" stroke="#416E88"/><path d="M29 116h14v9H29zm19 0h14v9H48zm19 0h14v9H67z" fill="#2C5877"/><g fill="#142C3E" stroke="#A9C4D3" stroke-width="2.2"><circle cx="6" cy="469" r="5"/><circle cx="20" cy="469" r="5"/><circle cx="101" cy="469" r="5"/><circle cx="116" cy="469" r="5"/></g><circle cx="56" cy="46" r="3.5" fill="#FDE9A5"/><g class="pv-ship-cargo">${cargo(-40,230,colors[index%colors.length])}</g><g class="pv-trolley"><rect x="-11" y="125" width="22" height="10" rx="3" fill="#DDEFF6" stroke="#2F5A75"/><g class="pv-hoist-cable"><path d="M-15 135v25m30-25v25" stroke="#DCECF2" stroke-width="2.1"/></g><g class="pv-spreader"><path d="M-38 0h76l-6 8h-64z" fill="#EBA449" stroke="#705022" stroke-width="1.5"/><g class="pv-transfer-cargo">${cargo(0,8,colors[index%colors.length])}</g></g></g><g transform="translate(75 493)"><g class="pv-terminal-truck"><path d="M-42 0h100v9H-42z" fill="#AEC1C8" stroke="#1E3D51" stroke-width="2"/><path d="M60-29h27l18 18v20H60z" fill="#F1C661" stroke="#324B5B" stroke-width="2"/><path d="M66-24h16l12 13H66z" fill="#46778D"/><path d="M65-4h34" stroke="#FFE29C" stroke-width="2"/><circle cx="-27" cy="15" r="10" fill="#102532" stroke="#B1C6CF" stroke-width="3"/><circle cx="35" cy="15" r="10" fill="#102532" stroke="#B1C6CF" stroke-width="3"/><circle cx="87" cy="15" r="10" fill="#102532" stroke="#B1C6CF" stroke-width="3"/><g class="pv-truck-cargo">${cargo(0,-30,colors[index%colors.length])}</g></g></g><text class="pv-equipment-id" x="55" y="550" text-anchor="middle">${esc(c.id)}</text><text class="pv-equipment-state ${stop?'is-delay':''}" x="55" y="568" text-anchor="middle">${stop?'En demora':state.paused?'Ciclo ilustrativo':'Ciclo de carga'}</text>${stop?`<text class="pv-equipment-cause" x="55" y="585" text-anchor="middle">${esc(reason.length>23?reason.slice(0,21)+'…':reason)}</text>`:''}</g>`;}
+  function terminalSvg(call,cranes,focus,goal,live,elapsed,prefix){const n=cranes.length,bay=i=>n===1?500:100+i*900/(n-1);return `<svg class="pv-terminal-drawing" viewBox="0 0 1200 620" role="img" aria-label="Vista desde el puerto hacia el mar: ${n} grúas transfieren contenedores desde el buque a camiones en primer plano"><defs><linearGradient id="${prefix}-sky" x2="0" y2="1"><stop stop-color="#214E72"/><stop offset="1" stop-color="#103854"/></linearGradient><linearGradient id="${prefix}-sea" x2="0" y2="1"><stop stop-color="#17678B"/><stop offset="1" stop-color="#0A3456"/></linearGradient><linearGradient id="${prefix}-dock" x2="0" y2="1"><stop stop-color="#597B8A"/><stop offset="1" stop-color="#24475D"/></linearGradient><linearGradient id="${prefix}-hull" x2="0" y2="1"><stop stop-color="#244C63"/><stop offset="1" stop-color="#0B253C"/></linearGradient></defs><rect width="1200" height="620" fill="url(#${prefix}-sky)"/><path d="M0 107q80-24 180-8t160-5 190 8 190-6 200 4 280-9v41H0z" fill="#2C647D" opacity=".5"/><path d="M0 117h1200v260H0z" fill="url(#${prefix}-sea)"/><path d="M0 145h100m50-9h155m40 14h160m75-10h144m40 15h130m50-12h170" stroke="#80C2D4" stroke-opacity=".25" stroke-width="2"/><path d="m35 268 70-30h972l100 31-46 71H92z" fill="url(#${prefix}-hull)" stroke="#386C84" stroke-width="2"/><path d="m92 322 1039-1-24 22H92z" fill="#8A5045"/><path d="m1061 279 83-8" stroke="#DCEAF0" stroke-width="3"/><path d="M65 187h67v87H54v-63h11z" fill="#C9DFE9"/><path d="M79 160h35v27H79zM95 146h3v14h-3z" fill="#AACDDF"/><path d="M72 201h17v8H72zm25 0h17v8H97zm-25 22h17v8H72zm25 0h17v8H97z" fill="#3C6C88"/>${[0,1,2].map(row=>Array.from({length:16-row*2},(_,i)=>cargo(170+row*53+i*55,245-row*27,colors[(i+row*2)%colors.length],true)).join('')).join('')}<path d="M0 353h1200v267H0z" fill="url(#${prefix}-dock)"/><path d="M0 352h1200" stroke="#B8D1D9" stroke-width="5"/><path d="M0 363h1200" stroke="#16384A" stroke-width="5"/><path d="M0 510h1200M0 535h1200" stroke="#DABF7180" stroke-width="2" stroke-dasharray="26 21"/><path d="M0 448h1200M0 480h1200" stroke="#214258" stroke-width="3"/>${cranes.map((c,i)=>gantry(c,bay(i),i,focus,goal,clock(call.id||call.code,c,i,live,elapsed))).join('')}<text x="22" y="340" fill="#A0CEDF" font-size="12" font-weight="700">BUQUE Y MAR</text><text x="22" y="606" fill="#B7D2E1" font-size="12" font-weight="700">PUERTO · CARRILES DE TRANSPORTE INTERNO</text></svg>`;}
+  function render(call,options={}){if(!call||!Array.isArray(call.cranes)||!call.cranes.length)return '<section class="pv-scene pv-scene-empty"><p>Selecciona una escala para explorar el buque y sus grúas.</p></section>';const goal=Number.isFinite(options.goal)&&options.goal>0?options.goal:22,selected=options.selectedCrane||'all',live=options.live===true,elapsed=Number.isFinite(options.elapsedSeconds)?Math.max(0,options.elapsedSeconds):0,prefix='pv-art-'+(++renderId),cranes=call.cranes.map(c=>({...c,rate:rate(c)})),worst=cranes.filter(c=>Number.isFinite(c.rate)).sort((a,b)=>a.rate-b.rate)[0],focus=selected!=='all'?cranes.find(c=>c.id===selected)||worst:worst,below=focus&&Number.isFinite(focus.rate)&&focus.rate<goal,gap=focus&&Number.isFinite(focus.rate)?(focus.rate/goal-1)*100:null;const label=focus?`${number(focus.rate)} mov/h · ${below?number(Math.abs(gap))+'% bajo la meta':Number.isFinite(gap)?(gap===0?'En la meta':number(gap)+'% sobre la meta'):'sin tasa válida'}`:'Sin tasa válida';return `<section class="pv-scene" data-live="${live}" aria-label="Escena ilustrativa vista desde el puerto"><div class="pv-scene-image">${terminalSvg(call,cranes,focus,goal,live,elapsed,prefix)}<div class="pv-scene-scale"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M3 14h21l-5 7H8zM9 5h9v9H9zM13 1v5M4 23q4-3 8 0t8 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Escala: <b>${esc(call.code||call.id)} · ${esc(call.name)}</b></span></div>${focus?`<div class="pv-scene-callout ${below?'is-alert':'is-good'}"><span class="pv-scene-callout-icon" aria-hidden="true">${below?'!':'✓'}</span><div><strong>${esc(focus.id)}</strong><span>${label}</span><small>${live&&focus.liveState==='demora'?'Detenida: '+esc(focus.liveCause||'Demora registrada'):selected==='all'?'Menor GMPH de esta escala':'Grúa seleccionada'}</small></div></div>`:''}<span class="pv-scene-art-note">Vista desde puerto hacia mar · ${live?'ciclos de carga activos':'representación ilustrativa'} · Datos simulados</span></div><div class="pv-scene-cranes"><span>${cranes.length} grúas asignadas · carga del buque al camión</span><div>${cranes.map(c=>`<button data-scene-crane="${esc(c.id)}" class="${selected===c.id?'is-selected ':''}${Number.isFinite(c.rate)&&c.rate<goal?'is-below':''} ${live&&c.liveState==='demora'?'is-stopped':''}" aria-pressed="${selected===c.id}" title="${esc(c.id)}: ${number(c.rate)} mov/h${live&&c.liveState==='demora'?' · '+esc(c.liveCause||'Demora registrada'):''}">${esc(c.id)}${live&&c.liveState==='demora'?' · Detenida':''}</button>`).join('')}<button data-scene-crane="all" class="${selected==='all'?'is-selected':''}" aria-pressed="${selected==='all'}">Todas</button></div></div></section>`;}
+  function bind(container,onSelect){if(!container||typeof onSelect!=='function')return;container.querySelectorAll('[data-scene-crane]').forEach(button=>button.addEventListener('click',()=>onSelect(button.dataset.sceneCrane)));}
+  function equipment(crane,options={}){if(!crane)return '';const goal=Number.isFinite(options.goal)&&options.goal>0?options.goal:22,r=rate(crane),state=crane.liveState==='demora'?'Detenida':crane.liveState==='operando'?'Operando':'Asignada',reason=String(crane.liveCause||'Demora registrada'),below=Number.isFinite(r)&&r<goal,prefix='pv-equipment-'+(++renderId),c={...crane,rate:r};return `<section class="pv-equipment ${state==='Detenida'?'is-stopped':''}" aria-label="Ilustración del equipo ${esc(crane.id)}"><div class="pv-equipment-heading"><strong>${esc(crane.id)}</strong><span>${state}</span></div><svg viewBox="-15 18 280 520" role="img" aria-label="Grúa STS ${esc(crane.id)} asignada a ${esc(options.vessel||'la escala seleccionada')}">${gantry(c,80,0,c,goal,{time:0,stopped:state==='Detenida',paused:true})}</svg><div class="pv-equipment-reading"><b>${number(r)} mov/h</b><span>${below?'Por debajo de la meta':'Rendimiento registrado'}</span></div>${state==='Detenida'?`<p>${esc(reason)}</p>`:''}<small>Ilustración de equipo · Datos simulados</small></section>`;}
+  root.PVScene={render,bind,equipment};if(typeof module!=='undefined')module.exports=root.PVScene;
+})(typeof window==='undefined'?globalThis:window);
+
+</script><script data-source="js/live.js">
+/* PORTVISION — motor de demostración en vivo, sin conexión a una terminal real.
+   Cada tick avanza cinco minutos simulados; la cadencia de pantalla es independiente. */
+(function (root) {
+  'use strict';
+  const STEP_SECONDS = 300, STEP_MS = STEP_SECONDS * 1000, HOUR_MS = 3600000;
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const LABEL = 'Simulación en vivo';
+  function create(calls) {
+    if (!Array.isArray(calls)) throw new TypeError('La simulación requiere una lista de escalas.');
+    const baseline = clone(calls);
+    return { baseline, calls: clone(baseline), tickCount: 0, elapsedSeconds: 0, events: [], label: LABEL };
+  }
+  function phase(tick, callIndex, craneIndex) {
+    const code = (tick + callIndex * 5 + craneIndex * 3) % 12;
+    if (code === 0 || code === 1) return { kind: 'delay', cause: 'Falta de camiones', type: 'terminal' };
+    if (code === 3) return { kind: 'delay', cause: 'Cambio de turno', type: 'terminal' };
+    if (code === 6) return { kind: 'delay', cause: 'Avería', type: 'terminal' };
+    if (code === 9) return { kind: 'delay', cause: 'Clima', type: 'external' };
+    if (code === 11) return { kind: 'delay', cause: 'Solicitud de la línea', type: 'external' };
+    return { kind: 'operation', cause: 'Movimiento de contenedores', type: null };
+  }
+  function tick(session) {
+    if (!session || !Array.isArray(session.calls)) throw new TypeError('Sesión de simulación inválida.');
+    const tickNumber = session.tickCount + 1, nextEvents = [];
+    session.calls.forEach((call, callIndex) => {
+      const oldComplete = Date.parse(call.complete), oldAtd = Date.parse(call.atd);
+      const postHoursMs = oldAtd - oldComplete;
+      call.cranes.forEach((crane, craneIndex) => {
+        const startAt = Date.parse(crane.startedAt || call.commence);
+        const previousEnd = Date.parse(crane.endedAt || new Date(startAt + crane.grossHours * HOUR_MS).toISOString());
+        if (!Number.isFinite(startAt) || !Number.isFinite(previousEnd)) throw new TypeError('Una grúa no tiene marcas temporales válidas.');
+        const finish = previousEnd + STEP_MS, status = phase(tickNumber, callIndex, craneIndex);
+        const eventId = ['LIVE', call.id, crane.id, tickNumber].join('-');
+        let movesAdded = 0;
+        if (status.kind === 'delay') {
+          crane.delays.push({ id: eventId, cause: status.cause, type: status.type, start: new Date(previousEnd).toISOString(), end: new Date(finish).toISOString(), hours: STEP_MS / HOUR_MS });
+        } else {
+          // Alternar 2 y 3 movimientos por paso conserva un ritmo activo ilustrativo de 24–36 mov/h.
+          movesAdded = 2 + ((tickNumber + craneIndex + callIndex) % 2);
+          crane.moves += movesAdded;
+        }
+        crane.startedAt = new Date(startAt).toISOString();
+        crane.endedAt = new Date(finish).toISOString();
+        crane.grossHours = (finish - startAt) / HOUR_MS;
+        crane.liveState = status.kind === 'operation' ? 'operando' : 'demora';
+        crane.liveCause = status.cause;
+        nextEvents.push({
+          id: eventId, tick: tickNumber, callId: call.id, code: call.code, vessel: call.name,
+          craneId: crane.id, kind: status.kind, cause: status.cause, type: status.type,
+          start: new Date(previousEnd).toISOString(), end: new Date(finish).toISOString(),
+          hours: STEP_MS / HOUR_MS, movesAdded
+        });
+      });
+      const latestCrane = Math.max(oldComplete, ...call.cranes.map(crane => Date.parse(crane.endedAt)));
+      if (Number.isFinite(latestCrane) && latestCrane > oldComplete) {
+        call.complete = new Date(latestCrane).toISOString();
+        call.atd = new Date(latestCrane + postHoursMs).toISOString();
+      }
+    });
+    session.tickCount = tickNumber;
+    session.elapsedSeconds = tickNumber * STEP_SECONDS;
+    session.events = session.events.concat(nextEvents).slice(-1000);
+    return snapshot(session);
+  }
+  function snapshot(session) {
+    if (!session || !Array.isArray(session.calls)) throw new TypeError('Sesión de simulación inválida.');
+    const ends = session.calls.flatMap(call => call.cranes.map(crane => Date.parse(crane.endedAt || call.complete))).filter(Number.isFinite);
+    const simulatedAt = ends.length ? new Date(Math.max(...ends)).toISOString() : null;
+    const h = Math.floor(session.elapsedSeconds / 3600), m = Math.floor(session.elapsedSeconds / 60) % 60, s = session.elapsedSeconds % 60;
+    return {
+      calls: session.calls, tickCount: session.tickCount, elapsedSeconds: session.elapsedSeconds,
+      stepSeconds: STEP_SECONDS, time: simulatedAt, simulatedAt,
+      elapsedLabel: [h, m, s].map(value => String(value).padStart(2, '0')).join(':'),
+      label: LABEL, events: session.events.slice(-10), mode: 'simulation', connectedToTerminal: false
+    };
+  }
+  function reset(session) {
+    if (!session || !Array.isArray(session.baseline)) throw new TypeError('Sesión de simulación inválida.');
+    session.calls = clone(session.baseline);
+    session.tickCount = 0; session.elapsedSeconds = 0; session.events = []; session.label = LABEL;
+    return snapshot(session);
+  }
+  const api = { create, tick, snapshot, reset, stepSeconds: STEP_SECONDS };
+  root.PVLive = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+</script><script data-source="js/action-guidance.js">
+/* Instrucciones operativas derivadas de la selección; requieren validación del supervisor. */
+(function(root){const catalog={
+'Falta de camiones':{title:'Reasigna transporte al equipo que está esperando',owner:'Coordinador de transporte interno',steps:['Confirma qué grúa está sin camión y dónde están los vehículos asignados.','Despacha el siguiente camión vacío disponible hacia esa grúa, coordinando circulación y seguridad.','Revisa el tiempo de viaje y evita enviar más vehículos si el patio no puede recibirlos.'],measure:'Minutos de espera sin camión, viajes por hora y GMPH del mismo equipo.',safety:'No aumentar la flota sin comprobar capacidad del patio y rutas seguras.'},
+'Cambio de turno':{title:'Prepara y coordina el relevo de la grúa',owner:'Supervisor de turno',steps:['Confirma que el relevo está disponible y conoce el trabajo pendiente.','Entrega estado del equipo, secuencia del buque y alertas antes del cambio.','Completa los controles obligatorios y registra el momento real de reinicio.'],measure:'Duración de cada relevo y minutos de espera evitables.',safety:'No omitir verificaciones de seguridad ni relevar personal sin autorización.'},
+'Avería':{title:'Aísla la falla y coordina una intervención técnica',owner:'Supervisor de mantenimiento',steps:['Registra equipo, síntoma y hora de parada; aplica el procedimiento de aislamiento.','Solicita diagnóstico técnico y confirma repuestos y personal disponible.','Autoriza el retorno solo después de las pruebas y documenta la causa de la falla.'],measure:'Horas de avería y repetición del mismo fallo.',safety:'No reiniciar una grúa sin liberación del responsable técnico.'},
+'Tapas de escotilla':{title:'Confirma la secuencia de tapas y prepara los recursos',owner:'Planificador de buque y supervisor de muelle',steps:['Acordar con el buque qué tapa se moverá y en qué momento.','Confirmar equipo, aparejos, personal y zona de exclusión.','Coordinar la ejecución y registrar cualquier espera de autorización o recursos.'],measure:'Horas de espera por tapas y cumplimiento de la secuencia.',safety:'Respetar el plan de izaje y mantener personal fuera de la zona de carga.'},
+'Clima':{title:'Mantén la operación dentro de los límites seguros',owner:'Supervisor de operaciones y seguridad',steps:['Verifica las condiciones y los límites operativos aplicables al equipo.','Suspende o mantén la suspensión cuando corresponda y deja constancia del motivo.','Prepara recursos para una reanudación autorizada cuando se restablezcan las condiciones.'],measure:'Tiempo de suspensión y tiempo entre autorización y reinicio seguro.',safety:'La meta de productividad no justifica operar fuera de límites seguros.'},
+'Solicitud de la línea':{title:'Cierra las instrucciones pendientes con la naviera',owner:'Coordinador de agencia o línea naviera',steps:['Identifica la instrucción que impide continuar y quién debe autorizarla.','Solicita confirmación del cambio y comunica su efecto al planificador y al supervisor.','Actualiza la secuencia acordada y registra la hora de recepción y reinicio.'],measure:'Minutos de espera por instrucciones y número de cambios tardíos.',safety:'No ejecutar cambios de carga sin la autorización correspondiente.'}
+};
+function recommend(records,model){if(!records.length)return null;const causes=model.causes(records),top=causes[0];if(!top)return null;const impacted=records.map(r=>({r,h:r.delays.filter(d=>d.cause===top.cause&&d.type===top.type).reduce((n,d)=>n+d.hours,0)})).sort((a,b)=>b.h-a.h)[0];return {...catalog[top.cause],cause:top.cause,type:top.type,hours:top.hours,percent:top.percent,crane:impacted.r.id,vessel:impacted.r.vessel,code:impacted.r.code};}
+root.PVAction={recommend,catalog};if(typeof module!=='undefined')module.exports=root.PVAction;
+})(typeof window==='undefined'?globalThis:window);
+
+</script><script data-source="js/learn.js">
+/* Ayudas de lectura de PORTVISION. Las cifras proceden del modelo y del alcance recibido. */
+(function (root) {
+  'use strict';
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const fmt = (value, decimals = 1) => Number.isFinite(value) ? value.toLocaleString('es-PA', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : 'N/D';
+  const table = (head, rows) => `<div class="pv-learn-table"><table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const info = (key, label) => `<button class="pv-learn-info" data-info="${key}" aria-label="Consultar fórmula y definición de ${esc(label)}">i</button>`;
+  const catalog = [
+    { key: 'gmph', code: 'GMPH', full: 'Gross Moves Per Hour', name: 'Ritmo real de la grúa', what: 'Cuántos movimientos produce por hora, contando el trabajo y todas las paradas.', use: 'Planificar cuánto puede producir realmente la operación.', formula: 'Movimientos ÷ horas brutas de grúa', unit: 'mov/h' },
+    { key: 'gcr', code: 'GCR', full: 'Gross Crane Rate', name: 'Ritmo sin demoras externas', what: 'El ritmo al retirar solo los tiempos que el registro clasifica fuera de la terminal.', use: 'Separar clima o solicitudes de la naviera de las pérdidas internas.', formula: 'Movimientos ÷ (horas brutas − demoras no terminales)', unit: 'mov/h' },
+    { key: 'ncr', code: 'NCR', full: 'Net Crane Rate', name: 'Velocidad mientras trabaja', what: 'Los movimientos por hora de trabajo activo, sin ninguna parada.', use: 'Revisar el método de trabajo, distinto de reducir las esperas.', formula: 'Movimientos ÷ (horas brutas − todas las demoras)', unit: 'mov/h' },
+    { key: 'bp', code: 'BP', full: 'Berth Productivity', name: 'Productividad durante la estancia en muelle', what: 'El trabajo del buque dividido entre todo el tiempo que estuvo amarrado.', use: 'Revisar el aprovechamiento de la ventana completa del muelle.', formula: 'Movimientos del buque ÷ (ATD − ATB)', unit: 'mov/h' },
+    { key: 'vor', code: 'VOR', full: 'Vessel Operation Rate', name: 'Ritmo de atención del buque', what: 'El trabajo del buque entre el comienzo y el final de la operación.', use: 'Comparar cómo se coordina la atención de escalas similares.', formula: 'Movimientos del buque ÷ (Complete − Commence)', unit: 'mov/h' },
+    { key: 'pre', code: 'Pre-PCAT', full: 'Tiempo previo al trabajo', name: 'Espera desde el atraque hasta el inicio', what: 'Las horas entre amarrar el buque y comenzar a mover la carga.', use: 'Preparar personal, equipos e instrucciones antes de iniciar.', formula: 'Commence − ATB', unit: 'h' },
+    { key: 'post', code: 'Post-PCAT', full: 'Tiempo posterior al trabajo', name: 'Espera desde el final hasta la salida', what: 'Las horas entre terminar la carga y la salida del buque.', use: 'Coordinar liberación, documentación y servicios de salida.', formula: 'ATD − Complete', unit: 'h' },
+    { key: 'intensity', code: 'Crane Intensity', full: 'Intensidad equivalente de grúas', name: 'Trabajo conjunto de los equipos', what: 'Relaciona las horas acumuladas de las grúas con la ventana de la grúa más larga.', use: 'Examinar cómo se distribuye el trabajo; no es el conteo de equipos físicos.', formula: 'Suma de ventanas brutas de grúa ÷ suma de ventanas Long Crane por escala', unit: 'grúas equivalentes' },
+    { key: 'cause', code: 'Demoras por causa', full: 'Participación de la causa principal', name: 'Dónde se concentra el tiempo detenido', what: 'Qué parte de todas las horas de demora corresponde a la causa que más acumula.', use: 'Elegir por dónde comenzar a investigar y proponer una acción.', formula: 'Horas de la causa ÷ horas de todas las demoras × 100', unit: '%' },
+    { key: 'trucks', code: 'Camiones por grúa', full: 'Dotación de transporte interno', name: 'Transporte asignado a los equipos', what: 'Cuántos camiones se han asignado por cada grúa de la escala.', use: 'Probar si otra asignación reduciría esperas sin congestionar el patio.', formula: 'Camiones asignados ÷ grúas trabajando', unit: 'camiones/grúa' }
+  ];
+  function validContext(input) {
+    const calls = Array.isArray(input.calls) ? input.calls : [];
+    const rows = Array.isArray(input.rows) ? input.rows : [];
+    const model = input.model || root.PVModel;
+    const goal = Number.isFinite(input.goal) && input.goal > 0 ? input.goal : 22;
+    return { calls, rows, model, goal };
+  }
+  function metricCard(def, value, goal) {
+    const valid = Number.isFinite(value), gap = valid ? value - goal : null;
+    const target = def.key === 'gmph';
+    const state = !valid ? 'Sin datos válidos' : target ? gap >= 0 ? 'Alcanza la referencia' : 'Por debajo de la referencia' : 'Indicador informativo';
+    return `<article class="pv-learn-metric pv-learn-${def.key}"><div class="pv-learn-card-heading"><span>${esc(def.name)}</span>${info(def.key, def.code)}</div><div class="pv-learn-code">${esc(def.code)} <small>(${esc(def.full)})</small></div><div class="pv-learn-value">${fmt(value)} <span>${def.unit}</span></div><span class="pv-learn-state ${target && valid && gap < 0 ? 'pv-learn-warning' : target && valid ? 'pv-learn-success' : ''}">${state}</span><p>${esc(def.what)}</p><div class="pv-learn-purpose"><b>¿Para qué sirve?</b><span>${esc(def.use)}</span></div>${target ? `<div class="pv-learn-goal">Referencia académica: ${fmt(goal, 0)} mov/h.${valid ? ` ${gap < 0 ? 'Faltan ' + fmt(-gap) + ' mov/h.' : gap === 0 ? 'Coincide con la referencia.' : 'Supera la referencia en ' + fmt(gap) + ' mov/h.'}` : ''}</div>` : '<div class="pv-learn-goal">No se ha definido una meta específica para este indicador.</div>'}</article>`;
+  }
+  function productivity(input = {}) {
+    const { calls, rows, model, goal } = validContext(input), a = model.aggregate(rows);
+    const segments = [{ value: a.net, label: 'Trabajo activo', cls: 'work' }, { value: a.terminal, label: 'Paradas terminales', cls: 'terminal' }, { value: a.external, label: 'Paradas externas', cls: 'external' }];
+    const total = Number.isFinite(a.gross) && a.gross > 0 ? a.gross : 0;
+    let decision = 'Revisa que los registros y sus tiempos sean válidos antes de interpretar el rendimiento.';
+    if (a.valid) {
+      if (a.gmph >= goal) decision = 'La producción real alcanza la referencia. Mantén el seguimiento de las demoras para sostener el resultado.';
+      else if (a.terminal >= a.external) decision = 'La producción real está por debajo de la referencia y predominan las demoras internas. Empieza por identificar su causa en Demoras antes de asignar más recursos.';
+      else decision = 'La producción real está por debajo de la referencia y predominan las demoras externas. Revisa sus registros y las acciones de coordinación; no atribuyas esos tiempos automáticamente a la terminal.';
+    }
+    return `<div class="pv-learn"><section class="pv-learn-intro"><span class="pv-learn-eyebrow">ENTIENDE EL RENDIMIENTO</span><h2>Tres maneras de leer el mismo trabajo</h2><p>Los tres indicadores usan los mismos movimientos. Lo que cambia es qué tiempo se incluye.</p></section><div class="pv-learn-metric-grid">${catalog.slice(0, 3).map(def => metricCard(def, a[def.key], goal)).join('')}</div><section class="pv-learn-panel"><h2>¿En qué se repartieron las horas de grúa?</h2><p>Una hora bruta puede ser trabajo activo o una parada. Esta separación explica la diferencia entre los tres indicadores.</p><div class="pv-learn-timebar" role="img" aria-label="${segments.map(s => s.label + ': ' + fmt(s.value) + ' horas').join('; ')}">${segments.map(s => `<span class="pv-learn-segment pv-learn-${s.cls}" style="width:${total && Number.isFinite(s.value) ? Math.max(0, s.value) / total * 100 : 0}%"></span>`).join('')}</div><div class="pv-learn-timelegend">${segments.map(s => `<div><i class="pv-learn-${s.cls}"></i><span>${s.label}<strong>${fmt(s.value)} h</strong></span></div>`).join('')}</div><div class="pv-learn-denominators"><span><b>GMPH</b> incluye los tres tiempos.</span><span><b>GCR</b> retira solo las paradas externas.</span><span><b>NCR</b> conserva solo trabajo activo.</span></div><p class="pv-learn-note">Son horas-grúa acumuladas entre equipos; no equivalen al tiempo transcurrido del buque.</p></section><section class="pv-learn-decision"><div><span class="pv-learn-eyebrow">QUÉ HACER CON EL RESULTADO</span><h2>Primero entender; después cambiar</h2><p>${decision}</p><p class="pv-learn-note">Reducir paradas puede mejorar GMPH. NCR no aumenta si se mantiene la misma velocidad de trabajo activo.</p></div><button class="pv-learn-button" data-route="demoras">Ver las causas de demora</button></section><details class="pv-learn-panel pv-learn-details"><summary>Ver los registros y cálculos de esta selección</summary><p>${fmt(a.moves, 0)} movimientos en ${rows.length} registros de grúa de ${calls.length} escalas. Las tasas agregadas dividen sumas de movimientos entre sumas de los tiempos correspondientes.</p>${table(['Escala / buque', 'Grúa', 'Turno', 'Movimientos', 'Horas brutas', 'Terminales', 'Externas', 'GMPH', 'GCR', 'NCR'], rows.map(row => { const value = model.aggregate([row]); return [(row.code || row.callId || '') + ' · ' + (row.vessel || row.vesselName || ''), row.crane || row.id, row.shift || 'Sin grupo', fmt(row.moves, 0), fmt(row.grossHours), fmt(row.terminalHours), fmt(row.externalHours), fmt(value.gmph), fmt(value.gcr), fmt(value.ncr)]; }))}<p class="pv-learn-note">Un denominador nulo, negativo o un registro incoherente produce N/D. No se promedian las tasas individuales sin ponderación.</p></details></div>`;
+  }
+  function guide(input = {}) {
+    const { calls, rows, model, goal } = validContext(input), a = model.aggregate(rows), v = model.vesselMetrics(calls), causes = model.causes(rows), top = causes[0];
+    const craneCount = calls.reduce((n, c) => n + c.cranes.length, 0);
+    const trucks = craneCount ? calls.reduce((n, c) => n + (c.trucksPerCrane || 0) * c.cranes.length, 0) / craneCount : null;
+    const values = { ...v, gmph: a.gmph, gcr: a.gcr, ncr: a.ncr, cause: top ? top.percent : null, trucks };
+    return `<section class="pv-learn pv-learn-guide"><div class="pv-learn-intro"><span class="pv-learn-eyebrow">GUÍA PARA LEER LOS RESULTADOS</span><h2>Qué significa cada indicador y cuándo usarlo</h2><p>No necesitas memorizar siglas. Busca la pregunta que quieres resolver y consulta el dato que la explica.</p></div><div class="pv-learn-guide-grid">${catalog.map(def => `<article class="pv-learn-guide-card"><div class="pv-learn-card-heading"><h3>${esc(def.code)}</h3>${info(def.key, def.code)}</div><div class="pv-learn-fullname">${esc(def.full)}</div><h4>${esc(def.name)}</h4><div class="pv-learn-guide-value">${fmt(values[def.key])} <span>${esc(def.unit)}</span></div><p><b>Qué significa:</b> ${esc(def.what)}</p><p><b>Cuándo usarlo:</b> ${esc(def.use)}</p><div class="pv-learn-formula"><b>Cálculo</b><span>${esc(def.formula)}</span></div><p class="pv-learn-target">${def.key === 'gmph' ? `Referencia académica: ${fmt(goal, 0)} mov/h; no es un estándar universal.` : 'Informativo: sin meta específica validada.'}</p>${['bp','vor','pre','post','intensity','trucks'].includes(def.key) ? '<small>Alcance: las escalas completas del filtro de buques/período.</small>' : ''}${def.key === 'cause' && top ? `<small>Causa principal de esta selección: ${esc(top.cause)}.</small>` : ''}</article>`).join('')}</div><div class="pv-learn-guide-notes"><p><b>Movimientos no es capacidad del buque.</b> Un movimiento es una tarea de carga o descarga; TEU expresa capacidad equivalente.</p><p><b>Meta e informativo son lecturas diferentes.</b> Solo GMPH se contrasta aquí con la referencia académica. Los demás datos ayudan a investigar sin calificarlos automáticamente como buenos o malos.</p><p><b>Crane Intensity:</b> el prototipo utiliza ventanas brutas de grúa de forma consistente; el grupo debe confirmar esa convención de trabajo con el profesor.</p></div></section>`;
+  }
+  function planIntro() {
+    return `<section class="pv-learn pv-learn-plan-intro"><div><span class="pv-learn-eyebrow">PASAR DEL HALLAZGO A LA ACCIÓN</span><h2>Tus tareas de mejora: para qué sirve este espacio</h2><p>Aquí conviertes una demora detectada en una tarea concreta y dejas claro cómo comprobarás si funcionó.</p></div><ol class="pv-learn-plan-steps"><li><b>Define la acción</b><span>Ejemplo: probar una mejor asignación de camiones para una grúa que espera.</span></li><li><b>Asigna quién y cuándo</b><span>Indica responsable y fecha acordada; evita tareas sin dueño.</span></li><li><b>Guarda la referencia</b><span>Anota el GMPH y las horas de espera antes de probar el cambio.</span></li><li><b>Comprueba con evidencia</b><span>Después del piloto, registra el resultado y sus datos de respaldo. No marques una mejora como demostrada solo por completar la tarea.</span></li></ol><p class="pv-learn-note">El ejemplo orienta cómo registrar la tarea. No afirma que el piloto ya se ejecutó ni que haya producido un ahorro.</p></section>`;
+  }
+  const api = { productivity, guide, planIntro };
+  root.PVLearn = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+</script><script data-source="js/history.js">
+/* PORTVISION — historial de la demostración y de sus escenarios.
+   La línea observada pertenece a datos simulados; un escenario nunca se registra como mejora aplicada. */
+(function (root) {
+  'use strict';
+  const MAX_POINTS = 60, MAX_SCOPES = 8;
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const finite = value => Number.isFinite(value) && value >= 0;
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+  const format = (value, digits = 1) => Number.isFinite(value) ? value.toLocaleString('es-PA', { minimumFractionDigits: digits, maximumFractionDigits: digits }) : 'N/D';
+  function create() { return { scopes: Object.create(null), order: [], maxPoints: MAX_POINTS, maxScopes: MAX_SCOPES }; }
+  function keyOf(scope) { return String(scope ?? 'all'); }
+  function parameterSnapshot(input) {
+    const result = {};
+    Object.keys(input || {}).sort().forEach(key => {
+      const value = input[key];
+      if (typeof value === 'number' && Number.isFinite(value) || typeof value === 'string' || typeof value === 'boolean' || value === null) result[key] = value;
+    });
+    return result;
+  }
+  function aggregateSnapshot(input) {
+    const source = input || {}, result = {};
+    for (const key of ['gmph', 'gcr', 'ncr', 'moves', 'gross', 'terminal', 'external', 'net']) result[key] = Number.isFinite(source[key]) ? source[key] : null;
+    result.valid = source.valid !== false && finite(result.gmph);
+    if (!result.valid) result.gmph = null;
+    return result;
+  }
+  function capture(store, entry) {
+    if (!store || !store.scopes || !Array.isArray(store.order)) throw new TypeError('Historial inválido.');
+    if (!entry || !Number.isFinite(entry.step) || entry.step < 0) return null;
+    const scope = keyOf(entry.scope), parameters = parameterSnapshot(entry.parameters), signature = JSON.stringify(parameters);
+    if (!Object.prototype.hasOwnProperty.call(store.scopes, scope)) store.scopes[scope] = [];
+    store.order = store.order.filter(key => key !== scope); store.order.push(scope);
+    while (store.order.length > MAX_SCOPES) delete store.scopes[store.order.shift()];
+    const points = store.scopes[scope], existing = points.find(point => point.step === entry.step);
+    const point = {
+      step: entry.step, actual: aggregateSnapshot(entry.actual), projected: aggregateSnapshot(entry.projected),
+      parameters, signature, manuallyAdjusted: !!existing && (existing.manuallyAdjusted || existing.signature !== signature), annotation: null
+    };
+    if (existing) points[points.indexOf(existing)] = point;
+    else points.push(point);
+    points.sort((a, b) => a.step - b.step);
+    if (points.length > MAX_POINTS) points.splice(0, points.length - MAX_POINTS);
+    points.forEach((value, index) => {
+      value.annotation = value.manuallyAdjusted || index > 0 && points[index - 1].signature !== value.signature ? 'Escenario ajustado' : null;
+    });
+    return copy(point);
+  }
+  function series(store, scope) {
+    if (!store || !store.scopes) return [];
+    const key = keyOf(scope);
+    return Object.prototype.hasOwnProperty.call(store.scopes, key) ? copy(store.scopes[key]) : [];
+  }
+  const css = `<style>
+.pv-history{border:1px solid #245679;border-radius:14px;background:linear-gradient(135deg,#0a2440,#081c34);padding:20px;color:#d9edff;min-width:0;margin-top:18px}.pv-history *{box-sizing:border-box}.pvh-head{display:flex;gap:18px;justify-content:space-between;align-items:flex-start}.pvh-head h2{font-size:18px;margin:0 0 5px}.pvh-head p{font-size:13px;color:#9fc1dc;margin:0;line-height:1.5}.pvh-mode{white-space:nowrap;font-size:11px;padding:5px 9px;border-radius:5px;background:#163f50;color:#8eefd0;border:1px solid #27676d}.pvh-legend{display:flex;flex-wrap:wrap;gap:18px;margin:18px 0 6px;font-size:12px;color:#c7dff3}.pvh-legend span{display:inline-flex;align-items:center;gap:7px}.pvh-legend i{display:inline-block;width:24px;border-top:3px solid #2bc5ff}.pvh-legend .projected{border-color:#55e3aa;border-top-style:dashed}.pvh-legend .target{border-color:#f1f5fa;border-top:2px dashed #f1f5fa}.pvh-legend .adjusted{width:9px;height:9px;background:#d6a2ff;border:0;transform:rotate(45deg)}.pvh-chart{display:block;width:100%;height:auto;min-width:0;max-height:320px;margin:7px 0 5px}.pvh-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:#102e47;border:1px solid #234b68;border-radius:9px;padding:14px;margin-top:12px}.pvh-summary span{display:block;color:#a9c5dd;font-size:12px}.pvh-summary strong{display:block;color:#eaf8ff;font-size:20px;margin-top:3px}.pvh-summary .up{color:#69e9b4}.pvh-summary .down{color:#ffc079}.pvh-observation{font-size:13px;color:#b5d0e4;line-height:1.6;margin:12px 0 0}.pvh-event-list{padding:10px 0 0;margin:0;list-style:none;font-size:12px;color:#c3a8e7}.pvh-event-list li{margin:4px 0}.pvh-note{font-size:11px;color:#8baec9;line-height:1.5;margin:10px 0 0}.pvh-empty{padding:28px 18px;margin-top:17px;text-align:center;border:1px dashed #345c7b;border-radius:9px;color:#aec9dd}.pvh-empty b{display:block;color:#def1ff;margin-bottom:8px}.pvh-empty p{font-size:14px;margin:0;line-height:1.5}@media(max-width:650px){.pv-history{padding:15px}.pvh-head{display:block}.pvh-mode{display:inline-block;margin-top:9px}.pvh-head h2{font-size:17px}.pvh-legend{gap:10px;font-size:11px}.pvh-summary{gap:9px;padding:11px}.pvh-summary strong{font-size:17px}.pvh-summary span{font-size:11px}.pvh-chart{min-height:170px}.pvh-observation{font-size:12px}}@media print{.pv-history{background:white;color:#123;border-color:#8ca6b9}.pvh-summary{background:#eef5f9}.pvh-summary strong,.pvh-head p,.pvh-observation,.pvh-note{color:#123}}
+</style>`;
+  function parameterText(parameters) {
+    const labels = { trucks: 'camiones/grúa', turnMinutes: 'min de relevo', breakdownReduction: '% de reducción de averías' };
+    return Object.entries(parameters).map(([key, value]) => escape(value) + ' ' + escape(labels[key] || key)).join(' · ');
+  }
+  function render(store, options = {}) {
+    const points = series(store, options.scope), goal = finite(options.goal) && options.goal > 0 ? options.goal : 22;
+    const header = `<div class="pvh-head"><div><h2>Patrones y evolución de la productividad</h2><p>Distingue lo que cambia en la demostración de lo que solo se estima.</p></div><span class="pvh-mode">Historial simulado</span></div>`;
+    if (!points.length) return css + `<section class="pv-history" aria-label="Historial de productividad">${header}<div class="pvh-empty"><b>Aún no hay una evolución que comparar</b><p>Inicia la simulación en vivo para registrar puntos. Un escenario propuesto no equivale a una mejora aplicada.</p></div></section>`;
+    const observed = points.filter(p => finite(p.actual.gmph)), estimates = points.filter(p => finite(p.projected.gmph));
+    const first = observed[0], last = observed[observed.length - 1], width = 900, height = 270, left = 46, right = 18, top = 34, bottom = 49;
+    const start = points[0].step, finish = Math.max(start + 5, points[points.length - 1].step), maximum = Math.max(5, Math.ceil(Math.max(goal, ...observed.map(p => p.actual.gmph), ...estimates.map(p => p.projected.gmph)) * 1.18 / 5) * 5);
+    const x = step => left + (step - start) / (finish - start) * (width - left - right), y = value => top + (1 - value / maximum) * (height - top - bottom);
+    const pathFor = field => { let continuing = false; return points.map(p => { const value = p[field].gmph; if (!finite(value)) { continuing = false; return ''; } const cmd = continuing ? 'L' : 'M'; continuing = true; return cmd + x(p.step).toFixed(2) + ' ' + y(value).toFixed(2); }).join(' '); };
+    const ticks = Array.from({ length: 5 }, (_, i) => start + (finish - start) * i / 4);
+    const events = points.filter(p => p.annotation), delta = first && last ? last.actual.gmph - first.actual.gmph : null;
+    const percentage = first && first.actual.gmph > 0 && Number.isFinite(delta) ? delta / first.actual.gmph * 100 : null;
+    const status = observed.length < 2 ? 'Punto inicial' : Math.abs(delta) < 0.005 ? 'Sin cambio apreciable' : delta > 0 ? 'Subió en la simulación' : 'Bajó en la simulación';
+    const firstRise = observed.find((p, i) => i > 0 && p.actual.gmph - observed[i - 1].actual.gmph > 0.005);
+    const firstDrop = observed.find((p, i) => i > 0 && observed[i - 1].actual.gmph - p.actual.gmph > 0.005);
+    const pattern = observed.length < 2 ? 'Solo hay un punto de referencia. Inicia o continúa la simulación en vivo para observar una evolución; todavía no hay un patrón.' : firstRise ? 'Primer aumento observado en el minuto ' + format(firstRise.step, 0) + ': ' + format(firstRise.actual.gmph) + ' mov/h. Describe una variación de la demostración; no demuestra que una acción real haya causado la mejora.' : firstDrop ? 'Se observa un descenso desde el minuto ' + format(firstDrop.step, 0) + '. Revisa las demoras registradas en ese intervalo; no se atribuye causalidad automáticamente.' : 'La productividad simulada no presenta variaciones apreciables en los puntos registrados. No se inventa una tendencia.';
+    const summaryText = first && last ? `${status}: ${format(first.actual.gmph)} a ${format(last.actual.gmph)} movimientos por hora, entre los minutos ${format(first.step, 0)} y ${format(last.step, 0)}.` : 'No hay valores observados válidos para calcular una tendencia.';
+    const svg = `<svg class="pvh-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(summaryText)} Línea azul: actual simulado. Línea verde discontinua: escenario estimado. Meta: ${goal} movimientos por hora."><title>Evolución de GMPH: actual simulado y escenario estimado</title><desc>${escape(pattern)}</desc>${Array.from({ length: 5 }, (_, i) => { const value = maximum * i / 4; return `<line x1="${left}" x2="${width - right}" y1="${y(value)}" y2="${y(value)}" stroke="#204564"/><text x="5" y="${y(value) + 4}" fill="#9cbdd8" font-size="12">${format(value, 0)}</text>`; }).join('')}${ticks.map(step => `<text x="${x(step)}" y="${height - 22}" text-anchor="middle" fill="#a9c6de" font-size="12">${format(step, Number.isInteger(step) ? 0 : 1)}</text>`).join('')}<text x="${left}" y="16" fill="#cce2f5" font-size="12">GMPH · mov/h</text><text x="${width - right}" y="${height - 3}" text-anchor="end" fill="#9bbbd5" font-size="12">Minutos simulados transcurridos</text><line x1="${left}" x2="${width - right}" y1="${y(goal)}" y2="${y(goal)}" stroke="#eef6ff" stroke-width="1.5" stroke-dasharray="7 5"/><text x="${width - right}" y="${y(goal) - 7}" text-anchor="end" fill="#dceafa" font-size="11">Meta ${format(goal, 0)}</text><path d="${pathFor('actual')}" fill="none" stroke="#2bc5ff" stroke-width="3" stroke-linejoin="round"/><path d="${pathFor('projected')}" fill="none" stroke="#55e3aa" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round"/>${points.map(p => `${finite(p.actual.gmph) ? `<circle cx="${x(p.step)}" cy="${y(p.actual.gmph)}" r="3.5" fill="#2bc5ff"><title>Min ${format(p.step, 0)} · Actual simulado: ${format(p.actual.gmph, 2)} mov/h</title></circle>` : ''}${finite(p.projected.gmph) ? `<circle cx="${x(p.step)}" cy="${y(p.projected.gmph)}" r="2.7" fill="#55e3aa"><title>Min ${format(p.step, 0)} · Escenario estimado: ${format(p.projected.gmph, 2)} mov/h</title></circle>` : ''}`).join('')}${events.map(p => { const py = y(finite(p.projected.gmph) ? p.projected.gmph : goal); return `<line x1="${x(p.step)}" x2="${x(p.step)}" y1="${top}" y2="${height - bottom}" stroke="#b78bdf" stroke-opacity=".45" stroke-dasharray="3 4"/><path d="M${x(p.step)} ${py - 6}l6 6-6 6-6-6z" fill="#d6a2ff"><title>Min ${format(p.step, 0)} · Escenario ajustado: ${parameterText(p.parameters)}. No indica una mejora aplicada.</title></path>`; }).join('')}</svg>`;
+    return css + `<section class="pv-history" aria-label="Historial de productividad">${header}<div class="pvh-legend"><span><i></i>Actual simulado</span><span><i class="projected"></i>Escenario estimado</span><span><i class="target"></i>Meta ${format(goal, 0)}</span><span><i class="adjusted"></i>Ajuste del escenario</span></div>${svg}<div class="pvh-summary"><div><span>Primer valor observado</span><strong>${first ? format(first.actual.gmph) : 'N/D'} mov/h</strong></div><div><span>Último valor observado</span><strong>${last ? format(last.actual.gmph) : 'N/D'} mov/h</strong></div><div><span>${status}</span><strong class="${delta > 0 ? 'up' : delta < 0 ? 'down' : ''}">${Number.isFinite(delta) ? (delta > 0 ? '+' : '') + format(delta, 2) : 'N/D'} mov/h${Number.isFinite(percentage) ? ' (' + (percentage > 0 ? '+' : '') + format(percentage) + '%)' : ''}</strong></div></div><p class="pvh-observation">${escape(pattern)}</p>${events.length ? `<ul class="pvh-event-list">${events.slice(-3).map(p => `<li>Min ${format(p.step, 0)} · Escenario ajustado: ${parameterText(p.parameters)}.</li>`).join('')}</ul>` : ''}<p class="pvh-note">Los ajustes de parámetros modifican la estimación verde; no registran por sí solos una mejora real o una acción ejecutada. Se conservan hasta 60 puntos por selección y ocho selecciones recientes.</p></section>`;
+  }
+  const api = { create, capture, series, render };
+  root.PVHistory = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+</script><script data-source="js/procedures.js">
+/* Procedimientos propuestos: registran una revisión del usuario, no órdenes ni mejoras ejecutadas. */
+(function (root) {
+  'use strict';
+  const MINUTE = 60000;
+  const catalog = {
+    'Falta de camiones': {
+      cause: 'Falta de camiones', type: 'terminal', title: 'Coordina el siguiente camión y reduce la espera',
+      summary: 'Confirma dónde está el transporte, acuerda una asignación y comprueba el ciclo del equipo afectado.',
+      owner: 'Coordinador de transporte interno', dueMinutes: 60,
+      deadlineLabel: 'Primera atención en 15 min · comprobación en 60 min',
+      measure: 'Minutos de espera sin camión, viajes por hora y GMPH de la misma grúa.',
+      success: 'Asignación confirmada y comprobación del ciclo registrada; cualquier mejora requiere comparar mediciones.',
+      safety: 'Comprueba rutas y capacidad del patio antes de aumentar vehículos; no despaches hacia una zona sin autorización.',
+      steps: [
+        { title: 'Ubica la espera', detail: 'Confirma la grúa y el buque afectados, la hora de inicio y la ubicación de los camiones asignados.', byMinutes: 5 },
+        { title: 'Acuerda el transporte disponible', detail: 'Contacta al despacho y confirma qué camión vacío puede atender a la grúa y cuánto tardará en llegar.', byMinutes: 15 },
+        { title: 'Coordina la asignación', detail: 'Acuerda el recorrido y la recepción en patio con el supervisor; utiliza la flota autorizada y registra cualquier bloqueo.', byMinutes: 30 },
+        { title: 'Comprueba y registra el resultado', detail: 'Revisa un ciclo de atención, anota la espera y los viajes realizados y compara el GMPH en un período equivalente.', byMinutes: 60 }
+      ]
+    },
+    'Cambio de turno': {
+      cause: 'Cambio de turno', type: 'terminal', title: 'Deja preparado el próximo relevo',
+      summary: 'Organiza personal, pendientes y controles antes del cambio; ajusta la preparación al horario real del relevo.',
+      owner: 'Supervisor de turno', dueMinutes: 45,
+      deadlineLabel: 'Preparación en 45 min · ejecución según el horario del relevo',
+      measure: 'Minutos de relevo, espera por personal y hora real de reinicio.',
+      success: 'Personal y entrega confirmados, con responsable de medir el relevo cuando ocurra.',
+      safety: 'No omitas inspecciones, descansos ni controles obligatorios para cumplir el plazo propuesto.',
+      steps: [
+        { title: 'Confirma el horario y el personal', detail: 'Identifica cuándo será el próximo relevo y confirma que el personal autorizado estará disponible.', byMinutes: 10 },
+        { title: 'Prepara la entrega', detail: 'Anota estado del equipo, trabajo pendiente, secuencia del buque y alertas que debe conocer el nuevo turno.', byMinutes: 20 },
+        { title: 'Coordina el punto de relevo', detail: 'Acuerda con supervisión el lugar, los medios de comunicación y los controles necesarios para una entrega segura.', byMinutes: 30 },
+        { title: 'Define la comprobación posterior', detail: 'Confirma quién registrará inicio, fin y espera del relevo; acuerda revisar esos tiempos al terminar el cambio.', byMinutes: 45 }
+      ]
+    },
+    'Avería': {
+      cause: 'Avería', type: 'terminal', title: 'Obtén un diagnóstico y un plan de atención',
+      summary: 'Coordina la revisión técnica del equipo detenido y deja definido el siguiente paso; el plazo no garantiza su reparación.',
+      owner: 'Supervisor de mantenimiento', dueMinutes: 120,
+      deadlineLabel: 'Diagnóstico inicial y plan de atención en 2 h',
+      measure: 'Tiempo hasta el diagnóstico, horas de avería y repetición del fallo.',
+      success: 'Diagnóstico o estado de la revisión registrado, con responsable, recursos y próxima actualización definidos.',
+      safety: 'El aislamiento y las pruebas corresponden al personal autorizado. No reinicies la grúa sin liberación técnica.',
+      steps: [
+        { title: 'Notifica y asegura la situación', detail: 'Registra equipo, síntoma y hora de parada; avisa al supervisor para que personal autorizado aplique el procedimiento de seguridad.', byMinutes: 5 },
+        { title: 'Solicita la revisión técnica', detail: 'Confirma técnico responsable y llegada prevista; comunica los síntomas y el historial disponible de la falla.', byMinutes: 15 },
+        { title: 'Revisa diagnóstico y recursos', detail: 'Solicita el estado del diagnóstico, las piezas y el personal necesarios; registra lo que todavía no se ha confirmado.', byMinutes: 60 },
+        { title: 'Acuerda el plan y la próxima revisión', detail: 'Deja documentado el plan de atención y su siguiente actualización. Cualquier retorno depende de pruebas y autorización técnica.', byMinutes: 120 }
+      ]
+    },
+    'Tapas de escotilla': {
+      cause: 'Tapas de escotilla', type: 'terminal', title: 'Coordina la secuencia de tapas y sus recursos',
+      summary: 'Confirma qué tapa se moverá, qué recursos necesita y quién autoriza la secuencia de trabajo.',
+      owner: 'Planificador de buque y supervisor de muelle', dueMinutes: 60,
+      deadlineLabel: 'Coordinación de secuencia y recursos en 60 min',
+      measure: 'Minutos de espera por tapas y cumplimiento de la secuencia acordada.',
+      success: 'Secuencia, recursos y autorizaciones confirmados, o bloqueo identificado con siguiente revisión.',
+      safety: 'Respeta el plan de izaje y la zona de exclusión; no sustituyas las autorizaciones por una confirmación de esta pantalla.',
+      steps: [
+        { title: 'Identifica la tapa y la secuencia', detail: 'Confirma con planificación y el buque la tapa que se requiere y la operación que está esperando.', byMinutes: 15 },
+        { title: 'Comprueba recursos y zona de trabajo', detail: 'Solicita confirmación de equipo, aparejos, personal autorizado y zona de exclusión necesarios.', byMinutes: 30 },
+        { title: 'Confirma la autorización', detail: 'Acuerda el momento de la maniobra con los responsables y registra cualquier autorización o recurso pendiente.', byMinutes: 45 },
+        { title: 'Registra el estado y la siguiente revisión', detail: 'Documenta la secuencia acordada o el bloqueo. Si la maniobra se realiza, registra sus tiempos según el procedimiento autorizado.', byMinutes: 60 }
+      ]
+    },
+    'Clima': {
+      cause: 'Clima', type: 'external', title: 'Revisa las condiciones y coordina una respuesta segura',
+      summary: 'Verifica límites operativos y documenta la decisión. El plazo corresponde a una revisión, no al fin del clima adverso.',
+      owner: 'Supervisor de operaciones y seguridad', dueMinutes: 30,
+      deadlineLabel: 'Primera revisión de condiciones en 30 min',
+      measure: 'Tiempo de suspensión y tiempo entre autorización y reinicio seguro.',
+      success: 'Condiciones y decisión registradas, con siguiente revisión definida si continúa la suspensión.',
+      safety: 'Mantén la suspensión cuando corresponda. La reanudación requiere condiciones dentro de límites y autorización del responsable.',
+      steps: [
+        { title: 'Registra la condición observada', detail: 'Anota el equipo afectado, la hora y la información meteorológica autorizada disponible; no supongas que la condición ya terminó.', byMinutes: 5 },
+        { title: 'Contrasta los límites operativos', detail: 'Consulta con seguridad los límites aplicables al equipo y confirma la decisión de suspensión o continuidad autorizada.', byMinutes: 10 },
+        { title: 'Coordina recursos y comunicación', detail: 'Informa al personal afectado y prepara recursos sin iniciar maniobras que no estén autorizadas.', byMinutes: 15 },
+        { title: 'Reevalúa y fija la siguiente revisión', detail: 'Registra la decisión del responsable. Si persiste la condición, mantén la suspensión y acuerda otro momento de revisión.', byMinutes: 30 }
+      ]
+    },
+    'Solicitud de la línea': {
+      cause: 'Solicitud de la línea', type: 'external', title: 'Confirma la instrucción o escala el pendiente',
+      summary: 'Identifica qué decisión de la naviera falta, solicita respuesta y comunica el efecto en la secuencia del buque.',
+      owner: 'Coordinador de agencia o línea naviera', dueMinutes: 60,
+      deadlineLabel: 'Confirmación o escalamiento del pendiente en 60 min',
+      measure: 'Minutos de espera por instrucciones y cambios tardíos recibidos.',
+      success: 'Instrucción autorizada recibida o escalamiento documentado, con siguiente revisión acordada.',
+      safety: 'No ejecutes cambios de carga o secuencia sin la autorización correspondiente de los responsables.',
+      steps: [
+        { title: 'Define la instrucción pendiente', detail: 'Registra qué decisión impide continuar, la escala afectada y quién tiene autoridad para responder.', byMinutes: 10 },
+        { title: 'Solicita confirmación', detail: 'Envía la consulta por el canal operativo acordado y confirma quién atiende la solicitud y cuándo actualizará su estado.', byMinutes: 20 },
+        { title: 'Comunica el impacto', detail: 'Informa al planificador y al supervisor sobre la espera y las operaciones que podrían verse afectadas.', byMinutes: 40 },
+        { title: 'Confirma o escala y deja constancia', detail: 'Si llega la autorización, acuerda la secuencia antes de aplicarla. Si no llega, escala el pendiente y fija una nueva revisión.', byMinutes: 60 }
+      ]
+    }
+  };
+  function freeze(value) { Object.values(value).forEach(v => { if (v && typeof v === 'object') freeze(v); }); return Object.freeze(value); }
+  freeze(catalog);
+  const hasCause = cause => typeof cause === 'string' && Object.prototype.hasOwnProperty.call(catalog, cause);
+  const validTime = v => Number.isFinite(v) && Number.isFinite(new Date(v).getTime());
+  const validMinutes = v => Number.isInteger(v) && v >= 1 && v <= 10080;
+  const text = v => typeof v === 'string' && v.trim().length > 0;
+  function copy(value) { try { return JSON.parse(JSON.stringify(value)); } catch { return null; } }
+  function validSteps(steps, progress) {
+    return Array.isArray(steps) && steps.length === 4 && steps.every(s => s && text(s.title) && text(s.detail) && validMinutes(s.byMinutes) && (!progress || typeof s.done === 'boolean' && (s.done ? validTime(s.confirmedAt) : s.confirmedAt === null)));
+  }
+  function validState(state) {
+    return !!(state && hasCause(state.cause) && text(state.scopeKey) && text(state.owner) && validTime(state.startedAt) && validTime(state.dueAt) && validMinutes(state.deadlineMinutes) && validSteps(state.steps, true) && (state.reviewedAt === null || validTime(state.reviewedAt) && state.steps.every(s => s.done)));
+  }
+  function list(records, model) {
+    if (!Array.isArray(records) || !records.length || !model || typeof model.causes !== 'function' || typeof model.aggregate !== 'function') return [];
+    let causes, aggregate;
+    try { causes = model.causes(records); aggregate = model.aggregate(records); } catch { return []; }
+    if (!Array.isArray(causes)) return [];
+    const scopeCodes = [...new Set(records.map(r => r.code || r.callId).filter(text))];
+    const baselineGmph = Number.isFinite(aggregate && aggregate.gmph) && aggregate.gmph >= 0 ? aggregate.gmph : null;
+    return causes.filter(c => c && hasCause(c.cause) && c.type === catalog[c.cause].type && Number.isFinite(c.hours) && c.hours > 0 && Number.isFinite(c.percent) && c.percent >= 0 && c.percent <= 100).map(c => {
+      let impacted = null, highest = 0;
+      records.forEach(row => {
+        const total = Array.isArray(row.delays) ? row.delays.filter(d => d.cause === c.cause && d.type === c.type && Number.isFinite(d.hours) && d.hours > 0).reduce((n, d) => n + d.hours, 0) : 0;
+        if (total > highest) { highest = total; impacted = row; }
+      });
+      if (!impacted) return null;
+      return { ...copy(catalog[c.cause]), hours: c.hours, percent: c.percent, crane: impacted.crane || impacted.id || '', vessel: impacted.vessel || impacted.vesselName || '', callId: impacted.callId || '', scopeCodes: scopeCodes.slice(), baselineGmph };
+    }).filter(Boolean);
+  }
+  function create(recommendation, options, nowMs) {
+    options = options && typeof options === 'object' ? options : {};
+    const r = recommendation, entry = r && hasCause(r.cause) && catalog[r.cause];
+    if (!entry || r.type !== entry.type || !text(r.title) || !validSteps(r.steps, false) || !validTime(nowMs) || !text(options.scopeKey)) return null;
+    if (r.hours !== undefined && (!Number.isFinite(r.hours) || r.hours < 0) || r.percent !== undefined && (!Number.isFinite(r.percent) || r.percent < 0 || r.percent > 100) || r.baselineGmph !== undefined && r.baselineGmph !== null && (!Number.isFinite(r.baselineGmph) || r.baselineGmph < 0)) return null;
+    const minutes = options.minutes === undefined ? r.dueMinutes : options.minutes;
+    const owner = options.owner === undefined ? r.owner : options.owner;
+    const snapshot = copy(r), dueAt = nowMs + minutes * MINUTE;
+    if (!validMinutes(minutes) || !text(owner) || !snapshot || !validTime(dueAt)) return null;
+    return { cause: r.cause, scopeKey: options.scopeKey, owner: owner.trim(), startedAt: nowMs, dueAt, deadlineMinutes: minutes, steps: snapshot.steps.map(s => ({ title: s.title, detail: s.detail, byMinutes: s.byMinutes, done: false, confirmedAt: null })), reviewedAt: null, recommendation: snapshot };
+  }
+  function markStep(state, index, done, nowMs) {
+    if (!validState(state) || !Number.isInteger(index) || index < 0 || index >= state.steps.length || typeof done !== 'boolean' || !validTime(nowMs)) return state;
+    const next = copy(state); if (!next) return state;
+    next.steps[index].done = done;
+    next.steps[index].confirmedAt = done ? state.steps[index].done ? state.steps[index].confirmedAt : nowMs : null;
+    if (!done) next.reviewedAt = null;
+    return next;
+  }
+  function finish(state, nowMs) {
+    if (!validState(state) || !validTime(nowMs) || !state.steps.every(s => s.done)) return null;
+    const next = copy(state); if (!next) return null;
+    next.reviewedAt = nowMs; return next;
+  }
+  function setDeadline(state, minutes, nowMs) {
+    if (!validState(state) || !validMinutes(minutes) || !validTime(nowMs) || !validTime(nowMs + minutes * MINUTE)) return state;
+    const next = copy(state); if (!next) return state;
+    next.deadlineMinutes = minutes; next.dueAt = nowMs + minutes * MINUTE; return next;
+  }
+  function status(state, nowMs) {
+    if (!validState(state) || !validTime(nowMs)) return { code: 'pending', label: 'Por iniciar', remainingMinutes: null };
+    if (state.reviewedAt !== null) return { code: 'reviewed', label: 'Revisión completada', remainingMinutes: null };
+    const difference = state.dueAt - nowMs;
+    const remainingMinutes = difference < 0 ? -Math.ceil(-difference / MINUTE) : Math.ceil(difference / MINUTE);
+    return { code: difference <= 0 ? 'overdue' : 'active', label: difference <= 0 ? 'Plazo vencido' : 'En curso', remainingMinutes };
+  }
+  const api = { catalog, list, create, markStep, finish, setDeadline, status };
+  root.PVProcedures = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(typeof window === 'undefined' ? globalThis : window);
+
+</script><script data-source="js/procedure-ui.js">
+/* Soluciones con procedimiento, plazo real y confirmación manual de pasos. */
+(function(root){
+  'use strict';
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=v=>Number.isFinite(v)?v.toLocaleString('es-PA',{maximumFractionDigits:1}):'N/D';
+  const minutes=v=>v<60?v+' min':v%60===0?(v/60)+' h':Math.floor(v/60)+' h '+(v%60)+' min';
+  const at=t=>Number.isFinite(t)?new Intl.DateTimeFormat('es-PA',{timeZone:'America/Panama',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(t):'Por definir';
+  function icon(cause){const shapes={
+    'Falta de camiones':'<path d="M4 12h23v19H4zM27 19h8l8 9v3H27zM32 21v6h8M7 31h31"/><circle cx="12" cy="34" r="4"/><circle cx="34" cy="34" r="4"/>',
+    'Cambio de turno':'<path d="M8 17a16 16 0 0 1 28-4l4 5M40 9v9h-9M40 31A16 16 0 0 1 12 36l-4-5M8 40v-9h9M24 15v10l7 4"/>',
+    'Avería':'<path d="m9 37 14-14a11 11 0 0 1 13-14l-7 7 3 5 5 2 7-7a11 11 0 0 1-14 13L16 43z"/>',
+    'Tapas de escotilla':'<path d="M5 31h38l-6 10H12zM9 22h30v9H9zM16 22V7h22M27 7v9l-5 6M35 7v9l5 6M3 45q7-4 14 0t14 0 14 0"/>',
+    'Clima':'<path d="M13 28a10 10 0 1 1 3-20 13 13 0 0 1 24 8 7 7 0 0 1-1 14H12M14 34l-3 7M24 34l-3 10M35 34l-3 7"/>',
+    'Solicitud de la línea':'<path d="M7 6h27v31H7zM13 14h14M13 21h14M13 28h9M30 33h12v10H24V33zM24 33l9 6 9-6"/>'
+  };return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(shapes[cause]||shapes['Falta de camiones'])+'</svg>';}
+  function create(options){
+    const P=options.procedures||root.PVProcedures,M=options.model,query=id=>document.querySelector('#'+id),keyName='portvision-procedures-v1';
+    let storage=options.storage||null;
+    if(!storage){try{storage=typeof localStorage!=='undefined'?localStorage:null;}catch{storage=null;}}
+    let saved=Object.create(null),opened=null,notice='',lastTrigger=null;
+    function valid(s){return s&&typeof s.scopeKey==='string'&&P.catalog[s.cause]&&Number.isFinite(s.startedAt)&&Number.isFinite(s.dueAt)&&typeof s.owner==='string'&&s.recommendation&&s.recommendation.cause===s.cause&&Array.isArray(s.steps)&&s.steps.length===4&&s.steps.every(x=>x&&typeof x.done==='boolean'&&typeof x.title==='string'&&typeof x.detail==='string'&&Number.isFinite(x.byMinutes))&&P.status(s,Date.now()).code!=='pending'&&P.create(s.recommendation,{scopeKey:s.scopeKey,owner:s.owner,minutes:s.deadlineMinutes},s.startedAt)!==null;}
+    try{const value=JSON.parse(storage?.getItem(keyName)||'{}');if(value&&typeof value==='object'&&!Array.isArray(value))for(const [key,state] of Object.entries(value))if(valid(state)&&key===state.scopeKey+'|causa:'+state.cause)saved[key]=state;}catch{}
+    function persist(){try{if(!storage)throw Error('storage');storage.setItem(keyName,JSON.stringify(saved));return true;}catch{return false;}}
+    function key(scope,cause){return scope+'|causa:'+cause;}
+    function selection(extra){const c=options.getContext(),rows=extra?.crane?c.rows.filter(r=>r.id===extra.crane):c.rows;return {...c,rows,key:c.key+(extra?.crane?'|equipo:'+extra.crane:''),label:c.label+(extra?.crane?' · Procedimiento limitado al equipo '+extra.crane:'')};}
+    function recommendations(context){return P.list(context.rows,M).map(r=>({...r,selectionLabel:context.label}));}
+    function card(rec,context,index){const k=key(context.key,rec.cause),state=saved[k],status=P.status(state,Date.now());if(state)rec=state.recommendation;return `<article class="solution-card ${index===0?'is-priority':''}"><div class="solution-card-top"><span class="solution-icon">${icon(rec.cause)}</span><div><span class="solution-cause">${index===0?'PRIORIDAD DE LA SELECCIÓN · ':''}${esc(rec.cause)}</span><p class="solution-context">${fmt(rec.hours)} horas-grúa · ${fmt(rec.percent)}% de las demoras</p></div><span class="solution-status is-${status.code}" data-procedure-badge="${esc(k)}">${esc(status.label)}</span></div><h3>${esc(rec.title)}</h3><p>${esc(rec.summary)}</p><p class="solution-context">${state?'Referencia guardada al iniciar: '+esc(at(state.startedAt))+'. ':''}Equipo con mayor afectación: <b>${esc(rec.crane)}</b> · ${esc(rec.vessel)}</p><dl class="solution-facts"><div><dt>Quién lo coordina</dt><dd>${esc(state?.owner||rec.owner)}</dd></div><div><dt>Plazo propuesto</dt><dd>${esc(rec.deadlineLabel)}</dd></div></dl><div class="solution-actions"><button class="primary" data-procedure-open="${esc(rec.cause)}">${state?'Abrir procedimiento':'Ver procedimiento y plazo'}</button><span data-procedure-card-deadline="${esc(k)}">${state?'Revisión límite: '+esc(at(state.dueAt)):'4 pasos con instrucciones concretas'}</span></div></article>`;}
+    function render(){const c=selection(),recs=recommendations(c);return `<section class="solution-center"><div class="solution-intro"><span class="eyebrow">SOLUCIONES PARA ESTA SELECCIÓN</span><h2>Qué hacer, quién lo coordina y en qué plazo</h2><p>Abre una solución para ver el procedimiento. Al iniciarlo se fija la fecha y hora límite y puedes confirmar los pasos realizados.</p></div><div class="solution-grid">${recs.length?recs.map((r,i)=>card(r,c,i)).join(''):'<article class="solution-card"><h3>No hay demoras registradas en esta selección</h3><p>Elige otro período, buque o equipo para consultar un procedimiento.</p></article>'}</div><p class="solution-scope-note">${esc(c.label)}. Los plazos son propuestos para atender o revisar cada situación. Las confirmaciones se guardan en este navegador.</p></section>`;}
+    function showNotice(text,error=false){notice=text;const el=query('procedureNotice');if(el){el.textContent=text;el.classList?.toggle('is-error',error);}}
+    function current(){return opened?saved[opened.key]||null:null;}
+    function choices(defaultMinutes,value){return [...new Set([defaultMinutes,value,15,30,45,60,90,120,240,480,1440,2880])].filter(v=>Number.isFinite(v)&&v>=defaultMinutes).sort((a,b)=>a-b).map(v=>`<option value="${v}" ${v===value?'selected':''}>${esc(minutes(v))}</option>`).join('');}
+    function dialogBody(rec,state){const value=state?.deadlineMinutes||rec.dueMinutes,owner=state?.owner||rec.owner;return `<div class="procedure-context"><span>${esc(rec.cause)}</span><span>${esc(rec.crane)} · ${esc(rec.vessel)}</span><span>${fmt(rec.hours)} h-grúa en la selección</span></div><p class="procedure-note">${esc(rec.selectionLabel)}</p><div class="procedure-controls"><label>Responsable de coordinar<input id="procedureOwner" data-procedure-owner maxlength="120" value="${esc(owner)}"></label><label><span id="procedureDeadlineLabel">${state?'Reprogramar el plazo desde ahora':'Plazo propuesto desde que inicies'}</span><select id="procedureMinutes" data-procedure-minutes>${choices(rec.dueMinutes,value)}</select></label></div><div id="procedureClock" class="procedure-clock" aria-live="polite"></div><div class="procedure-progress"><label id="procedureProgressText" for="procedureProgress">0 de 4 pasos confirmados</label><progress id="procedureProgress" max="4" value="0"></progress></div><ol class="procedure-steps">${rec.steps.map((step,i)=>`<li id="procedure-step-${i}" class="${state?.steps[i]?.done?'is-done':''}"><span class="procedure-step-number">${i+1}</span><div class="procedure-step-copy"><h3>${esc(step.title)}</h3><p>${esc(step.detail)}</p><span class="procedure-step-time">Tiempo orientativo: dentro de ${esc(minutes(step.byMinutes))} desde el inicio</span><label class="procedure-step-confirm"><input id="procedure-check-${i}" type="checkbox" data-procedure-step="${i}" ${state?.steps[i]?.done?'checked':''} ${state?'':'disabled'}> Confirmo que este paso fue revisado</label></div></li>`).join('')}</ol><section class="procedure-check"><h3>Cómo comprobar el resultado</h3><p><b>Qué revisar:</b> ${esc(rec.measure)}</p><p><b>Señal que debes comprobar:</b> ${esc(rec.success)}</p></section><p class="procedure-safety"><b>Antes de continuar:</b> ${esc(rec.safety)}</p><p class="procedure-note">Los plazos usan tiempo real, independiente de los minutos de la simulación. Hora mostrada: Panamá. Confirmar pasos no cambia los KPI ni demuestra por sí solo una mejora.</p>`;}
+    function open(cause,extra,trigger){const c=selection(extra),recs=recommendations(c),found=cause?recs.find(r=>r.cause===cause):recs[0];if(!found)return false;const k=key(c.key,found.cause),state=saved[k];const rec=state?.recommendation||found;opened={key:k,scopeKey:c.key,recommendation:rec};lastTrigger=trigger||null;query('procedureTitle').textContent=rec.title;query('procedureBody').innerHTML=dialogBody(rec,state);query('procedureStart').hidden=!!state;query('procedureFinish').hidden=!state;showNotice(state?'Puedes continuar el procedimiento guardado.':'Revisa los pasos y pulsa Iniciar para activar el plazo.');refreshClock();query('procedureDialog').showModal();return true;}
+    function notifyChanged(){options.onChanged?.();refreshClock();}
+    function start(){if(!opened)return false;if(current())return true;const rec=opened.recommendation,owner=query('procedureOwner')?.value.trim()||rec.owner,mins=Number(query('procedureMinutes')?.value||rec.dueMinutes);const plan=P.create(rec,{scopeKey:opened.scopeKey,owner,minutes:mins},Date.now());if(!plan){showNotice('Revisa el responsable y el plazo antes de iniciar.',true);return false;}saved[opened.key]=plan;query('procedureStart').hidden=true;query('procedureFinish').hidden=false;for(let i=0;i<plan.steps.length;i++)if(query('procedure-check-'+i))query('procedure-check-'+i).disabled=false;const ok=persist();showNotice(ok?'Procedimiento iniciado. El plazo y los avances se guardan en este navegador.':'Procedimiento iniciado, pero no se pudo guardar en este navegador. Mantén esta página abierta.',!ok);notifyChanged();return true;}
+    function confirmStep(index,done){const state=current();if(!state)return false;saved[opened.key]=P.markStep(state,index,done,Date.now());const ok=persist();showNotice(ok?'Paso actualizado y guardado.':'No se pudo guardar el cambio en este navegador.',!ok);notifyChanged();return true;}
+    function finish(){const state=current(),next=state?P.finish(state,Date.now()):null;if(!next){showNotice('Confirma los cuatro pasos antes de guardar la revisión.',true);return false;}saved[opened.key]=next;const ok=persist();showNotice(ok?'Revisión completada y guardada. Comprueba el resultado con los registros de la operación.':'Revisión completada, pero no se pudo guardar en este navegador.',!ok);notifyChanged();return true;}
+    function reschedule(value){const state=current();if(!state){refreshClock();return;}saved[opened.key]=P.setDeadline(state,Number(value),Date.now());const ok=persist();showNotice(ok?'Nuevo plazo guardado desde este momento.':'No se pudo guardar el nuevo plazo.',!ok);notifyChanged();}
+    function ownerChanged(value){const state=current();if(!state)return;const owner=String(value).trim().slice(0,120);if(!owner){showNotice('Escribe el nombre o cargo del responsable para guardar el cambio.',true);return;}saved[opened.key]={...state,owner};const ok=persist();showNotice(ok?'Responsable actualizado.':'No se pudo guardar el responsable.',!ok);}
+    function refreshClock(){const now=Date.now();for(const el of document.querySelectorAll('[data-procedure-badge]')){const st=P.status(saved[el.dataset.procedureBadge],now);el.textContent=st.label;el.className='solution-status is-'+st.code;}for(const el of document.querySelectorAll('[data-procedure-card-deadline]')){const plan=saved[el.dataset.procedureCardDeadline];el.textContent=plan?'Revisión límite: '+at(plan.dueAt):'4 pasos con instrucciones concretas';}if(!opened)return;const state=current(),rec=opened.recommendation,st=P.status(state,now),clock=query('procedureClock');if(clock){clock.className='procedure-clock is-'+st.code;clock.innerHTML=state?`<div><span>${esc(st.label)}</span><strong>${esc(at(state.dueAt))}</strong></div><p>${st.code==='reviewed'?'Revisión registrada el '+esc(at(state.reviewedAt)):st.code==='overdue'?'El plazo venció. Revisa el bloqueo y acuerda un nuevo plazo.':esc(minutes(Math.max(0,st.remainingMinutes)))+' para la revisión límite'} · Hora de Panamá</p>`:`<div><span>Plazo propuesto</span><strong>${esc(minutes(Number(query('procedureMinutes')?.value||rec.dueMinutes)))}</strong></div><p>La fecha y hora límite se fijan cuando pulses Iniciar procedimiento.</p>`;}const done=state?state.steps.filter(s=>s.done).length:0;if(query('procedureProgress'))query('procedureProgress').value=done;if(query('procedureProgressText'))query('procedureProgressText').textContent=done+' de 4 pasos confirmados';for(let i=0;i<4;i++){const checked=!!state?.steps[i]?.done;if(query('procedure-step-'+i))query('procedure-step-'+i).classList.toggle('is-done',checked);if(query('procedure-check-'+i))query('procedure-check-'+i).checked=checked;}if(query('procedureDeadlineLabel'))query('procedureDeadlineLabel').textContent=state?'Reprogramar el plazo desde ahora':'Plazo propuesto desde que inicies';if(query('procedureMinutes'))query('procedureMinutes').disabled=st.code==='reviewed';const end=query('procedureFinish');if(end){end.disabled=done!==4||st.code==='reviewed';end.textContent=st.code==='reviewed'?'Revisión guardada':'Guardar revisión completada';}}
+    function close(){query('procedureDialog').close();opened=null;lastTrigger?.focus?.();}
+    document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(!b||b.disabled)return;if(b.dataset.procedureOpen!==undefined)open(b.dataset.procedureOpen,{crane:b.dataset.procedureCrane},b);if(b.hasAttribute('data-procedure-start'))start();if(b.hasAttribute('data-procedure-finish'))finish();if(b.hasAttribute('data-procedure-close'))close();});
+    document.addEventListener('change',e=>{if(e.target.dataset.procedureStep!==undefined)confirmStep(Number(e.target.dataset.procedureStep),e.target.checked);if(e.target.dataset.procedureMinutes!==undefined)reschedule(e.target.value);});
+    document.addEventListener('input',e=>{if(e.target.dataset.procedureOwner!==undefined)ownerChanged(e.target.value);});
+    query('procedureDialog').addEventListener('click',e=>{if(e.target===query('procedureDialog'))close();});
+    query('procedureDialog').addEventListener('close',()=>{opened=null;options.onChanged?.();});
+    const timer=setInterval(refreshClock,30000);
+    return {render,open,close,start,confirmStep,finish,reschedule,refreshClock,exportRecords:()=>Object.values(saved).map(s=>JSON.parse(JSON.stringify(s))),dispose:()=>clearInterval(timer)};
+  }
+  root.PVProcedureUI={create};
+})(typeof window==='undefined'?globalThis:window);
+
+</script><script data-source="js/app.js">
+/* PORTVISION — interfaz y decisiones; datos/modelo separados. */
+'use strict';
+const $=s=>document.querySelector(s),M=PVModel,F=(v,n=1)=>Number.isFinite(v)?v.toLocaleString('es-PA',{minimumFractionDigits:n,maximumFractionDigits:n}):'N/D',I=v=>F(v,0),E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const read=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}},write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
+const GOAL=22;
+const S={page:'inicio',calls:PVData.calls,call:'all',crane:'all',shift:'all',cause:'all',type:'all',sim:{trucks:6,turnMinutes:30,breakdownReduction:20}};
+const pages={inicio:['Control de productividad de grúas','Detecta dónde se pierde tiempo y evalúa cómo recuperar productividad.'],escalas:['Escalas del buque','De la llegada a la salida: tiempos, trabajo y equipos asignados.'],gruas:['Estado y rendimiento de las grúas','Identifica qué equipos necesitan atención y compara su desempeño.'],productividad:['Productividad, paso a paso','Entiende cuántos contenedores se mueven y qué tiempo se pierde en paradas.'],demoras:['Entiende las causas de la demora','Separa lo controlable, prioriza las pérdidas y revisa los eventos.'],simulador:['Simulador de decisiones','Prueba una intervención y compara su efecto estimado antes de aplicarla.'],mejoras:['Soluciones con plazo','Abre un procedimiento para ver qué hacer, quién lo coordina y cuándo revisarlo.'],informes:['Informes y trazabilidad','Consulta los KPI, sus fórmulas y los supuestos que explican los resultados.']};
+const dictionary={gmph:{name:'GMPH · Gross Moves Per Hour',meaning:'Movimientos por hora bruta de grúa, incluyendo todas las paradas.',purpose:'Planificar la capacidad real y detectar brechas frente a la meta.',formula:'Movimientos ÷ horas brutas de grúa',unit:'mov/h',goal:'22 mov/h, referencia académica configurable en una futura implantación; no es un estándar universal.'},gcr:{name:'GCR · Gross Crane Rate',meaning:'Ritmo de la grúa después de excluir solo las demoras no terminales.',purpose:'Evaluar el rendimiento sin atribuir a la terminal el clima u otras causas externas.',formula:'Movimientos ÷ (horas brutas − demoras no terminales)',unit:'mov/h'},ncr:{name:'NCR · Net Crane Rate',meaning:'Velocidad mientras la grúa está trabajando, sin ninguna demora.',purpose:'Distinguir un problema de ejecución de un exceso de paradas.',formula:'Movimientos ÷ (horas brutas − todas las demoras)',unit:'mov/h'},bp:{name:'BP · Berth Productivity',meaning:'Producción durante toda la permanencia del buque amarrado.',purpose:'Evaluar el aprovechamiento del muelle.',formula:'Movimientos del buque ÷ (ATD − ATB)',unit:'mov/h'},vor:{name:'VOR · Vessel Operation Rate',meaning:'Producción durante la ventana de trabajo del buque.',purpose:'Comparar el ritmo de atención durante la operación.',formula:'Movimientos del buque ÷ (Complete − Commence)',unit:'mov/h'},pre:{name:'Pre-PCAT',meaning:'Tiempo entre el atraque y el inicio del trabajo.',purpose:'Revisar la preparación antes de operar.',formula:'Commence − ATB',unit:'h'},post:{name:'Post-PCAT',meaning:'Tiempo entre el fin del trabajo y la salida.',purpose:'Revisar la liberación del buque.',formula:'ATD − Complete',unit:'h'},intensity:{name:'Crane Intensity',meaning:'Intensidad equivalente de grúas según sus ventanas de trabajo.',purpose:'Revisar el trabajo conjunto de los equipos.',formula:'Suma de ventanas brutas de grúa ÷ suma de ventanas Long Crane de cada escala',unit:'grúas'},terminal:{name:'Demoras terminales',meaning:'Tiempo-grúa de las causas que los registros atribuyen a la terminal.',purpose:'Priorizar acciones internas de transporte, relevo y mantenimiento.',formula:'Suma de duraciones de los eventos terminales',unit:'horas-grúa'},cranes:{name:'Grúas asignadas',meaning:'Registros de grúa incluidos en las escalas filtradas.',purpose:'Conocer el alcance y los recursos de la selección.',formula:'Conteo de registros de grúa seleccionados',unit:'asignaciones'},calls:{name:'Escalas en análisis',meaning:'Una escala es una visita de un buque a la terminal.',purpose:'Entender cuántas visitas se están comparando.',formula:'Conteo de escalas en el alcance',unit:'escalas'},cause:{name:'Demoras por causa',meaning:'Participación de una causa en todo el tiempo de demora.',purpose:'Priorizar con Pareto las causas que acumulan más horas.',formula:'Horas de la causa ÷ horas totales de demora × 100',unit:'%'},trucks:{name:'Camiones internos por grúa',meaning:'Relación entre camiones asignados y grúas trabajando.',purpose:'Evaluar el abastecimiento de la operación de muelle.',formula:'Camiones asignados ÷ grúas trabajando',unit:'camiones/grúa'}};
+const actionCatalog={'Falta de camiones':['Coordinar disponibilidad de transporte','Coordinación de transporte','Revisar ciclo de camiones y asignación por equipo.','Horas de espera por camiones y GMPH'], 'Cambio de turno':['Preparar un relevo coordinado','Jefatura de turno','Preparar personal y pendientes antes del cambio sin omitir verificaciones de seguridad.','Minutos de relevo por evento y GMPH'],'Avería':['Reducir fallas repetitivas','Mantenimiento','Inspeccionar el componente, preparar repuestos y verificar la liberación del equipo.','Horas de avería y recurrencia'],'Tapas de escotilla':['Coordinar la secuencia de escotillas','Planificación de muelle','Confirmar secuencia, autorizaciones, personal y equipos.','Horas por tapas y cumplimiento de secuencia'],'Clima':['Preparar la reanudación segura','Operaciones y seguridad','Aplicar límites operativos y preparar recursos para reiniciar cuando se autorice.','Tiempo de reanudación segura'],'Solicitud de la línea':['Acordar instrucciones con la naviera','Coordinación con la línea','Registrar cambios, autorización e impacto en la secuencia de trabajo.','Horas por solicitudes y cambios tardíos']};
+function calls(){return S.calls.filter(c=>(S.call==='all'||c.id===S.call)&&c.cranes.some(g=>(S.crane==='all'||g.id===S.crane)&&(S.shift==='all'||g.shift===S.shift)))}
+function records(){return M.rows(calls(),{crane:S.crane,shift:S.shift})}
+function simCalls(){return calls().map(c=>({...c,cranes:c.cranes.filter(g=>(S.crane==='all'||g.id===S.crane)&&(S.shift==='all'||g.shift===S.shift))})).filter(c=>c.cranes.length)}
+function panel(title,body,extra=''){return `<section class="panel ${extra}"><div class="panel-top"><h2>${title}</h2></div>${body}</section>`}
+function info(key){return `<button class="info-button" data-info="${key}" aria-label="Qué mide ${E(dictionary[key]?.name||key)}">i</button>`}
+function table(head,rows){return `<div class="table-scroll"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function pill(v,goal=GOAL){return `<span class="pill ${v>=goal?'success':''}">${!Number.isFinite(v)?'Sin dato':v>=goal?'En meta':'Bajo la meta'}</span>`}
+function portIcon(kind){const paths={ship:'<path d="M5 29h38l-6 11H13z"/><path d="M12 19h17v10H9v-6h3zM18 11h7v8h-7zM22 5v6"/><path d="M5 44q6-5 12 0t12 0 12 0"/>',crane:'<path d="m9 41 4-25h16l5 25M13 16 23 6l22 10H13m10-10v35M29 16l6 25M40 16v13"/><rect x="35" y="29" width="11" height="9"/><path d="M5 41h13m12 0h10"/>',gauge:'<path d="M7 36a20 20 0 1 1 34 0M24 24l13-9M9 18l5 3m20 0 5-3M24 4v6"/><circle cx="24" cy="25" r="3"/>',clock:'<circle cx="24" cy="24" r="19"/><path d="M24 10v15l10 6"/>'};return '<svg viewBox="0 0 50 50" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[kind]+'</svg>'}
+function kpi(label,value,unit,key,icon,kind='',state=''){return `<article class="kpi ${kind}"><div class="kpi-icon" aria-hidden="true">${({'▰':portIcon('ship'),'♜':portIcon('crane'),'◴':portIcon('gauge'),'◷':portIcon('clock')})[icon]||icon}</div><div><div class="kpi-label">${label} ${info(key)}</div><strong class="kpi-number">${value}</strong><span class="kpi-state">${state}</span><small class="kpi-unit">${unit}</small></div></article>`}
+function kpiHome(a){const below=a.gmph<GOAL,gap=(a.gmph/GOAL-1)*100;return `<div class="kpi-grid">${kpi('Escalas en análisis',I(calls().length),'visitas de buques','calls','▰')}${kpi('Productividad GMPH',F(a.gmph)+' <small>/ '+GOAL+'</small>','movimientos / hora','gmph','◴',below?'critical':'good',F(gap,0)+'% vs meta')}${kpi('Grúas en el alcance',I(records().length),'asignaciones en '+calls().length+' escalas','cranes','♜')}${kpi('Demora terminal',F(a.terminal)+' <small>h</small>','horas-grúa acumuladas','terminal','◷')}</div>`}
+function diagnosis(a){const causes=M.causes(records()),total=a.terminal+a.external,max=Math.max(1,...causes.map(c=>c.hours)),bars=type=>causes.filter(c=>c.type===type).map(c=>`<div class="delay-bar"><span>${E(c.cause)}</span><div class="track"><i style="width:${c.hours/max*100}%"></i></div><b>${F(c.hours)} h</b></div>`).join('');return `<section class="panel diagnostic"><div class="panel-top"><h2>¿Por qué no llegamos a la meta?</h2>${info('cause')}</div><div class="category-header">Demoras terminales · ${total?F(a.terminal/total*100,0):'0'}%</div>${bars('terminal')}<div class="category-header external">No terminales · ${total?F(a.external/total*100,0):'0'}%</div>${bars('external')}<div class="diagnosis-action"><span class="caption">${causes[0]?E(causes[0].cause)+' es la mayor pérdida.':'Sin demoras.'}</span><button class="subtle" data-route="demoras">Analizar causas</button></div></section>`}
+function trend(){const c=calls(),values=c.map(x=>M.aggregate(M.rows([x],{crane:S.crane,shift:S.shift})).gmph),valid=values.filter(Number.isFinite);if(!valid.length)return '<p>No hay valores válidos para el gráfico.</p>';const w=670,h=215,l=40,r=12,t=22,b=38,max=Math.max(30,GOAL*1.2,...valid.map(v=>v*1.15)),x=i=>l+(w-l-r)*(c.length===1?.5:i/(c.length-1)),y=v=>t+(h-t-b)*(1-v/max),points=values.map((v,i)=>Number.isFinite(v)?`${x(i)},${y(v)}`:null).filter(Boolean).join(' ');return `<div class="trend-legend"><span><i class="legend-dot"></i>Productividad GMPH</span><span><i class="legend-line"></i>Meta ${GOAL} mov/h</span></div><svg class="trend-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Productividad por escala comparada con la meta de ${GOAL} movimientos por hora">${[0,1,2,3].map(i=>{const v=max*i/3;return `<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="#214769"/><text x="2" y="${y(v)+4}" fill="#99bbd8" font-size="11">${F(v,0)}</text>`}).join('')}<line x1="${l}" x2="${w-r}" y1="${y(GOAL)}" y2="${y(GOAL)}" stroke="#d2e7ff" stroke-dasharray="6 5"/><polyline points="${points}" fill="none" stroke="#00c8f9" stroke-width="3"/>${c.map((call,i)=>Number.isFinite(values[i])?`<g><circle cx="${x(i)}" cy="${y(values[i])}" r="5" fill="${values[i]>=GOAL?'#3bea9a':'#1ac3fb'}"/><text x="${x(i)}" y="${y(values[i])-11}" text-anchor="middle" font-size="10" fill="#e6f8ff">${F(values[i])}</text><text x="${x(i)}" y="${h-12}" text-anchor="middle" font-size="10" fill="#b5d0e8">${E(call.code)}</text><title>${E(call.name)}: ${F(values[i])} mov/h · ${values[i]>=GOAL?'Alcanza meta':'Le faltan '+F(GOAL-values[i])+' mov/h'}</title></g>`:'').join('')}</svg><p class="caption">Cada punto es una visita. Por encima de la línea: cumple la meta; por debajo: necesita mejorar.</p>`}
+function control(key,label,min,max,step,suffix){return `<label>${label}<div class="control-value"><button class="stepper" data-step="${key}" data-dir="-1" aria-label="Reducir ${label}">−</button><output id="out-${key}">${S.sim[key]}<small> ${suffix}</small></output><button class="stepper" data-step="${key}" data-dir="1" aria-label="Aumentar ${label}">+</button></div><input type="range" id="sim-${key}" data-sim="${key}" min="${min}" max="${max}" step="${step}" value="${S.sim[key]}" aria-label="${label}"></label>`}
+function simPanel(full=false){return `<section class="panel simulation-panel"><div class="panel-top"><h2>Simulador: ¿qué pasaría si…?</h2>${full?'<button class="subtle" data-reset-sim>Restaurar base</button>':'<button class="subtle" data-route="simulador">Ver detalles</button>'}</div><div class="decision-controls">${control('trucks','Camiones por grúa',2,8,1,'')}${control('turnMinutes','Cambio de turno',0,90,5,'min')}${control('breakdownReduction','Reducir averías',0,80,5,'%')}</div><div id="simResult"></div><p class="scenario-note">Escenario simulado, no pronóstico.</p>${full?'<div id="simDetails"></div>':''}</section>`}
+function updateSim(){const result=M.simulate(simCalls(),S.sim),a=result.base,b=result.proposed,positive=result.percentGain>=0;if(!$('#simResult'))return;$('#simResult').innerHTML=`<div class="comparison-pair"><div class="comparison-box"><span>Situación actual</span><strong>${F(a.gmph)}</strong><small>mov/h</small></div><div class="comparison-box proposed"><span>Escenario mejorado</span><strong>${F(b.gmph)}</strong><small>mov/h estimados</small></div></div><div class="scenario-result ${positive?'':'negative'}">${positive?'+':''}${F(result.percentGain)}% de ${positive?'mejora':'variación'} estimada · ${F(result.savedCraneHours)} h-grúa ${result.savedCraneHours>=0?'recuperables':'adicionales'}</div>`;if($('#simDetails'))$('#simDetails').innerHTML=`<div class="help-line">Brecha con la meta: ${F(a.gmph-GOAL)} mov/h actual; ${F(b.gmph-GOAL)} mov/h en el escenario. Variación absoluta: ${F(result.deltaGmph)} mov/h.</div>${table(['Demora','Tipo','Actual (h-grúa)','Propuesta (h-grúa)','Diferencia'],result.changes.map(c=>[E(c.cause),c.type==='terminal'?'Terminal':'No terminal',F(c.before),F(c.after),F(c.saved)]))}<details><summary>Supuestos y límites del escenario</summary><ul>${result.assumptions.map(x=>`<li>${E(x)}</li>`).join('')}</ul><p>Las horas-grúa recuperadas no se convierten automáticamente en horas menos de estadía. No se calcula ahorro de buque sin un modelo adicional de secuencia e interferencias. Los movimientos, el tiempo neto y las demoras externas se conservan.</p></details><button class="primary" data-procedure-open>Ver solución y procedimiento</button>`;captureHistory();updateHistoryPanels();}
+function home(){const a=M.aggregate(records()),scope=calls(),worst=scope.filter(c=>M.rows([c],{crane:S.crane,shift:S.shift}).length).sort((x,y)=>M.aggregate(M.rows([x],{crane:S.crane,shift:S.shift})).gmph-M.aggregate(M.rows([y],{crane:S.crane,shift:S.shift})).gmph)[0];return kpiHome(a)+`<div class="scene-wide">${sceneSelectors(worst)}<div id="sceneHost" data-call-id="${worst?.id||''}">${PVScene.render(worst?{...worst,cranes:worst.cranes.filter(c=>(S.crane==='all'||c.id===S.crane)&&(S.shift==='all'||c.shift===S.shift))}:null,{selectedCrane:S.crane,goal:GOAL,live:liveRunning,elapsedSeconds:liveElapsed()})}</div></div><div class="home-main">${diagnosis(a)}${panel('Productividad por escala',trend())}</div><div class="home-bottom">${historyPanel()}${simPanel()}</div>${liveEvents()}`}
+function selectScaleView(){const scope=calls(),c=scope.find(x=>M.rows([x],{crane:S.crane,shift:S.shift}).length)||scope[0],v=M.vesselMetrics([c]),a=M.aggregate(M.rows([c]));return `<section class="vessel-identity"><div><span class="eyebrow">${E(c.code)} · ${scope.length>1?'PRIMERA ESCALA DEL ALCANCE':'ESCALA SELECCIONADA'}</span><h2>${E(c.name)}</h2><p>${E(c.sizeClass)} · ${I(c.capacityTEU)} TEU de capacidad · ${I(c.lengthMeters)} m de eslora</p><p>${c.cranes.length} grúas asignadas · ${I(a.moves)} movimientos en esta visita</p></div><svg class="vessel-badge" viewBox="0 0 160 100" aria-hidden="true"><path d="M5 65h150l-22 25H30z" fill="#45a5da"/><path d="M25 40h25v25H20V48h5z" fill="#d3eaf7"/><path d="M55 42h25v22H55z" fill="#eeb060"/><path d="M82 42h25v22H82z" fill="#51c8aa"/><path d="M109 42h25v22h-25z" fill="#8b8bd8"/><path d="M68 18h25v22H68z" fill="#45b8ec"/><path d="M95 18h25v22H95z" fill="#e8944b"/></svg></section><div class="metric-list">${smallMetric('BP',v.bp,'mov/h','bp')}${smallMetric('VOR',v.vor,'mov/h','vor')}${smallMetric('Pre-PCAT',v.pre,'h','pre')}${smallMetric('Post-PCAT',v.post,'h','post')}</div>${panel('El recorrido de la escala',`<div class="timeline">${[['ata','Llegada · ATA'],['atb','Atraque · ATB'],['commence','Inicio · Commence'],['complete','Fin · Complete'],['atd','Salida · ATD']].map(([key,label])=>`<div><b>${label}</b><small>${dateTime(c[key])}</small></div>`).join('')}</div><p class="caption">Los KPI de buque usan su escala completa; el detalle de grúas respeta el filtro de turno y equipo.</p><p>Tiempo en muelle: <b>${F(v.berthHours)} h</b> · Tiempo operativo: <b>${F(v.operatingHours)} h</b>. Fechas en UTC.</p>`)}<div style="height:18px"></div>${panel('Comparar escalas del período',table(['Escala','Buque','Amarre UTC','Grúas','Movimientos','En muelle','BP','Detalle'],scope.map(s=>{const x=M.vesselMetrics([s]);return [E(s.code),E(s.name),s.atb.slice(0,10),s.cranes.length,I(x.moves),F(x.berthHours)+' h',F(x.bp),`<button class="row-action" data-scale="${s.id}">Ver escala</button>`]}))+'<p class="caption">Selecciona una escala para consultar su ficha. La capacidad TEU y los movimientos son unidades distintas.</p>')}`}
+function smallMetric(label,value,unit,key){return `<article class="metric-small"><span>${label} ${info(key)}</span><strong>${F(value)} <small>${unit}</small></strong><span>${key==='gmph'?'Meta: '+GOAL:'Indicador informativo'}</span></article>`}
+function groupByCrane(){const r=records();return [...new Set(r.map(x=>x.id))].map(id=>({id,rows:r.filter(x=>x.id===id),...M.aggregate(r.filter(x=>x.id===id))})).sort((a,b)=>a.gmph-b.gmph)}
+function craneView(){const g=groupByCrane(),a=M.aggregate(records());return equipmentCards(g)+`<div class="metric-list">${smallMetric('GMPH',a.gmph,'mov/h','gmph')}${smallMetric('GCR',a.gcr,'mov/h','gcr')}${smallMetric('NCR',a.ncr,'mov/h','ncr')}${smallMetric('Intensidad de grúas',M.vesselMetrics(calls()).intensity,'grúas','intensity')}</div>${panel('¿Qué equipo necesita atención?',table(['Grúa','Registros','Movimientos','GMPH','Meta','Estado','Mayor demora'],g.map(c=>{const top=M.causes(c.rows)[0];return [E(c.id),c.rows.length,I(c.moves),F(c.gmph),GOAL,pill(c.gmph),top?E(top.cause)+' · '+F(top.hours)+' h':'Sin demoras']})))}<div style="height:18px"></div><div class="three-col">${g.slice(0,3).map(c=>{const top=M.causes(c.rows)[0],rec=actionCatalog[top?.cause]||['Revisar registros','Supervisión','Contrastar datos.','GMPH'];return `<article class="recommendation"><span class="eyebrow">${E(c.id)} · ${F(c.gmph)} MOV/H</span><h3>${E(top?.cause||'Revisar el registro')}</h3><p>${E(rec[2])}</p><p class="caption">${E(rec[1])} · Seguir: ${E(rec[3])}</p><button class="subtle" data-procedure-open="${E(top?.cause||'Falta de camiones')}" data-procedure-crane="${E(c.id)}">Ver procedimiento</button></article>`}).join('')}</div><p class="caption">La intensidad usa la escala completa. Las tasas de grúa respetan el filtro de turno y equipo. No se evalúan permisos, personal ni estado físico real del equipo.</p>`}
+function productivityView(){return PVLearn.productivity({rows:records(),calls:calls(),goal:GOAL,model:M})+historyPanel()}
+function delayView(){const r=records(),a=M.aggregate(r),cs=M.causes(r),visible=cs.filter(c=>(S.type==='all'||c.type===S.type)&&(S.cause==='all'||c.cause===S.cause)),total=a.terminal+a.external;let accum=0;const eventRows=r.flatMap(c=>c.delays.filter(e=>(S.type==='all'||e.type===S.type)&&(S.cause==='all'||e.cause===S.cause)).map(e=>[E(c.code)+' / '+E(c.vessel),c.id,E(e.cause),e.type==='terminal'?'<span class="pill success">Terminal</span>':'<span class="pill external">No terminal</span>',dateTime(e.start),dateTime(e.end),F(e.hours,2)]));return `<div class="metric-list">${smallMetric('Demoras terminales',a.terminal,'h-grúa','terminal')}${smallMetric('Demoras no terminales',a.external,'h-grúa','gcr')}${smallMetric('Participación terminal',total?a.terminal/total*100:0,'%','cause')}${smallMetric('Velocidad activa NCR',a.ncr,'mov/h','ncr')}</div><div class="two-col">${panel('Pareto · las mayores pérdidas primero',table(['Causa','Tipo','Horas','Participación','Acumulado'],cs.map(c=>{accum+=c.percent;return [E(c.cause),c.type==='terminal'?'Terminal':'No terminal',F(c.hours),F(c.percent)+'%',F(accum)+'%']})))}${diagnosis(a)}</div><div class="three-col">${visible.slice(0,3).map(c=>{const rec=actionCatalog[c.cause];return `<article class="recommendation"><span class="flow-chip">${c.type==='terminal'?'TERMINAL':'NO TERMINAL'} · ${F(c.hours)} H-GRÚA</span><h3>${E(rec?.[0]||c.cause)}</h3><p>${E(rec?.[2]||'Revisar el evento.')}</p><p class="caption">Responsable propuesto: ${E(rec?.[1]||'Supervisión')}</p><button class="subtle" data-procedure-open="${E(c.cause)}">Ver solución y plazo</button></article>`}).join('')}</div>${panel('Registro de eventos',`<div class="filter-row"><label>Tipo <select id="delayType"><option value="all">Todos</option><option value="terminal" ${S.type==='terminal'?'selected':''}>Terminal</option><option value="external" ${S.type==='external'?'selected':''}>No terminal</option></select></label><label>Causa <select id="delayCause"><option value="all">Todas</option>${cs.map(c=>`<option ${S.cause===c.cause?'selected':''}>${E(c.cause)}</option>`).join('')}</select></label><span class="caption">${eventRows.length} eventos en el detalle</span></div>${eventRows.length?table(['Escala / buque','Grúa','Causa','Tipo','Inicio UTC','Fin UTC','Horas'],eventRows):'<p>No hay eventos con esa combinación de filtros.</p>'}<p class="caption">Los filtros de tipo y causa recortan el detalle y las soluciones; el Pareto conserva todas las causas de la selección para no ocultar su peso relativo.</p>`)} `}
+function simulatorView(){return `<div class="two-col">${panel('De un supuesto a una decisión',`<p>Las intervenciones cambian exclusivamente demoras terminales: transporte, relevo y averías. Las demoras externas y los movimientos se conservan.</p><div class="report-summary">Recuperar horas de grúa no implica recuperar las mismas horas de buque. Por eso esta versión compara productividad y tiempo-grúa, sin prometer una reducción de estadía.</div><p>Situación base: 4 camiones por grúa, referencia de relevo de 45 minutos y 0% de reducción de averías.</p><p class="caption">La flota de un buque grande puede ser distinta. La comparación utiliza solo las grúas incluidas en tus filtros.</p>`)}${panel('Cómo utilizar el laboratorio',`<ol><li>Selecciona la escala o equipo.</li><li>Ajusta un recurso o una intervención.</li><li>Compara productividad y demoras.</li><li>Valida recursos, costo y seguridad.</li><li>Abre el procedimiento y comprueba su resultado.</li></ol>`)}</div>${simPanel(true)}`}
+function improvementView(){return procedureUI.render()}
+function reportsView(){const a=M.aggregate(records()),v=M.vesselMetrics(calls()),r=M.simulate(simCalls(),S.sim);return PVLearn.guide({rows:records(),calls:calls(),goal:GOAL,model:M})+historyPanel()+`${panel('Resumen de la selección',`<div class="report-summary"><b>${calls().length} escalas · ${records().length} registros de grúa · ${I(a.moves)} movimientos</b><p>Productividad bruta: ${F(a.gmph)} mov/h. ${a.gmph>=GOAL?'Alcanza':'No alcanza'} la meta académica de ${GOAL} mov/h. La principal demora es ${E(M.causes(records())[0]?.cause||'sin datos')}.</p></div>${table(['Indicador','Resultado','Unidad','Referencia'],[['GMPH',F(a.gmph),'mov/h','Meta académica:22'],['GCR',F(a.gcr),'mov/h','Informativo'],['NCR',F(a.ncr),'mov/h','Informativo'],['BP',F(v.bp),'mov/h','Informativo'],['VOR',F(v.vor),'mov/h','Informativo'],['Pre-PCAT',F(v.pre),'h','Informativo'],['Post-PCAT',F(v.post),'h','Informativo'],['Crane Intensity',F(v.intensity),'grúas','Convención: ventanas brutas'],['Camiones internos/grúa',4,'camiones/grúa','Supuesto de la base']])}<div class="download-row"><button class="primary" data-download-report>Descargar informe JSON</button><button class="button" data-download-data>Descargar datos</button><button class="button" data-print>Imprimir informe</button></div>`)}<div style="height:18px"></div>${panel('Fórmulas y decisiones',`<div class="catalog">${Object.entries(dictionary).filter(([k])=>!['calls','cranes','terminal'].includes(k)).map(([k,d])=>`<details><summary>${E(d.name)}</summary><p>${E(d.meaning)}</p><p class="formula"><b>Fórmula:</b> ${E(d.formula)}</p><p><b>Decisión:</b> ${E(d.purpose)}</p><p><b>Unidad:</b> ${d.unit}. <b>Meta:</b> ${E(d.goal||'Informativo; no se ha validado una meta independiente.')}</p><p><b>Fuente:</b> guía académica PORTVISION y registros sintéticos del período. Frecuencia: por evento, escala y revisión del turno. Los KPI de buque utilizan la escala completa.</p></details>`).join('')}</div>`)}<div style="height:18px"></div>${panel('Supuestos y transparencia',`<p>15 escalas sintéticas por defecto; semilla 2026. La selección de fechas genera una muestra reproducible, con hasta 15 escalas. Ningún nombre o imagen acredita una operación real.</p><p>Ventanas de grúa y demoras usan horas coherentes, sin solapes ni eventos duplicados. Las tasas globales son cocientes de sumas, no promedios simples. Las ventanas de buque y las horas-grúa son magnitudes distintas.</p><p>El escenario de mejora alcanza ${F(r.proposed.gmph)} mov/h bajo tus supuestos. Es una estimación para comparar decisiones, no un pronóstico ni ahorro garantizado.</p><p>Fuente metodológica: documento maestro PORTVISION y guía del proyecto semestral, UMIP. Revisa docs/fichas_kpi.md y docs/verificacion_manual.md en el proyecto.</p>`)}`}
+function dateTime(v){return new Date(v).toLocaleString('es-PA',{timeZone:'UTC',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}
+function render(){captureHistory();renderLiveDock();const [title,subtitle]=pages[S.page];$('#pageTitle').textContent=title;$('#pageSubtitle').textContent=subtitle;document.querySelectorAll('[data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===S.page);b.setAttribute('aria-current',b.dataset.page===S.page?'page':'false')});const r=records();if(!r.length){$('#content').innerHTML='<section class="panel empty-state"><h2>No hay registros con esta combinación</h2><p>Elige otra grúa o turno, o restablece los filtros.</p><button class="primary" data-clear-selection>Ver toda la selección</button></section>';return}const builders={inicio:home,escalas:selectScaleView,gruas:craneView,productividad:productivityView,demoras:delayView,simulador:simulatorView,mejoras:improvementView,informes:reportsView};$('#content').innerHTML=builders[S.page]();if($('#sceneHost'))PVScene.bind($('#sceneHost'),id=>{S.call=$('#sceneHost').dataset.callId;S.crane=id;fillCalls();render()});if($('#simResult'))updateSim();bindSceneSelectors();updateHistoryPanels();procedureUI.refreshClock();}
+function route(page){if(!pages[page])return;S.page=page;render()}
+function fillCalls(){const old=S.call;$('#callFilter').innerHTML='<option value="all">Todas las escalas</option>'+S.calls.map(c=>`<option value="${E(c.id)}">${E(c.code)} · ${E(c.name)}</option>`).join('');S.call=S.calls.some(c=>c.id===old)?old:'all';$('#callFilter').value=S.call;fillCraneSelect()}
+function fillCraneSelect(){const ids=[...new Set(calls().flatMap(c=>c.cranes.map(g=>g.id)))];if(!ids.includes(S.crane))S.crane='all';$('#craneFilter').innerHTML='<option value="all">Todas las grúas</option>'+ids.map(id=>`<option value="${id}">${id}</option>`).join('');$('#craneFilter').value=S.crane}
+function refreshPeriod(){const from=$('#from').value,to=$('#to').value;if(!from||!to||from>to){$('#filterNotice').textContent='Elige una fecha inicial igual o anterior a la fecha final.';return}const next=PVData.generate(from,to);if(!next.length){$('#filterNotice').textContent='No se pudo generar ese rango. Revisa las fechas.';return}pauseLive(false);liveSession=null;historyStore=PVHistory.create();liveWallAccumulated=0;S.calls=next;S.call='all';S.crane='all';S.cause='all';fillCalls();$('#filterNotice').textContent=next.length+' escalas simuladas generadas del '+from+' al '+to+'. No son registros históricos reales.';render()}
+function download(name,value){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function showInfo(key){const d=dictionary[key];if(!d)return;$('#dialogTitle').textContent=d.name;$('#dialogBody').innerHTML=`<p>${E(d.meaning)}</p><p class="formula">${E(d.formula)}</p><p><b>Para qué sirve:</b> ${E(d.purpose)}</p><p><b>Unidad:</b> ${d.unit}. ${E(d.goal||'Indicador informativo sin meta independiente validada.')}</p><p class="caption">Datos sintéticos; tasas agregadas con suma de movimientos y suma de sus tiempos correspondientes. Denominadores no positivos producen N/D.</p>`;$('#infoDialog').showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.hasAttribute('data-live-start'))startLive();if(b.hasAttribute('data-live-pause'))pauseLive();if(b.hasAttribute('data-live-reset'))resetLive();if(b.hasAttribute('data-live-refresh'))render();if(b.dataset.equipment){S.crane=b.dataset.equipment;fillCraneSelect();route('gruas')}if(b.dataset.page)route(b.dataset.page);if(b.dataset.route)route(b.dataset.route);if(b.dataset.info)showInfo(b.dataset.info);if(b.dataset.scale){S.call=b.dataset.scale;S.crane='all';fillCalls();route('escalas')}if(b.hasAttribute('data-clear-selection')){S.call='all';S.crane='all';S.shift='all';$('#shiftFilter').value='all';fillCalls();render()}if(b.hasAttribute('data-reset-sim')){S.sim={trucks:4,turnMinutes:45,breakdownReduction:0};render()}if(b.dataset.step){const input=$('#sim-'+b.dataset.step),next=Math.min(+input.max,Math.max(+input.min,+input.value+(+b.dataset.dir)*(+input.step)));input.value=next;S.sim[b.dataset.step]=next;$('#out-'+b.dataset.step).innerHTML=next+'<small> '+({trucks:'',turnMinutes:'min',breakdownReduction:'%'})[b.dataset.step]+'</small>';updateSim()}if(b.hasAttribute('data-download-data'))download('portvision-datos-simulados.json',S.calls);if(b.hasAttribute('data-download-report'))download('portvision-informe.json',{generatedAt:new Date().toISOString(),mode:'Datos simulados para fines académicos',scope:{from:$('#from').value,to:$('#to').value,call:S.call,crane:S.crane,shift:S.shift},kpi:M.aggregate(records()),vessel:M.vesselMetrics(calls()),scenario:M.simulate(simCalls(),S.sim),procedures:procedureUI.exportRecords()});if(b.hasAttribute('data-print'))window.print()});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.sim){S.sim[el.dataset.sim]=+el.value;$('#out-'+el.dataset.sim).innerHTML=el.value+'<small> '+({trucks:'',turnMinutes:'min',breakdownReduction:'%'})[el.dataset.sim]+'</small>';updateSim()}});
+document.addEventListener('change',e=>{if(e.target.id==='delayType'){S.type=e.target.value;render()}if(e.target.id==='delayCause'){S.cause=e.target.value;render()}});
+let historyStore=PVHistory.create();
+const procedureUI=PVProcedureUI.create({model:M,getContext:()=>({rows:records(),key:historyScope(),label:procedureScopeLabel()}),onChanged:()=>{if(S.page==='mejoras')render()}});
+let liveSession=null,liveTimer=null,liveRunning=false,liveWallStarted=0,liveWallAccumulated=0;
+$('#filters').onsubmit=e=>e.preventDefault();$('#from').onchange=refreshPeriod;$('#to').onchange=refreshPeriod;$('#callFilter').onchange=e=>{S.call=e.target.value;S.crane='all';fillCraneSelect();render()};$('#craneFilter').onchange=e=>{S.crane=e.target.value;render()};$('#shiftFilter').onchange=e=>{S.shift=e.target.value;render()};$('#resetFilters').onclick=()=>{pauseLive(false);liveSession=null;historyStore=PVHistory.create();liveWallAccumulated=0;S.call='all';S.crane='all';S.shift='all';S.cause='all';S.type='all';$('#shiftFilter').value='all';$('#from').value='2026-11-01';$('#to').value='2026-11-30';S.calls=PVData.calls;$('#filterNotice').textContent='';fillCalls();render()};$('#closeDialog').onclick=()=>$('#infoDialog').close();$('#infoDialog').addEventListener('click',e=>{if(e.target===$('#infoDialog'))$('#infoDialog').close()});fillCalls();render();
+
+function liveElapsed(){return liveWallAccumulated+(liveRunning?(Date.now()-liveWallStarted)/1000:0)}
+function renderLiveDock(){const dock=$('#liveDock');if(!dock)return;const tick=liveSession?.tickCount||0;dock.innerHTML=`<section class="live-console ${liveRunning?'running':''}"><div><span class="live-status-mark">${liveRunning?'▶':'Ⅱ'}</span><div><b>${liveRunning?'Simulación en vivo activa':liveSession?'Simulación en pausa':'Simulación en vivo'}</b><small>Cada 3 segundos avanza 5 minutos simulados. No son datos de un puerto real.</small></div></div><div class="live-console-actions"><span>+${tick*5} min simulados · ${tick} actualizaciones</span><button class="${liveRunning?'button':'primary'}" ${liveRunning?'data-live-pause':'data-live-start'}>${liveRunning?'Pausar':'Iniciar'}</button>${liveRunning&&S.page==='mejoras'?'<button class="button" data-live-refresh>Actualizar diagnóstico</button>':''}<button class="button" data-live-reset>Restaurar muestra</button></div></section>`;}
+function startLive(){if(liveRunning)return;if(!liveSession)liveSession=PVLive.create(S.calls);S.calls=liveSession.calls;liveRunning=true;liveWallStarted=Date.now();liveTimer=setInterval(()=>{PVLive.tick(liveSession);S.calls=liveSession.calls;captureHistory();const editing=document.activeElement?.matches?.('input,select,textarea')||$('#infoDialog').open||$('#procedureDialog').open;if(S.page==='mejoras'||editing){renderLiveDock();return}render()},3000);render()}
+function pauseLive(refresh=true){if(liveTimer)clearInterval(liveTimer);liveTimer=null;if(liveRunning)liveWallAccumulated+=(Date.now()-liveWallStarted)/1000;liveRunning=false;if(refresh)render()}
+function resetLive(){pauseLive(false);if(liveSession){PVLive.reset(liveSession);S.calls=liveSession.calls}liveSession=null;historyStore=PVHistory.create();liveWallAccumulated=0;fillCalls();render()}
+function sceneSelectors(call){if(!call)return '';return `<div class="scene-selectors"><label>Elegir buque de la escena<select id="sceneVessel">${S.calls.map(c=>`<option value="${E(c.id)}" ${c.id===call.id?'selected':''}>${E(c.name)} · ${c.cranes.length} grúas</option>`).join('')}</select></label><label>Elegir grúa<select id="sceneCrane"><option value="all">Todas las grúas del buque</option>${call.cranes.filter(c=>S.shift==='all'||c.shift===S.shift).map(c=>`<option value="${c.id}" ${S.crane===c.id?'selected':''}>${c.id} · ${F(c.moves/c.grossHours)} mov/h</option>`).join('')}</select></label><span>${S.call==='all'?'Vista destacada; los KPI incluyen el alcance global.':'Escala seleccionada.'}</span></div>`}
+function bindSceneSelectors(){if($('#sceneVessel'))$('#sceneVessel').onchange=e=>{S.call=e.target.value;S.crane='all';S.shift='all';$('#shiftFilter').value='all';fillCalls();render()};if($('#sceneCrane'))$('#sceneCrane').onchange=e=>{S.call=$('#sceneHost').dataset.callId;S.crane=e.target.value;fillCalls();render()}}
+
+
+function liveEvents(){if(!liveSession)return '';const scope=new Set(calls().map(c=>c.id)),events=liveSession.events.filter(e=>scope.has(e.callId)&&(S.crane==='all'||e.craneId===S.crane)).slice(-6).reverse();return panel('Últimos eventos simulados',events.length?table(['Paso','Buque','Grúa','Qué sucede','Tipo','Cambio'],events.map(e=>['+'+e.tick*5+' min',E(e.vessel),e.craneId,e.kind==='operation'?'Movimientos completados':E(e.cause),e.kind==='operation'?'Trabajo activo':e.type==='terminal'?'Terminal':'No terminal',e.kind==='operation'?'+'+e.movesAdded+' movimientos':'+5 min de demora'])):'<p>Al iniciar, aparecerán eventos nuevos cada 3 segundos. La muestra histórica se conserva por separado.</p>')}
+
+function historyScope(){return [$('#from').value,$('#to').value,S.call,S.crane,S.shift].join('|')}
+function captureHistory(){const r=records();if(!r.length)return;const result=M.simulate(simCalls(),S.sim);PVHistory.capture(historyStore,{scope:historyScope(),step:(liveSession?.elapsedSeconds||0)/60,actual:M.aggregate(r),projected:result.proposed,parameters:{...S.sim}})}
+function historyPanel(){return '<section class="panel pattern-panel"><div class="panel-top"><h2>Evolución y patrones de productividad</h2></div><div id="historyPlot" data-history-host></div></section>'}
+function updateHistoryPanels(){document.querySelectorAll('[data-history-host]').forEach(host=>host.innerHTML=PVHistory.render(historyStore,{scope:historyScope(),goal:GOAL}))}
+function equipmentCards(groups){return '<section class="panel equipment-section"><div class="panel-top"><h2>Las grúas de los buques seleccionados</h2></div><p class="caption">Cada dibujo identifica la grúa asignada y su rendimiento. Son ilustraciones de equipos STS con datos simulados.</p><div class="equipment-grid">'+groups.map(g=>{const stopped=g.rows.find(r=>r.liveState==='demora'),state=stopped?'demora':g.rows.some(r=>r.liveState==='operando')?'operando':undefined;return '<article>'+PVScene.equipment({id:g.id,moves:g.moves,grossHours:g.gross,liveState:state,liveCause:stopped?.liveCause},{vessel:S.call==='all'?'Selección de '+calls().length+' escalas':calls()[0].name,goal:GOAL})+'<button class="button" data-equipment="'+E(g.id)+'">Ver '+E(g.id)+'</button></article>'}).join('')+'</div></section>'}
+
+function procedureScopeLabel(){const vessel=S.call==='all'?calls().length+' escalas':calls()[0]?.name||'Escala seleccionada';return $('#from').value+' a '+$('#to').value+' · '+vessel+' · '+(S.crane==='all'?'Todas las grúas':S.crane)+' · '+(S.shift==='all'?'Todos los turnos':S.shift)}
+
+</script>
+</body></html>

@@ -75,3 +75,25 @@ assert.equal(run('reloadedProcedureUI.exportRecords().length'),0);
 assert(run("reloadedProcedureUI.open('Falta de camiones')"));assert.equal(get('procedureProgress').value,0);
 run('reloadedProcedureUI.close();reloadedProcedureUI.dispose()');storage['portvision-procedures-v1']=intactStorage;
 console.log('PASS almacenamiento corrupto: se descarta un snapshot incompleto y se abre un procedimiento válido');
+
+// Algunos navegadores bloquean localStorage al abrir un HTML local.
+// El procedimiento debe seguir disponible en memoria y comunicar que no se guardó.
+const storageDescriptor=Object.getOwnPropertyDescriptor(ctx,'localStorage');let blockedStorageReads=0;
+Object.defineProperty(ctx,'localStorage',{configurable:true,get(){blockedStorageReads++;const error=new Error('Storage is unavailable for this origin');error.name='SecurityError';throw error;}});
+try{
+ assert.doesNotThrow(()=>run("var memoryOnlyProcedureUI=PVProcedureUI.create({model:M,getContext:()=>({rows:records(),key:historyScope(),label:procedureScopeLabel()})})"));
+ assert(blockedStorageReads>0);
+ assert.equal(run('memoryOnlyProcedureUI.exportRecords().length'),0);
+ assert(run("memoryOnlyProcedureUI.open('Falta de camiones')"));assert(get('procedureDialog').open);
+ assert(run('memoryOnlyProcedureUI.start()'));
+ assert.equal(run('memoryOnlyProcedureUI.exportRecords().length'),1);
+ assert.equal(run('memoryOnlyProcedureUI.exportRecords()[0].deadlineMinutes'),60);
+ assert(get('procedureNotice').textContent.includes('no se pudo guardar en este navegador'));
+ assert(run('memoryOnlyProcedureUI.confirmStep(0,true)'));
+ assert(get('procedureNotice').textContent.includes('No se pudo guardar el cambio'));
+ run("memoryOnlyProcedureUI.close();memoryOnlyProcedureUI.open('Falta de camiones')");
+ assert.equal(get('procedureProgress').value,1);
+ assert.equal(run('memoryOnlyProcedureUI.exportRecords()[0].steps[0].done'),true);
+ run('memoryOnlyProcedureUI.close();memoryOnlyProcedureUI.dispose()');
+}finally{Object.defineProperty(ctx,'localStorage',storageDescriptor);}
+console.log('PASS HTML local: SecurityError de localStorage no bloquea apertura, plazo ni avance en memoria y se muestra aviso de no guardado');

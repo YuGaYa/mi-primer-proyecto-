@@ -15,7 +15,8 @@
   };return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(shapes[cause]||shapes['Falta de camiones'])+'</svg>';}
   function create(options){
     const P=options.procedures||root.PVProcedures,M=options.model,query=id=>document.querySelector('#'+id),keyName='portvision-procedures-v1';
-    const storage=options.storage||(typeof localStorage!=='undefined'?localStorage:null);
+    let storage=options.storage||null;
+    if(!storage){try{storage=typeof localStorage!=='undefined'?localStorage:null;}catch{storage=null;}}
     let saved=Object.create(null),opened=null,notice='',lastTrigger=null;
     function valid(s){return s&&typeof s.scopeKey==='string'&&P.catalog[s.cause]&&Number.isFinite(s.startedAt)&&Number.isFinite(s.dueAt)&&typeof s.owner==='string'&&s.recommendation&&s.recommendation.cause===s.cause&&Array.isArray(s.steps)&&s.steps.length===4&&s.steps.every(x=>x&&typeof x.done==='boolean'&&typeof x.title==='string'&&typeof x.detail==='string'&&Number.isFinite(x.byMinutes))&&P.status(s,Date.now()).code!=='pending'&&P.create(s.recommendation,{scopeKey:s.scopeKey,owner:s.owner,minutes:s.deadlineMinutes},s.startedAt)!==null;}
     try{const value=JSON.parse(storage?.getItem(keyName)||'{}');if(value&&typeof value==='object'&&!Array.isArray(value))for(const [key,state] of Object.entries(value))if(valid(state)&&key===state.scopeKey+'|causa:'+state.cause)saved[key]=state;}catch{}
