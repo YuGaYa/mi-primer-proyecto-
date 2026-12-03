@@ -79,6 +79,8 @@ with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
                 z.write(file, 'PORTVISION/' + file.relative_to(ROOT).as_posix())
     for file in sorted((ROOT / 'assets').rglob('*')):
         if file.is_file() and OUT not in file.parents:
+            if file.name in ['PORTVISION-Informe-Final-18-paginas.pdf', 'PORTVISION-Informe-Revisado-18-paginas.pdf']:
+                continue
             z.write(file, 'PORTVISION/' + file.relative_to(ROOT).as_posix())
     z.write(standalone, 'PORTVISION/PORTVISION.html')
     z.writestr('PORTVISION/LEEME-PRIMERO.txt', instructions)
@@ -87,7 +89,7 @@ with zipfile.ZipFile(archive) as z:
     assert z.testzip() is None
     assert z.read('PORTVISION/PORTVISION.html') == standalone.read_bytes()
     assert 'PORTVISION/js/procedure-ui.js' in z.namelist()
-    assert 'PORTVISION/assets/documentos/PORTVISION-Informe-Final-18-paginas.pdf' in z.namelist()
+    assert 'PORTVISION/assets/documentos/PORTVISION-Informe-Academico.pdf' in z.namelist()
     assert not any('/.git/' in p or '/.openai/' in p for p in z.namelist())
 
 for path in [standalone, archive]:
