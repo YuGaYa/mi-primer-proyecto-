@@ -23,6 +23,9 @@ La consulta del dashboard no requiere servidor, instalación ni claves. Los arch
 
 Para regenerar ambas entregas, ejecuta `python scripts/exportar-html.py`. Los procedimientos de la copia local se guardan en su propio navegador; el progreso de la web publicada no se incorpora al archivo. Si el navegador bloquea el almacenamiento local, el procedimiento sigue funcionando en memoria mientras la página permanezca abierta y muestra un aviso al intentar guardarlo.
 
+### Informe del proyecto
+El PDF revisado está en `assets/documentos/PORTVISION-Informe-Revisado-18-paginas.pdf`. Conserva 18 páginas, portada con los tres logos y texto justificado. Incluye once capturas con su lectura inmediatamente debajo, un ejemplo reproducible de KPI, los escenarios y las soluciones actuales con plazos. Se retiraron el guion de sustentación, la secuencia de demostración y las preguntas para la defensa. El enlace anterior `PORTVISION-Informe-Final-18-paginas.pdf` también contiene esta revisión.
+
 ## Datos de demostración
 **Datos simulados para fines académicos.** No existe integración en tiempo real con una terminal y los nombres de buques no representan una flota validada.
 
